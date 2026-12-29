@@ -1,8 +1,15 @@
 # Column touch dial: spec and implementation plan
 
 Target repo: `truhanen/pebble-another-timer` (read at v2.3.0, commit `4724e3e`).
-Status: gesture logic, widget and phone setting are implemented on branch
-`column-touch-dial`. The watch test, functional tests and docs remain.
+Status: shelved on 2026-12-29 after testing on the watch. Not merged; the radial
+dial stays. Gesture logic, widget and phone setting are complete on branch
+`column-touch-dial`. Commit 3 (functional tests and docs) was not started.
+
+## Test result
+
+Tested on the watch. The dial is good and works well, but it did not make
+setting a duration faster. It was slightly slower than the radial dial, because
+it needs several selections instead of only one.
 
 ## Idea
 
