@@ -99,6 +99,7 @@ Pebble.addEventListener('webviewclosed', (e: any) => {
   const newTimerSoundOptions: boolean[] = Array.isArray(s.NewTimerSoundOptions) ? s.NewTimerSoundOptions : [true, true];
   dict.DefaultVibrationEnabled = newTimerSoundOptions[0] ? 1 : 0;
   dict.DefaultSoundEnabled = newTimerSoundOptions[1] ? 1 : 0;
+  dict.TouchDialStyle = parseInt(s.TouchDialStyle, 10) || 0;
   // persist so we can re-send when the watchapp later launches and asks (above)
   window.localStorage.setItem('timer_config', dict.TimerConfig);
   window.localStorage.setItem('sort_order', String(dict.SortOrder));
@@ -115,7 +116,8 @@ Pebble.addEventListener('webviewclosed', (e: any) => {
   window.localStorage.setItem('audio_volume', String(dict.AudioVolume));
   window.localStorage.setItem('default_vibration_enabled', String(dict.DefaultVibrationEnabled));
   window.localStorage.setItem('default_sound_enabled', String(dict.DefaultSoundEnabled));
-  console.log('Sending TimerConfig: ' + JSON.stringify(dict.TimerConfig) + ' sort=' + dict.SortOrder + ' autoReturnStart=' + dict.AutoReturnStart + ' autoReturnStop=' + dict.AutoReturnStop + ' runningFirst=' + dict.RunningFirst + ' idleExit=' + dict.IdleExitSec + ' launchSync=' + dict.LaunchSync + ' defaultFinishAction=' + dict.DefaultFinishAction + ' runOnCreate=' + dict.RunOnCreate + ' keyboardOnNewTimer=' + dict.KeyboardOnNewTimer + ' keyboardOnMainTouch=' + dict.KeyboardOnMainTouch + ' vibePattern=' + dict.VibePattern + ' audioVolume=' + dict.AudioVolume + ' defaultVibrationEnabled=' + dict.DefaultVibrationEnabled + ' defaultSoundEnabled=' + dict.DefaultSoundEnabled);
+  window.localStorage.setItem('touch_dial_style', String(dict.TouchDialStyle));
+  console.log('Sending TimerConfig: ' + JSON.stringify(dict.TimerConfig) + ' sort=' + dict.SortOrder + ' autoReturnStart=' + dict.AutoReturnStart + ' autoReturnStop=' + dict.AutoReturnStop + ' runningFirst=' + dict.RunningFirst + ' idleExit=' + dict.IdleExitSec + ' launchSync=' + dict.LaunchSync + ' defaultFinishAction=' + dict.DefaultFinishAction + ' runOnCreate=' + dict.RunOnCreate + ' keyboardOnNewTimer=' + dict.KeyboardOnNewTimer + ' keyboardOnMainTouch=' + dict.KeyboardOnMainTouch + ' vibePattern=' + dict.VibePattern + ' audioVolume=' + dict.AudioVolume + ' defaultVibrationEnabled=' + dict.DefaultVibrationEnabled + ' defaultSoundEnabled=' + dict.DefaultSoundEnabled + ' touchDialStyle=' + dict.TouchDialStyle);
   Pebble.sendAppMessage(dict, () => { console.log('config sent'); },
     () => { console.log('config send failed'); });
 });

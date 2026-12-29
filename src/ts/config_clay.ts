@@ -80,6 +80,11 @@ const config = [
         description: 'Prompt for label after picking duration for a new timer',
         defaultValue: [true, false],
         options: ['"+ New timer"', 'Main view touch dial'] },
+      { type: 'radiogroup', messageKey: 'TouchDialStyle', label: 'Touch dial type',
+        defaultValue: '0', options: [
+          { label: 'Radial', value: '0' },
+          { label: 'Columns', value: '1' },
+        ] },
     ],
   },
   {

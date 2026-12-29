@@ -10,12 +10,13 @@
 #define CD_SCREEN_W 200
 #define CD_GRID_TOP 28             // the readout is above this
 #define CD_GRID_H 200              // y 28-227, digit 0 at the bottom
-#define CD_CANCEL_W 10             // cancel strip: x 0-9
+#define CD_COL_W 40
+#define CD_ROW_H 18                // in every column; 0-5 columns leave the top empty
+#define CD_ZERO_ROW_H 38           // the 0 row is about double: CD_GRID_H - 9 * CD_ROW_H
 
-#define CD_COL_IDLE_W 38
-#define CD_COL_ACTIVE_W 70
-#define CD_COL_OTHER_W 30
-
+// How far past a border the finger must go before the row or column changes,
+// so that a finger resting on a border doesn't flicker between two.
+#define CD_HYSTERESIS_PX 4
 #define CD_FIRST_CROSS_PX 16       // minimum horizontal travel for the first crossing
 #define CD_LOCK_BACK_PX 8          // lock the digit active this far before the border...
 #define CD_LOCK_BACK_MAX_MS 200    // ...unless the finger has lingered next to the border
@@ -27,7 +28,7 @@
 typedef enum {
   CD_NONE = 0,   // no touch was in progress
   CD_IGNORED,    // touch too short
-  CD_CANCELLED,  // lifted in the cancel strip, or the value is 0:00:00
+  CD_CANCELLED,  // lifted at 0:00:00
   CD_CONFIRMED,  // digits[] holds the chosen duration
 } CdResult;
 
@@ -61,7 +62,7 @@ CdResult cd_touch_up(ColumnDial *d, int x, int y, uint32_t t_ms);
 bool cd_cancel_armed(const ColumnDial *d);   // lifting now would cancel
 int32_t cd_total_seconds(const ColumnDial *d);
 
-// Layout for drawing, matching the hit areas.
+// Layout for drawing.
 int cd_row_count(int col);
-void cd_col_span(const ColumnDial *d, int col, int *x, int *w);
-void cd_row_span(const ColumnDial *d, int col, int row, int *y, int *h);
+void cd_col_span(int col, int *x, int *w);
+void cd_row_span(int row, int *y, int *h);

@@ -152,6 +152,15 @@ void store_save_keyboard_main_touch(bool on) {
   persist_write_bool(PERSIST_KEY_KEYBOARD_MAIN_TOUCH, on);
 }
 
+int store_load_touch_dial_style(void) {
+  if (!persist_exists(PERSIST_KEY_TOUCH_DIAL_STYLE)) { return 0; }   // default Radial
+  return persist_read_int(PERSIST_KEY_TOUCH_DIAL_STYLE);
+}
+
+void store_save_touch_dial_style(int style) {
+  persist_write_int(PERSIST_KEY_TOUCH_DIAL_STYLE, style);
+}
+
 int store_load_vibe_pattern(void) {
   if (!persist_exists(PERSIST_KEY_VIBE_PATTERN)) { return 0; }   // default Double
   return persist_read_int(PERSIST_KEY_VIBE_PATTERN);

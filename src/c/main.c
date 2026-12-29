@@ -3231,6 +3231,12 @@ static void inbox_received(DictionaryIterator *iter, void *ctx) {
     s_keyboard_on_main_touch = kbtouch->value->int32 != 0;
     store_save_keyboard_main_touch(s_keyboard_on_main_touch);
   }
+  Tuple *dialstyle = dict_find(iter, MESSAGE_KEY_TouchDialStyle);
+  if (dialstyle) {
+    int style = (int)dialstyle->value->int32;
+    store_save_touch_dial_style(style);
+    dial_touch_set_style(style);
+  }
   Tuple *idle = dict_find(iter, MESSAGE_KEY_IdleExitSec);
   int isec = idle_read_seconds(idle);
   if (isec >= 0) {
@@ -3814,6 +3820,7 @@ static void init(void) {
   s_run_on_create = store_load_runoncreate();
   s_keyboard_on_new_timer = store_load_keyboard_new_timer();
   s_keyboard_on_main_touch = store_load_keyboard_main_touch();
+  dial_touch_set_style(store_load_touch_dial_style());
   s_idle_timeout_sec = store_load_idleexit();
   s_launch_sync = store_load_launchsync();
   s_next_local_id = store_load_next_local_id();

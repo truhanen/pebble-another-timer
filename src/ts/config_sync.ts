@@ -45,5 +45,6 @@ export function resendDict(get: (k: string) => string | null): Record<string, an
     AudioVolume: av === null ? 0 : (parseInt(av, 10) || 0),
     DefaultVibrationEnabled: dve === null ? 1 : (parseInt(dve, 10) ? 1 : 0),
     DefaultSoundEnabled: dse === null ? 1 : (parseInt(dse, 10) ? 1 : 0),
+    TouchDialStyle: parseInt(get('touch_dial_style') || '0', 10) || 0,
   };
 }

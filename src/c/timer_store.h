@@ -31,6 +31,7 @@
 // plan); 24/25 were PERSIST_KEY_RESCUE_TIMER_ID/_WAKEUP_ID (a since-removed
 // fallback wakeup for an evicted early-wake plan). The conflict feature itself
 // was removed once PebbleOS stopped rejecting wakeups near other apps' ones.
+#define PERSIST_KEY_TOUCH_DIAL_STYLE 26 // touch dial type: 0=Radial, 1=Columns
 #define PERSIST_KEY_TIMER_BASE 100   // timer i -> key 100+i (one Timer per key; 256B/key cap)
 #define STORE_SCHEMA 6
 
@@ -79,6 +80,8 @@ void store_save_keyboard_new_timer(bool on);
 // Show label keyboard after main-view touch dial (defaults to false when unset).
 bool store_load_keyboard_main_touch(void);
 void store_save_keyboard_main_touch(bool on);
+int store_load_touch_dial_style(void);
+void store_save_touch_dial_style(int style);
 // Alarm vibration pattern: 0=Double, 1=Short, 2=Long (defaults to 0 when unset).
 int store_load_vibe_pattern(void);
 void store_save_vibe_pattern(int pattern);

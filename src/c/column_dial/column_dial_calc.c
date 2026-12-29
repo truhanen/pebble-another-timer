@@ -16,34 +16,29 @@ int cd_row_count(int col) {
   return (col == 1 || col == 3) ? 6 : 10;
 }
 
-// Height of a non-active row in the active column. The active row gets the rest.
-static int small_row_h(int col) {
-  return cd_row_count(col) == 6 ? 30 : 18;
+// Lowest height above the grid bottom that belongs to `row`.
+static int row_bottom(int row) {
+  return row == 0 ? 0 : CD_ZERO_ROW_H + (row - 1) * CD_ROW_H;
 }
 
-static int big_row_h(int col) {
-  return CD_GRID_H - (cd_row_count(col) - 1) * small_row_h(col);
-}
-
-// Equal-height rows: picks the digit on touchdown and on entering a column.
-static uint8_t idle_digit(int col, int y) {
-  return (uint8_t)((GRID_BOTTOM - y) * cd_row_count(col) / CD_GRID_H);
-}
-
-static int active_left(int col) {
-  return CD_CANCEL_W + col * CD_COL_OTHER_W;
+// Picks the digit on touchdown and on entering a column. Above the top row of
+// a 0-5 column that is 5.
+static uint8_t digit_at(int col, int y) {
+  int h = GRID_BOTTOM - y;
+  if (h < CD_ZERO_ROW_H) { return 0; }
+  return (uint8_t)clamp((h - CD_ZERO_ROW_H) / CD_ROW_H + 1, 1, cd_row_count(col) - 1);
 }
 
 // The borders that change the column, widened until the first crossing so that
 // a touch landing next to one doesn't cross by accident.
 static int right_border(const ColumnDial *d) {
-  int border = active_left(d->col) + CD_COL_ACTIVE_W;
+  int border = (d->col + 1) * CD_COL_W + CD_HYSTERESIS_PX;
   int min = d->down_x + CD_FIRST_CROSS_PX;
   return (!d->crossed && min > border) ? min : border;
 }
 
 static int left_border(const ColumnDial *d) {
-  int border = active_left(d->col);
+  int border = d->col * CD_COL_W - CD_HYSTERESIS_PX;
   int max = d->down_x - CD_FIRST_CROSS_PX;
   return (!d->crossed && max < border) ? max : border;
 }
@@ -63,22 +58,18 @@ static void push_history(ColumnDial *d, uint32_t t_ms) {
 
 static void enter_column(ColumnDial *d, int col, uint32_t t_ms) {
   d->col = (uint8_t)col;
-  d->digits[col] = idle_digit(col, d->y);
+  d->digits[col] = digit_at(col, d->y);
   d->lock_digit = d->digits[col];
   d->near_border = false;
   d->history_len = 0;
   push_history(d, t_ms);
 }
 
-// The row changes only when the finger leaves the magnified active row, so the
-// digit depends on the path and not only on y.
 static void update_row(ColumnDial *d, uint32_t t_ms) {
   int h = GRID_BOTTOM - d->y;
-  int small = small_row_h(d->col);
-  int big = big_row_h(d->col);
   int r = d->digits[d->col];
-  while (r < cd_row_count(d->col) - 1 && h >= r * small + big) { r++; }
-  while (r > 0 && h < r * small) { r--; }
+  while (r < cd_row_count(d->col) - 1 && h >= row_bottom(r + 1) + CD_HYSTERESIS_PX) { r++; }
+  while (r > 0 && h < row_bottom(r) - CD_HYSTERESIS_PX) { r--; }
   if (r != d->digits[d->col]) {
     d->digits[d->col] = (uint8_t)r;
     push_history(d, t_ms);
@@ -130,7 +121,7 @@ void cd_touch_down(ColumnDial *d, int x, int y, uint32_t t_ms) {
   d->active = true;
   d->down_x = d->x;
   d->down_ms = t_ms;
-  enter_column(d, clamp((d->x - CD_CANCEL_W) / CD_COL_IDLE_W, 0, CD_COLS - 1), t_ms);
+  enter_column(d, d->x / CD_COL_W, t_ms);
 }
 
 int cd_touch_move(ColumnDial *d, int x, int y, uint32_t t_ms) {
@@ -164,7 +155,7 @@ CdResult cd_touch_up(ColumnDial *d, int x, int y, uint32_t t_ms) {
 }
 
 bool cd_cancel_armed(const ColumnDial *d) {
-  return d->active && d->x < CD_CANCEL_W;
+  return d->active && cd_total_seconds(d) == 0;
 }
 
 int32_t cd_total_seconds(const ColumnDial *d) {
@@ -172,29 +163,12 @@ int32_t cd_total_seconds(const ColumnDial *d) {
        + d->digits[3] * 10 + d->digits[4];
 }
 
-void cd_col_span(const ColumnDial *d, int col, int *x, int *w) {
-  if (!d->active) {
-    *x = CD_CANCEL_W + col * CD_COL_IDLE_W;
-    *w = CD_COL_IDLE_W;
-    return;
-  }
-  *x = active_left(col) + (col > d->col ? CD_COL_ACTIVE_W - CD_COL_OTHER_W : 0);
-  *w = col == d->col ? CD_COL_ACTIVE_W : CD_COL_OTHER_W;
+void cd_col_span(int col, int *x, int *w) {
+  *x = col * CD_COL_W;
+  *w = CD_COL_W;
 }
 
-void cd_row_span(const ColumnDial *d, int col, int row, int *y, int *h) {
-  int lo, hi;   // heights above the grid bottom, [lo, hi)
-  if (d->active && col == d->col) {
-    int small = small_row_h(col);
-    int extra = big_row_h(col) - small;
-    int r = d->digits[col];
-    lo = row * small + (row > r ? extra : 0);
-    hi = lo + small + (row == r ? extra : 0);
-  } else {
-    int rows = cd_row_count(col);
-    lo = (row * CD_GRID_H + rows - 1) / rows;
-    hi = ((row + 1) * CD_GRID_H + rows - 1) / rows;
-  }
-  *y = GRID_BOTTOM + 1 - hi;
-  *h = hi - lo;
+void cd_row_span(int row, int *y, int *h) {
+  *y = GRID_BOTTOM + 1 - row_bottom(row + 1);
+  *h = row_bottom(row + 1) - row_bottom(row);
 }
