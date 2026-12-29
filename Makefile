@@ -72,6 +72,8 @@ create_screenshots:
 test_core:
 	gcc -I src/c tests/test_timer_calc.c src/c/timer_calc.c -o /tmp/pebble-another-timer-test_core
 	/tmp/pebble-another-timer-test_core
+	gcc -I src/c tests/test_column_dial_calc.c src/c/column_dial/column_dial_calc.c -o /tmp/pebble-another-timer-test_column_dial
+	/tmp/pebble-another-timer-test_column_dial
 
 # Rebuild whenever tests/functional_framework/container/Containerfile or
 # entrypoint.sh change - NOT needed for app source changes, since every
