@@ -1,0 +1,48 @@
+name: Tagged build
+
+# Builds any commit tagged build-*, typically one on a PR branch, and publishes
+# the .pbw as a prerelease so it can be downloaded directly on a phone.
+# Proper releases use v* tags, see release.yml.
+on:
+  push:
+    tags:
+      - 'build-*'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install pebble-tool
+        run: uv tool install pebble-tool --python 3.13
+
+      - name: Install Pebble SDK
+        run: pebble sdk install latest
+
+      - name: Install npm deps
+        run: npm ci
+
+      - name: Run tests
+        run: |
+          npm test
+          gcc -I src/c tests/test_timer_calc.c src/c/timer_calc.c -o /tmp/test_timer_calc
+          /tmp/test_timer_calc
+
+      - name: Build Pebble app
+        run: pebble build
+
+      - name: Publish prerelease
+        run: |
+          pbw="$RUNNER_TEMP/${GITHUB_REPOSITORY#*/}-$TAG.pbw"
+          cp build/*.pbw "$pbw"
+          gh release create "$TAG" "$pbw" --verify-tag --prerelease --latest=false --title "$TAG" --notes "Test build of $GITHUB_SHA."
+        env:
+          TAG: ${{ github.ref_name }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
