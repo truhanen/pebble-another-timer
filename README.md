@@ -40,7 +40,14 @@ Put `[build]` in the message of the last commit of a push, on any branch, and
 GitHub Actions tests and builds it. The `.pbw` is published as a prerelease
 tagged `build-<run number>-<commit>` on the
 [releases page](https://github.com/truhanen/pebble-another-timer/releases).
-Only the latest 5 test builds are kept. Pushing a `v*` tag makes a proper release.
+Only the latest 5 test builds are kept.
+
+### Releases
+
+Bump the version in `package.json` on `master`, then run the
+[Release workflow](https://github.com/truhanen/pebble-another-timer/actions/workflows/release.yml)
+with its "Run workflow" button. It builds the app and creates the `v*` tag and the
+release. Pushing a `v*` tag by hand does the same.
 
 ## Open-source attributions
 
