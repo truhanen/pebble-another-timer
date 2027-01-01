@@ -220,6 +220,63 @@ static void draw_background(const GPoint* centre, GContext *ctx) {
     graphics_context_set_antialiased(ctx, true);
 }
 
+// Minute (or second) segments of the windup dial. Segment i is centred on i, i.e. it
+// covers i-0.5 ... i+0.5, matching the quantization in selected_segment().
+#define NUM_SEGMENTS (60)
+#define SEGMENT_OUTER_RADIUS (PBL_DISPLAY_HEIGHT)  // beyond every screen corner
+#define SEGMENT_INNER_RADIUS ((THRESHOLD_RADIUS * 2) / 3)  // clears the "Cancel" text
+
+static int32_t segment_border_angle(int32_t i) {  // border between segments i-1 and i
+    return ((2 * i - 1) * TRIG_MAX_ANGLE) / (2 * NUM_SEGMENTS);
+}
+
+static int32_t current_segment(void) {
+    return MUL_FRACT(s_windup_angle, NUM_SEGMENTS, TRIG_MAX_ANGLE);
+}
+
+static void draw_segment_borders(const GPoint* centre, GContext *ctx) {
+    graphics_context_set_stroke_color(ctx, PBL_IF_COLOR_ELSE(GColorDarkGray, GColorBlack));
+    graphics_context_set_stroke_width(ctx, 1);
+    for (int32_t i = 1; i <= NUM_SEGMENTS; i++) {
+        const int32_t angle = segment_border_angle(i);
+        graphics_draw_line(ctx, point_from_angle(*centre, angle, THRESHOLD_RADIUS),
+                           point_from_angle(*centre, angle, SEGMENT_OUTER_RADIUS));
+    }
+}
+
+static void fill_segment(const GPoint* centre, GContext *ctx, int32_t segment,
+                         int16_t inner_radius, int16_t outer_radius, GColor color) {
+    const int32_t start = segment_border_angle(segment);
+    const int32_t end = segment_border_angle(segment + 1);
+    GPoint points[] = {
+        point_from_angle(*centre, start, inner_radius),
+        point_from_angle(*centre, start, outer_radius),
+        point_from_angle(*centre, end, outer_radius),
+        point_from_angle(*centre, end, inner_radius),
+    };
+    GPath path = {.num_points = ARRAY_LENGTH(points), .points = points};
+    graphics_context_set_fill_color(ctx, color);
+    gpath_draw_filled(ctx, &path);
+}
+
+// Selected segment: black outside the centre circle, white inside it. The exact touch
+// angle is a 1 px line in the opposite colour. While the finger is on the circle
+// (nothing selected) only the inner part is shown.
+static void draw_segment_selection(const GPoint* centre, GContext *ctx) {
+    const int32_t segment = current_segment();
+    graphics_context_set_stroke_width(ctx, 1);
+    if (s_touch_area == TOUCH_AREA_OUTER) {
+        fill_segment(centre, ctx, segment, THRESHOLD_RADIUS, SEGMENT_OUTER_RADIUS, color_outer_fg());
+        graphics_context_set_stroke_color(ctx, color_outer_bg());
+        graphics_draw_line(ctx, point_from_angle(*centre, s_selected_angle, THRESHOLD_RADIUS),
+                           point_from_angle(*centre, s_selected_angle, SEGMENT_OUTER_RADIUS));
+    }
+    fill_segment(centre, ctx, segment, SEGMENT_INNER_RADIUS, THRESHOLD_RADIUS, color_inner_fg());
+    graphics_context_set_stroke_color(ctx, color_inner_bg());
+    graphics_draw_line(ctx, point_from_angle(*centre, s_selected_angle, SEGMENT_INNER_RADIUS),
+                       point_from_angle(*centre, s_selected_angle, THRESHOLD_RADIUS));
+}
+
 static void draw_selection_angle(const GPoint* centre, GContext *ctx) {
     const GPoint line_inner = point_from_angle(*centre, s_selected_angle, THRESHOLD_RADIUS / 2);
 
@@ -274,6 +331,16 @@ static void draw_clock_indices(const GRect* bounds, GContext *ctx) {
             .origin = {number_point.x - txt_sz.w / 2, number_point.y - txt_sz.h / 2 - rise},
             .size = txt_sz
         };
+        if (s_select_mode == SELECTMODE_WINDUP) {
+            // Clear the segment borders behind the number; invert the selected one.
+            const bool selected = (s_touch_area == TOUCH_AREA_OUTER)
+                && (current_segment() == i * (NUM_SEGMENTS / NUM_CLOCK_INDICES));
+            const int16_t box_h = 18;
+            graphics_context_set_fill_color(ctx, selected ? color_outer_fg() : color_outer_bg());
+            graphics_fill_rect(ctx, GRect(number_point.x - txt_sz.w / 2 - 2, number_point.y - box_h / 2,
+                                          txt_sz.w + 4, box_h), 0, GCornerNone);
+            graphics_context_set_text_color(ctx, selected ? color_outer_bg() : color_outer_fg());
+        }
         graphics_draw_text(ctx, text, font, text_bounds, GTextOverflowModeWordWrap, GTextAlignmentCenter, NULL);
     }
 }
@@ -307,6 +374,7 @@ static void update_selection_text(void) {
 
 // Same title-row layout as the box-style dial's head row (see main.c's dial_update_proc):
 // "Duration" trailing-ellipsis on the left, the current value trailing-ellipsis on the right.
+#define TITLE_ROW_HEIGHT (32)
 static void draw_title_row(const GRect* bounds, GContext* ctx) {
     const GFont font = fonts_get_system_font(FONT_KEY_GOTHIC_24_BOLD);
     graphics_context_set_text_color(ctx, GColorBlack);
@@ -321,15 +389,26 @@ static void draw_layer(Layer* layer, GContext* ctx) {
     const GRect shifted_bounds = GRect(bounds.origin.x, bounds.origin.y + TOUCH_DIAL_CENTER_Y_OFFSET,
                                        bounds.size.w, bounds.size.h);
     const GPoint centre = grect_center_point(&shifted_bounds);
+    const bool show_dial = is_circle_finished_growing();
+    const bool show_segments = show_dial && (s_select_mode == SELECTMODE_WINDUP);
     draw_background(&centre, ctx);
+    if (show_segments) {
+        draw_segment_borders(&centre, ctx);
+        if (s_touch_area != TOUCH_AREA_NONE) {
+            draw_segment_selection(&centre, ctx);
+        }
+        // keep the segments out of the title row
+        graphics_context_set_fill_color(ctx, color_outer_bg());
+        graphics_fill_rect(ctx, GRect(0, 0, bounds.size.w, TITLE_ROW_HEIGHT), 0, GCornerNone);
+    }
     draw_title_row(&bounds, ctx);
     graphics_context_set_text_color(ctx, GColorWhite);
     graphics_draw_text(ctx, "Cancel", fonts_get_system_font(FONT_KEY_GOTHIC_24_BOLD),
                        GRect(centre.x - THRESHOLD_RADIUS, centre.y - 16,
                              THRESHOLD_RADIUS * 2, 32),
                        GTextOverflowModeFill, GTextAlignmentCenter, NULL);
-    if (is_circle_finished_growing()) {
-        if (s_touch_area != TOUCH_AREA_NONE) {
+    if (show_dial) {
+        if (!show_segments && (s_touch_area != TOUCH_AREA_NONE)) {
             draw_selection_angle(&centre, ctx);
         }
         if (s_select_mode == SELECTMODE_WINDUP) {
