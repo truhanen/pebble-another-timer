@@ -1,0 +1,28 @@
+name: Emulator check (temporary)
+on:
+  push:
+    branches: ['tmp/emulator-check']
+jobs:
+  run:
+    if: "!contains(github.event.head_commit.message, '[results]')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { ref: tmp/emulator-check, pat: 'zz_*', out: short }
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with: { submodules: true, ref: "${{ matrix.ref }}" }
+      - run: tests/functional_framework/container/build_image.sh --conf tests/functional/app.conf
+      - run: |
+          npm ci
+          tests/functional_framework/run_batch.sh --conf tests/functional/app.conf --golden-dir tests/functional/golden --out-dir "$PWD/emu-out" -j 3 --pattern '${{ matrix.pat }}' > emu-log.txt 2>&1 || true
+      - if: always()
+        run: |
+          git config user.name github-actions; git config user.email github-actions@github.com
+          git add -f emu-log.txt; git add -f emu-out
+          git commit -m "emulator output [results]"; git push origin HEAD:refs/heads/tmp/emulator-results-${{ matrix.out }} --force
