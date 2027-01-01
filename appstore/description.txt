@@ -9,6 +9,8 @@ Features:
 - Track remaining time, elapsed time, & overtime
 - Configure timers either from the phone or from the watch
 - Optionally start counting from app launch
+- Stopwatch with hundredths of a second
+- Battery saver, so the app can be left open
 - High configurability
 
 The user interface follows the design of the Another Alarm app. Use them both to feel familiar.

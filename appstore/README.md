@@ -26,5 +26,5 @@ ready to upload. **Watchapp** listing:
 
 ## Status
 
-2.3.0 is live, and the description matches the listing. The 2.4.0 release notes are
-drafted, awaiting manual upload. `screenshots/03_duration_dial_touch.png` still shows the touch dial of 2.3.0.
+2.3.0 is live. The 2.4.0 release notes and the description with the 2.4.0 features
+added are awaiting manual upload. `screenshots/03_duration_dial_touch.png` still shows the touch dial of 2.3.0.
