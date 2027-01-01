@@ -23,7 +23,7 @@ ready to upload. **Watchapp** listing:
 - **Screenshots** — unframed, native resolution (200x228). Generated on the emulator
   with `scripts/create_screenshots.sh` (`make create_screenshots`):
   `screenshots/01_main_view.png` ... `05_main_view_one_timer.png`.
-  Version-controlled because the main README shows them too.
+  The main README shows the first one too.
 
 ## Status
 
