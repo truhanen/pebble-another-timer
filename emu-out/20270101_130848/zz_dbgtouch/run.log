@@ -1,0 +1,31 @@
+[12:00:00] golden mode: comparing/updating /golden/zz_dbgtouch (fuzz=0%) - remember to make any live displays deterministic yourself first (an app-side freeze hook, or a CMD emu-set-time step as a fallback); this runner does not do it for you
+[12:00:00] sequence: /tmp/pebble-proj.ncAiwt/tests/functional/sequences/walkthroughs/zz_dbgtouch.seq
+[12:00:00] platform=emery vnc=0 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
+[12:00:00] output dir: /out/20270101_130848/zz_dbgtouch
+[12:00:00] [/tmp/pebble-proj.ncAiwt/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:23] KILL
+[12:00:00] + pebble kill
+[12:00:01] [/tmp/pebble-proj.ncAiwt/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:24] WIPE
+[12:00:01] + pebble wipe
+[12:00:01] [/tmp/pebble-proj.ncAiwt/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:25] INSTALL
+[12:00:01] + pebble install --emulator emery
+[12:00:06] [/tmp/pebble-proj.ncAiwt/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:26] SLEEP 3
+[12:00:09] [/tmp/pebble-proj.ncAiwt/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:53] APPMSG --int 10011=0
+[12:00:09] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0
+[12:00:10] [/tmp/pebble-proj.ncAiwt/tests/functional/sequences/walkthroughs/zz_dbgtouch.seq:2] APPMSG --int 10016=0 10017=0 10015=1 10003=1 10018=0
+[12:00:10] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10016=0 10017=0 10015=1 10003=1 10018=0
+[12:00:11] [/tmp/pebble-proj.ncAiwt/tests/functional/sequences/walkthroughs/zz_dbgtouch.seq:3] TOUCHDOWN 100 50
+[12:00:11] + xdotool mousemove --window 2097160 100 50 mousedown 1
+[12:00:11] [/tmp/pebble-proj.ncAiwt/tests/functional/sequences/walkthroughs/zz_dbgtouch.seq:4] SLEEP 0.5
+[12:00:11] [/tmp/pebble-proj.ncAiwt/tests/functional/sequences/walkthroughs/zz_dbgtouch.seq:5] TOUCHUP
+[12:00:11] + xdotool mouseup 1
+[12:00:11] [/tmp/pebble-proj.ncAiwt/tests/functional/sequences/walkthroughs/zz_dbgtouch.seq:6] SLEEP 2
+[12:00:13] [/tmp/pebble-proj.ncAiwt/tests/functional/sequences/walkthroughs/zz_dbgtouch.seq:7] SCREENSHOT a
+[12:00:13] + pebble screenshot --emulator emery --no-open /out/20270101_130848/zz_dbgtouch/01_a.png
+[12:00:14] [/tmp/pebble-proj.ncAiwt/tests/functional/sequences/walkthroughs/zz_dbgtouch.seq:8] SLEEP 5
+[12:00:19] [/tmp/pebble-proj.ncAiwt/tests/functional/sequences/walkthroughs/zz_dbgtouch.seq:9] SCREENSHOT b
+[12:00:19] + pebble screenshot --emulator emery --no-open /out/20270101_130848/zz_dbgtouch/02_b.png
+[12:00:20] [/tmp/pebble-proj.ncAiwt/tests/functional/sequences/walkthroughs/zz_dbgtouch.seq:10] SLEEP 5
+[12:00:25] [/tmp/pebble-proj.ncAiwt/tests/functional/sequences/walkthroughs/zz_dbgtouch.seq:11] SCREENSHOT c
+[12:00:25] + pebble screenshot --emulator emery --no-open /out/20270101_130848/zz_dbgtouch/03_c.png
+[12:00:26] sequence PASSED - log: /out/20270101_130848/zz_dbgtouch/run.log
+[12:00:26] ERROR: no golden baseline at /golden/zz_dbgtouch - run with --update-golden first
