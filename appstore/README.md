@@ -12,7 +12,6 @@ ready to upload. **Watchapp** listing:
 | `category.txt` | Category |
 | `description.txt` | Listing description (EN) |
 | `source_url.txt` | Source code URL |
-| `support_email.txt` | Support email |
 | `release_notes/vN.N.N.txt` | Release notes of each version (the listing's "Version information"; up to 2.3.0 reworded from the listing) |
 
 ## Assets
