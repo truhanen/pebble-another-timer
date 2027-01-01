@@ -81,6 +81,7 @@ Pebble.addEventListener('webviewclosed', (e: any) => {
   dict.AutoReturnStop = autoReturnOptions[1] ? 1 : 0;
   dict.RunningFirst = s.RunningFirst ? 1 : 0;
   dict.IdleExitSec = parseInt(s.IdleExitSec, 10) || 0;
+  dict.OvertimeStayOpen = s.OvertimeStayOpen === false || s.OvertimeStayOpen === 0 ? 0 : 1;
   dict.LaunchSync = s.LaunchSync ? 1 : 0;
   dict.DefaultFinishAction = parseInt(s.DefaultFinishAction, 10) || 0;
   dict.RunOnCreate = s.RunOnCreate ? 1 : 0;
@@ -106,6 +107,7 @@ Pebble.addEventListener('webviewclosed', (e: any) => {
   window.localStorage.setItem('auto_return_stop', String(dict.AutoReturnStop));
   window.localStorage.setItem('running_first', String(dict.RunningFirst));
   window.localStorage.setItem('idle_exit', String(dict.IdleExitSec));
+  window.localStorage.setItem('overtime_stay_open', String(dict.OvertimeStayOpen));
   window.localStorage.setItem('launch_sync', String(dict.LaunchSync));
   window.localStorage.setItem('default_finish_action', String(dict.DefaultFinishAction));
   window.localStorage.setItem('run_on_create', String(dict.RunOnCreate));
@@ -115,7 +117,7 @@ Pebble.addEventListener('webviewclosed', (e: any) => {
   window.localStorage.setItem('audio_volume', String(dict.AudioVolume));
   window.localStorage.setItem('default_vibration_enabled', String(dict.DefaultVibrationEnabled));
   window.localStorage.setItem('default_sound_enabled', String(dict.DefaultSoundEnabled));
-  console.log('Sending TimerConfig: ' + JSON.stringify(dict.TimerConfig) + ' sort=' + dict.SortOrder + ' autoReturnStart=' + dict.AutoReturnStart + ' autoReturnStop=' + dict.AutoReturnStop + ' runningFirst=' + dict.RunningFirst + ' idleExit=' + dict.IdleExitSec + ' launchSync=' + dict.LaunchSync + ' defaultFinishAction=' + dict.DefaultFinishAction + ' runOnCreate=' + dict.RunOnCreate + ' keyboardOnNewTimer=' + dict.KeyboardOnNewTimer + ' keyboardOnMainTouch=' + dict.KeyboardOnMainTouch + ' vibePattern=' + dict.VibePattern + ' audioVolume=' + dict.AudioVolume + ' defaultVibrationEnabled=' + dict.DefaultVibrationEnabled + ' defaultSoundEnabled=' + dict.DefaultSoundEnabled);
+  console.log('Sending TimerConfig: ' + JSON.stringify(dict.TimerConfig) + ' sort=' + dict.SortOrder + ' autoReturnStart=' + dict.AutoReturnStart + ' autoReturnStop=' + dict.AutoReturnStop + ' runningFirst=' + dict.RunningFirst + ' idleExit=' + dict.IdleExitSec + ' overtimeStayOpen=' + dict.OvertimeStayOpen + ' launchSync=' + dict.LaunchSync + ' defaultFinishAction=' + dict.DefaultFinishAction + ' runOnCreate=' + dict.RunOnCreate + ' keyboardOnNewTimer=' + dict.KeyboardOnNewTimer + ' keyboardOnMainTouch=' + dict.KeyboardOnMainTouch + ' vibePattern=' + dict.VibePattern + ' audioVolume=' + dict.AudioVolume + ' defaultVibrationEnabled=' + dict.DefaultVibrationEnabled + ' defaultSoundEnabled=' + dict.DefaultSoundEnabled);
   Pebble.sendAppMessage(dict, () => { console.log('config sent'); },
     () => { console.log('config send failed'); });
 });

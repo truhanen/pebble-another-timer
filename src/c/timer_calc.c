@@ -73,6 +73,20 @@ void tc_format_fixed(char *buf, size_t n, int32_t secs) {
   snprintf(buf, n, "%s%02d:%02d:%02d", sign, h, m, s);
 }
 
+void tc_format_overtime_cs(char *buf, size_t n, int64_t overtime_ms) {
+  int cs = (int)(overtime_ms / 10);
+  snprintf(buf, n, "-%02d:%02d.%02d", cs / 6000, (cs / 100) % 60, cs % 100);
+}
+
+bool tc_is_stopwatch(const Timer *t) { return t->duration < 1; }
+
+int64_t tc_overtime_ms(const Timer *t, int64_t now, uint16_t now_ms) {
+  int64_t ms = (t->state == TS_RUNNING)
+    ? (now - t->end_time) * 1000 + now_ms - t->frac_ms
+    : -(int64_t)t->remaining * 1000 + t->frac_ms;
+  return ms > 0 ? ms : 0;
+}
+
 int32_t tc_remaining_now(const Timer *t, int64_t now) {
   if (t->state == TS_RUNNING) {
     // May be negative when in overtime (end_time already passed) - callers
@@ -148,6 +162,7 @@ void tc_start(Timer *t, int64_t now) {
     if (rem < 1) { rem = t->duration; }
   }
   t->end_time = now + rem;
+  t->frac_ms = 0;
   t->state = TS_RUNNING;
   t->last_used = now;
   t->alarm_pending = false;
@@ -162,12 +177,31 @@ void tc_pause(Timer *t, int64_t now) {
   }
   t->state = TS_PAUSED;
   t->last_used = now;
+  t->frac_ms = 0;
+}
+
+void tc_pause_ms(Timer *t, int64_t now, uint16_t now_ms) {
+  bool overtime = tc_is_overtime(t, now);
+  int64_t ms = overtime ? tc_overtime_ms(t, now, now_ms) : 0;
+  tc_pause(t, now);
+  if (overtime) {
+    t->remaining = -(int32_t)(ms / 1000);
+    t->frac_ms = (uint16_t)(ms % 1000);
+  }
+}
+
+void tc_resume_overtime(Timer *t, int64_t now, uint16_t now_ms) {
+  int64_t end_ms = now * 1000 + now_ms - tc_overtime_ms(t, now, now_ms);
+  tc_extend(t, t->remaining, now);
+  t->end_time = end_ms / 1000;
+  t->frac_ms = (uint16_t)(end_ms % 1000);
 }
 
 void tc_reset(Timer *t, int64_t now) {
   t->state = TS_IDLE;
   t->remaining = t->duration;
   t->end_time = 0;
+  t->frac_ms = 0;
   t->last_used = now;
   t->alarm_pending = false;
   t->alarm_notified = false;
@@ -176,6 +210,7 @@ void tc_reset(Timer *t, int64_t now) {
 void tc_extend(Timer *t, int32_t secs, int64_t now) {
   t->state = TS_RUNNING;
   t->end_time = now + secs;
+  t->frac_ms = 0;
   t->last_used = now;
   t->alarm_pending = false;
   t->alarm_notified = false;
@@ -188,6 +223,7 @@ void tc_add(Timer *t, int32_t secs, int64_t now) {
     // Leaving overtime clears the one-shot alarm guard, so a later crossing
     // back through zero (this timer counting down again) alarms afresh.
     if (was_overtime && t->end_time > now) {
+      t->frac_ms = 0;
       t->alarm_pending = false;
       t->alarm_notified = false;
     }
@@ -201,6 +237,7 @@ void tc_add(Timer *t, int32_t secs, int64_t now) {
     // into overtime again should alarm, not be silently swallowed by a
     // guard left over from a previous overtime episode.
     if (was_overtime && t->remaining > 0) {
+      t->frac_ms = 0;
       t->alarm_pending = false;
       t->alarm_notified = false;
     }
@@ -215,6 +252,7 @@ bool tc_is_overtime(const Timer *t, int64_t now) {
 }
 
 bool tc_check_expiry(Timer *t, int64_t now) {
+  if (tc_is_stopwatch(t)) { return false; }
   if (t->state == TS_RUNNING && t->end_time <= now && !t->alarm_notified) {
     t->alarm_notified = true;
     t->alarm_pending = true;
@@ -243,8 +281,10 @@ int tc_reconcile(const Timer *cur, int curN, const Timer *cfg, int cfgN, Timer *
       t.last_used = cur[match].last_used;
       if (cur[match].state == TS_RUNNING) {
         t.end_time = cur[match].end_time;
+        t.frac_ms = cur[match].frac_ms;
       } else if (cur[match].state == TS_PAUSED) {
         t.remaining = cur[match].remaining > t.duration ? t.duration : cur[match].remaining;
+        t.frac_ms = cur[match].frac_ms;
       } else {
         t.state = TS_IDLE;
         t.remaining = t.duration;

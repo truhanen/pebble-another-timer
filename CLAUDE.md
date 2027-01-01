@@ -168,6 +168,14 @@ the emulator is immediately safe to drive by hand afterward.
   match the rest of the codebase's conventions; treat them as upstream.
 - No `worker_src/` — there is no background-worker binary.
 
+**Stopwatches and overtime hundredths.** A 0-length timer is a stopwatch
+(`tc_is_stopwatch`): always in overtime once started, never alarms, and starting
+it never returns to the watchface. The list shows overtime below 1 h as
+`-MM:SS.cc`, otherwise as whole seconds. `Timer.frac_ms` carries the sub-second
+part for display only; expiry, wakeups and sorting stay in whole seconds. The
+fast redraw (`overtime_cs_*` in `main.c`) stops 60 s after the last button press
+or touch to save battery, and the row then falls back to whole seconds.
+
 ### Phone side (`src/ts/`)
 
 - **`timer_config.ts`** — the shared serialization contract: the RS/US-
@@ -195,7 +203,8 @@ the emulator is immediately safe to drive by hand afterward.
 AppMessage keys (declared in `package.json` under `pebble.messageKeys`, used
 as `MESSAGE_KEY_*` in C): phone→watch config push is
 `TimerConfig`/`SortOrder`/`AutoReturn`/`RunningFirst`/`IdleExitSec`/
-`LaunchSync`/`DefaultFinishAction` (default "After finished" behavior,
+`LaunchSync`/`OvertimeStayOpen` (no idle auto-exit while any timer is in
+overtime, default on)/`DefaultFinishAction` (default "After finished" behavior,
 Delete/Save, for newly created timers); watch→phone is `Request` (ask for
 config), `AddTimer`/`AddTimerName`/`AddTimerId`, `DeleteTimer`,
 `UpdateTimerIndex`/`UpdateTimerSeconds`/`UpdateTimerName` (one-way, no echo —

@@ -15,6 +15,7 @@ A multi-timer watchapp for Pebble, built for fast, versatile, & straightforward 
 - Track remaining time, elapsed time, & overtime
 - Configure timers either from the phone or from the watch
 - Optionally start counting from app launch
+- Use a 0-length timer as a stopwatch, with hundredths & without an alarm
 - High configurability
 
 ## Build

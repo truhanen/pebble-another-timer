@@ -18,6 +18,7 @@ export function resendDict(get: (k: string) => string | null): Record<string, an
   if (tc === null) { return null; }
   const rf = get('running_first');
   const ie = get('idle_exit');
+  const oso = get('overtime_stay_open');
   const ls = get('launch_sync');
   const dfa = get('default_finish_action');
   const roc = get('run_on_create');
@@ -36,6 +37,7 @@ export function resendDict(get: (k: string) => string | null): Record<string, an
     AutoReturnStop: aro === null ? 1 : (parseInt(aro, 10) ? 1 : 0),
     RunningFirst: rf === null ? 1 : (parseInt(rf, 10) ? 1 : 0),
     IdleExitSec: ie === null ? 15 : (parseInt(ie, 10) || 0),
+    OvertimeStayOpen: oso === null ? 1 : (parseInt(oso, 10) ? 1 : 0),
     LaunchSync: ls === null ? 0 : (parseInt(ls, 10) ? 1 : 0),
     DefaultFinishAction: dfa === null ? 1 : (parseInt(dfa, 10) ? 1 : 0),
     RunOnCreate: roc === null ? 1 : (parseInt(roc, 10) ? 1 : 0),

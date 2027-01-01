@@ -45,6 +45,12 @@ typedef struct {
                         // timer is left running in overtime, so without this separate,
                         // longer-lived flag tc_check_expiry would refire on every sweep.
                         // Cleared only by tc_start/tc_extend/tc_reset.
+  uint16_t frac_ms;     // sub-second part (0-999) of an overtime count; 0 outside overtime
+                        // use. RUNNING: fraction of the moment in end_time. PAUSED with
+                        // remaining <= 0: overtime counted beyond -remaining seconds.
+                        // Display only - expiry/wakeup/sort logic stays in whole seconds.
+                        // Sits in what used to be struct padding, so the persisted record
+                        // size is unchanged and no STORE_SCHEMA bump is needed.
 } Timer;
 
 // Parse the TimerConfig string into config-only timers (state IDLE, remaining=
@@ -57,6 +63,16 @@ void tc_format_remaining(char *buf, size_t n, int32_t secs);
 // Fixed-width "HH:MM:SS" (leading zeros, always all fields) so a column of times
 // aligns and is easy to compare at a glance. Writes into buf (size n).
 void tc_format_fixed(char *buf, size_t n, int32_t secs);
+
+// Overtime with hundredths: "-MM:SS.cc", hours left out. Meant for < 1 h.
+void tc_format_overtime_cs(char *buf, size_t n, int64_t overtime_ms);
+
+// True for a 0-length timer, i.e. a stopwatch: always in overtime, never alarms.
+bool tc_is_stopwatch(const Timer *t);
+
+// Milliseconds counted past zero (never negative) by a RUNNING timer in overtime at
+// `now` + `now_ms`, or by a timer PAUSED in overtime (then the time is ignored).
+int64_t tc_overtime_ms(const Timer *t, int64_t now, uint16_t now_ms);
 
 // Seconds left to show for a timer at time `now`. Negative when RUNNING and
 // past end_time (overtime) - not clamped to 0, so display code can show the
@@ -80,6 +96,11 @@ void tc_start(Timer *t, int64_t now);
 void tc_pause(Timer *t, int64_t now);
 void tc_reset(Timer *t, int64_t now);
 
+// Sub-second variants for overtime: tc_pause_ms pauses without losing the fraction,
+// tc_resume_overtime restarts a timer PAUSED in overtime exactly where it stopped.
+void tc_pause_ms(Timer *t, int64_t now, uint16_t now_ms);
+void tc_resume_overtime(Timer *t, int64_t now, uint16_t now_ms);
+
 // Run the timer for `secs` more from `now` (e.g. "+1 min" on the alarm), regardless
 // of its current state. Sets RUNNING, end_time = now + secs, stamps last_used.
 void tc_extend(Timer *t, int32_t secs, int64_t now);
@@ -97,7 +118,8 @@ bool tc_is_overtime(const Timer *t, int64_t now);
 // and alarm_pending, return true (state stays RUNNING - the timer is now "in
 // overtime"). Else false. This is a one-shot "just crossed zero" detector, not a
 // state change; alarm_notified (not alarm_pending) is the re-fire guard, since a
-// perpetually-overtime timer keeps end_time <= now forever.
+// perpetually-overtime timer keeps end_time <= now forever. Always false for a
+// stopwatch (0-length timer): those never owe an alarm.
 bool tc_check_expiry(Timer *t, int64_t now);
 
 // Merge a freshly parsed config (cfg/cfgN) over current runtime state (cur/curN)

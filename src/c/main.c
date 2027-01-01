@@ -70,6 +70,7 @@ static bool s_default_sound_enabled = true; // config: default "Sound" for newly
 static bool s_run_on_create = true; // config: start a newly created timer immediately
 static bool s_keyboard_on_new_timer = true; // config: show label keyboard after "+ New timer" dial confirm
 static bool s_keyboard_on_main_touch = false; // config: show label keyboard after main-view touch dial
+static uint16_t s_app_launch_ms = 0; // millisecond part of s_app_launch_s
 static int64_t s_app_launch_s = 0; // app launch timestamp for launch-sync elapsed
 static uint16_t s_next_local_id = 1; // counter for watch-assigned Timer.id (see next_watch_timer_id)
 
@@ -142,6 +143,13 @@ typedef enum { DELCONF_ACTION, DELCONF_TOGGLE_STOPPED, DELCONF_TOGGLE_RUNNING } 
 static DelConfirmKind s_del_confirm_kind;
 
 static int64_t now_s(void) { return (int64_t)time(NULL); }
+
+// Same clock as now_s(), plus its millisecond part (for overtime hundredths).
+static int64_t now_s_ms(uint16_t *ms) {
+  time_t s;
+  time_ms(&s, ms);
+  return (int64_t)s;
+}
 
 #ifdef APP_TEST_HOOKS
 // Test-only: explicit, per-value display overrides (main list rows/detail
@@ -306,8 +314,10 @@ static int32_t launch_adjust_start_secs_for_timer(const Timer *t, int32_t base) 
     // that's an overtime offset being preserved, not an unset/zero value to
     // floor. Every other case (launch sync globally off, no timer) is a
     // fresh start, so floor it at 1s.
+    // A stopwatch (0-length timer) starts from exactly 0.
     bool is_paused_resume = t && t->state == TS_PAUSED;
-    if (!is_paused_resume && base < 1) { base = 1; }
+    bool is_stopwatch = t && tc_is_stopwatch(t);
+    if (!is_paused_resume && !is_stopwatch && base < 1) { base = 1; }
     return base;
   }
   return launch_adjust_start_secs(base);
@@ -406,6 +416,54 @@ static void close_stale_timer_menus(int timer_idx) {
 static int       s_idle_timeout_sec; // seconds; 0 disables
 static AppTimer *s_idle_timer;
 static bool      s_config_open = false; // true while the phone config page is open (pauses idle)
+static bool      s_overtime_stay_open = true; // config: no idle auto-exit while a timer is in overtime
+
+static bool any_timer_in_overtime(void) {
+  int64_t now = now_s();
+  for (int i = 0; i < s_count; i++) {
+    if (tc_is_overtime(&s_timers[i], now)) { return true; }
+  }
+  return false;
+}
+
+// ---- overtime hundredths: fast redraw of the list ----
+// Runs only while the list is on top and shows a timer under 1 h in overtime,
+// and for OVERTIME_CS_ACTIVE_S after the last button press or touch; after that
+// the normal 1 s tick shows whole seconds, to save battery.
+#define OVERTIME_CS_ACTIVE_S 60
+#define OVERTIME_CS_MAX_S 3600
+#define OVERTIME_CS_REDRAW_MS 70
+static int64_t   s_last_input_s;
+static AppTimer *s_overtime_cs_timer;
+
+static bool overtime_cs_active(void) { return now_s() - s_last_input_s < OVERTIME_CS_ACTIVE_S; }
+
+static bool overtime_cs_redraw_needed(void) {
+  if (!s_menu || window_stack_get_top_window() != s_window) { return false; }
+  if (!overtime_cs_active() || dial_touch_in_progress()) { return false; }
+  int64_t now = now_s();
+  for (int i = 0; i < s_count; i++) {
+    if (tc_is_overtime(&s_timers[i], now) && now - s_timers[i].end_time < OVERTIME_CS_MAX_S) { return true; }
+  }
+  return false;
+}
+
+static void overtime_cs_timer_cb(void *ctx) {
+  s_overtime_cs_timer = NULL;
+  if (!overtime_cs_redraw_needed()) { return; }
+  layer_mark_dirty(menu_layer_get_layer(s_menu));
+  s_overtime_cs_timer = app_timer_register(OVERTIME_CS_REDRAW_MS, overtime_cs_timer_cb, NULL);
+}
+
+static void overtime_cs_ensure(void) {
+  if (s_overtime_cs_timer || !overtime_cs_redraw_needed()) { return; }
+  s_overtime_cs_timer = app_timer_register(OVERTIME_CS_REDRAW_MS, overtime_cs_timer_cb, NULL);
+}
+
+static void note_user_input(void) {
+  s_last_input_s = now_s();
+  overtime_cs_ensure();
+}
 
 static void idle_cancel(void) {
   if (s_idle_timer) { app_timer_cancel(s_idle_timer); s_idle_timer = NULL; }
@@ -419,7 +477,10 @@ static void idle_fire(void *ctx) {
   // stray idle_fire() to quit the app out from under a still-buzzing alarm
   // regardless of how the timer ended up armed.
   if (top == s_alarm_window) { return; }
-  if ((top == s_dial_window || top == s_window) && dial_touch_in_progress()) {
+  // Re-arming (instead of cancelling) lets auto-exit resume by itself once the
+  // touch ends or no timer is in overtime any more.
+  bool overtime_hold = s_overtime_stay_open && any_timer_in_overtime();
+  if (overtime_hold || ((top == s_dial_window || top == s_window) && dial_touch_in_progress())) {
     if (!s_config_open && s_idle_timeout_sec > 0) {
       s_idle_timer = app_timer_register(s_idle_timeout_sec * 1000, idle_fire, NULL);
     }
@@ -428,6 +489,7 @@ static void idle_fire(void *ctx) {
   close_to_watchface();
 }
 static void idle_reset(void) {
+  note_user_input();
   if (s_config_open) return;           // never (re)arm while the phone config page is open
   if (s_idle_timeout_sec <= 0) { idle_cancel(); return; }
   if (s_idle_timer) { app_timer_reschedule(s_idle_timer, s_idle_timeout_sec * 1000); }
@@ -635,7 +697,19 @@ static void ml_scroll_item_bounds_into_view(int item_y, int item_h); // defined 
 static void apply_overwrite_only(int idx, int32_t secs, const char *name); // defined below
 
 static void start_with_secs(Timer *t, int32_t secs) {
-  tc_extend(t, secs, now_s());  // secs may be <=0 (immediate expiry on next sweep/check)
+  uint16_t ms;
+  int64_t now = now_s_ms(&ms);
+  tc_extend(t, secs, now);  // secs may be <=0 (immediate expiry on next sweep/check)
+  if (tc_is_stopwatch(t)) {
+    // Count from the exact moment: this press, or the app launch when launch-synced.
+    t->frac_ms = (s_launch_sync && t->end_time == s_app_launch_s) ? s_app_launch_ms : ms;
+  }
+}
+
+// Whether starting timer `idx` closes back to the watchface. Never for a
+// stopwatch: it is started to be watched.
+static bool start_returns_to_watchface(int idx) {
+  return s_auto_return_start && !tc_is_stopwatch(&s_timers[idx]);
 }
 
 typedef enum { START_FIRED, START_OK } StartTailResult;
@@ -1454,6 +1528,7 @@ static void tick_cb(void *ctx) {
     rearm_wakeup();
     show_next_pending_alarm();
   }
+  overtime_cs_ensure();
   s_tick = app_timer_register(1000, tick_cb, NULL);
 }
 
@@ -1953,7 +2028,11 @@ static void dl_select(MenuLayer *ml, MenuIndex *ci, void *ctx) {
     Timer *t = &s_timers[idx];
     switch (a) {
       case DACT_PAUSE:
-        tc_pause(t, now_s());
+        {
+          uint16_t ms;
+          int64_t now = now_s_ms(&ms);
+          tc_pause_ms(t, now, ms);
+        }
         persist_all();
         rearm_wakeup();
         ensure_ticking();
@@ -1971,7 +2050,13 @@ static void dl_select(MenuLayer *ml, MenuIndex *ci, void *ctx) {
         // starting), falling back to the full duration when unset/zero.
         int32_t base = t->remaining;
         if (!was_paused && base < 1) { base = t->duration; }
-        start_with_secs(t, launch_adjust_start_secs_for_timer(t, base));
+        if (was_paused && base <= 0) {
+          uint16_t ms;
+          int64_t now = now_s_ms(&ms);
+          tc_resume_overtime(t, now, ms);
+        } else {
+          start_with_secs(t, launch_adjust_start_secs_for_timer(t, base));
+        }
         ensure_unnamed_star(idx);
         if (idx == s_new_timer_idx) {
           send_add_timer(t->duration, t->name, t->id);
@@ -1987,7 +2072,7 @@ static void dl_select(MenuLayer *ml, MenuIndex *ci, void *ctx) {
           break;
         }
         if (was_paused) { window_stack_remove(s_detail_window, true); }
-        else if (s_auto_return_start) { show_start_confirmation(idx); }
+        else if (start_returns_to_watchface(idx)) { show_start_confirmation(idx); }
         else { menu_layer_reload_data(s_detail_menu); }
         break;
         }
@@ -2181,7 +2266,7 @@ static void new_timer_label_result(const char *text, void *context) {
       s_new_timer_idx = -1;
       if (str == START_FIRED) { return; }   // s_detail_window already popped above
       select_timer_row(idx);
-      if (s_run_on_create && s_auto_return_start) { show_start_confirmation(idx); }
+      if (s_run_on_create && start_returns_to_watchface(idx)) { show_start_confirmation(idx); }
       else if (s_detail_window && window_stack_contains_window(s_detail_window)) {
         window_stack_remove(s_detail_window, true);
       }
@@ -2439,7 +2524,7 @@ static void detail_appear(Window *w) {
 
 static void dial_appear(Window *w) {
   idle_appear(w);
-  dial_touch_create(window_get_root_layer(w), dial_touch_selected);
+  dial_touch_create(window_get_root_layer(w), dial_touch_selected, note_user_input);
   dial_touch_enable(true);
 }
 
@@ -2838,11 +2923,26 @@ static void ml_draw_detail_line(GContext *gctx, GRect b, const Timer *t, GColor 
   int idx = (int)(t - s_timers);
   char rem[24];
   int32_t detail_secs;
+  bool overtime = false;
+  int64_t overtime_ms = 0;
   if (!remaining_override_get(idx, &detail_secs)) {
     detail_secs = stopped ? t->duration : tc_remaining_now(t, now_s());
+    overtime = tc_is_overtime(t, now_s()) || (paused && t->remaining <= 0);
+    if (overtime) {
+      uint16_t ms;
+      int64_t now = now_s_ms(&ms);
+      overtime_ms = tc_overtime_ms(t, now, ms);
+      // Whole seconds (this text and the elapsed time) flip with the hundredths.
+      detail_secs = -(int32_t)(overtime_ms / 1000);
+    }
+  } else if (!stopped && detail_secs <= 0) {
+    overtime = true;
+    overtime_ms = -(int64_t)detail_secs * 1000;
   }
   if (remaining_override_invalid(idx)) {
     snprintf(rem, sizeof(rem), "BAD");
+  } else if (overtime && overtime_ms < (int64_t)OVERTIME_CS_MAX_S * 1000 && (paused || overtime_cs_active())) {
+    tc_format_overtime_cs(rem, sizeof(rem), overtime_ms);
   } else {
     tc_format_fixed(rem, sizeof(rem), detail_secs);
   }
@@ -3109,7 +3209,7 @@ static void ml_select(MenuLayer *ml, MenuIndex *ci, void *ctx) {
     StartTailResult str = finish_start_tail(idx);
     if (str == START_FIRED) { return; }
     select_timer_row(idx);
-    if (s_auto_return_start) { show_start_confirmation(idx); }   // flash, then pop to watchface
+    if (start_returns_to_watchface(idx)) { show_start_confirmation(idx); }   // flash, then pop to watchface
     return;
   } else {
     open_detail_window(idx, DSTYLE_LEGACY);
@@ -3237,6 +3337,11 @@ static void inbox_received(DictionaryIterator *iter, void *ctx) {
     s_idle_timeout_sec = isec;
     store_save_idleexit(isec);
     idle_reset();
+  }
+  Tuple *otopen = dict_find(iter, MESSAGE_KEY_OvertimeStayOpen);
+  if (otopen) {
+    s_overtime_stay_open = otopen->value->int32 != 0;
+    store_save_overtime_stay_open(s_overtime_stay_open);
   }
   Tuple *ls = dict_find(iter, MESSAGE_KEY_LaunchSync);
   if (ls) {
@@ -3391,14 +3496,17 @@ static void inbox_received(DictionaryIterator *iter, void *ctx) {
         t->last_used = now;
         if (want == TS_RUNNING) {
           t->state = TS_RUNNING;
+          t->frac_ms = 0;
           t->end_time = now + secs;   // secs may be negative: starts already in overtime
           t->alarm_pending = false;
           t->alarm_notified = false;
         } else if (want == TS_PAUSED) {
           t->state = TS_PAUSED;
+          t->frac_ms = 0;
           t->remaining = secs;
         } else {
           t->state = TS_IDLE;
+          t->frac_ms = 0;
           // Matches tc_reset(): a real Stop always snaps back to the full
           // configured duration - "idle with time left off the full
           // duration" isn't a state a real user can ever reach. Without an
@@ -3628,7 +3736,7 @@ static void start_as_new(int32_t secs, bool save_to_phone, const char *name) {
   if (save_to_phone) { send_add_timer(secs, t->name, t->id); }
   if (str == START_FIRED) { return; }
   select_timer_row(idx);
-  if (s_run_on_create && s_auto_return_start) { show_start_confirmation(idx); }   // flash -> watchface
+  if (s_run_on_create && start_returns_to_watchface(idx)) { show_start_confirmation(idx); }   // flash -> watchface
   else if (s_detail_window && window_stack_contains_window(s_detail_window)) {
     window_stack_remove(s_detail_window, true);           // back to the list
   }
@@ -3766,7 +3874,7 @@ static void window_unload(Window *w) {
 
 static void main_appear(Window *w) {
   idle_appear(w);
-  dial_touch_create(window_get_root_layer(w), main_touch_selected);
+  dial_touch_create(window_get_root_layer(w), main_touch_selected, note_user_input);
   dial_touch_enable(true);
 }
 
@@ -3781,7 +3889,8 @@ static void main_disappear(Window *w) {
 }
 
 static void init(void) {
-  s_app_launch_s = now_s();
+  s_app_launch_s = now_s_ms(&s_app_launch_ms);
+  s_last_input_s = s_app_launch_s;
   // Unconditionally clear any of our own wakeups still registered from a
   // previous session, before computing anything else - defends against a
   // stale PERSIST_KEY_WAKEUPID surviving an unclean app termination (crash,
@@ -3815,6 +3924,7 @@ static void init(void) {
   s_keyboard_on_new_timer = store_load_keyboard_new_timer();
   s_keyboard_on_main_touch = store_load_keyboard_main_touch();
   s_idle_timeout_sec = store_load_idleexit();
+  s_overtime_stay_open = store_load_overtime_stay_open();
   s_launch_sync = store_load_launchsync();
   s_next_local_id = store_load_next_local_id();
   s_vibe_pattern = store_load_vibe_pattern();

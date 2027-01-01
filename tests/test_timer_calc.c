@@ -242,7 +242,7 @@ int main(void) {
   // tc_add: leaving overtime (RUNNING) re-arms the one-shot alarm guard, so a
   // later crossing back through zero alarms again instead of being silently
   // swallowed by the guard from the earlier overtime episode.
-  Timer re; memset(&re, 0, sizeof(re)); re.state = TS_RUNNING; re.end_time = 100;
+  Timer re; memset(&re, 0, sizeof(re)); re.duration = 60; re.state = TS_RUNNING; re.end_time = 100;
   re.alarm_pending = true; re.alarm_notified = true;
   tc_add(&re, 1000, 500);              // 100 - overtime at now=500 -> 1100, back in the future
   assert(re.end_time == 1100 && re.alarm_pending == false && re.alarm_notified == false);
@@ -302,6 +302,56 @@ int main(void) {
   an = tc_detail_actions(TS_IDLE, acts);
   assert(an == 4 && acts[0] == DACT_START && acts[1] == DACT_PLUS &&
          acts[2] == DACT_MINUS && acts[3] == DACT_RESTART);
+
+  // --- stopwatch (0-length timer) and overtime hundredths ---
+  {
+    char b[24];
+    Timer sw = { .duration = 0, .state = TS_IDLE };
+    assert(tc_is_stopwatch(&sw));
+    tc_extend(&sw, 0, 1000);
+    sw.frac_ms = 400;                                   // started at 1000.400
+    assert(tc_is_overtime(&sw, 1000));
+    assert(!tc_check_expiry(&sw, 1000) && !sw.alarm_pending);   // never alarms
+    assert(!tc_check_expiry(&sw, 5000) && !sw.alarm_pending);
+    assert(tc_overtime_ms(&sw, 1000, 400) == 0);
+    assert(tc_overtime_ms(&sw, 1000, 100) == 0);        // never negative
+    assert(tc_overtime_ms(&sw, 1072, 740) == 72340);
+    // pause keeps the fraction, resume continues from it
+    tc_pause_ms(&sw, 1072, 740);
+    assert(sw.state == TS_PAUSED && sw.remaining == -72 && sw.frac_ms == 340);
+    assert(tc_overtime_ms(&sw, 9999, 999) == 72340);
+    tc_resume_overtime(&sw, 2000, 100);
+    assert(sw.state == TS_RUNNING && tc_overtime_ms(&sw, 2000, 100) == 72340);
+    assert(tc_overtime_ms(&sw, 2001, 0) == 73240);
+    // pausing within the first second
+    tc_extend(&sw, 0, 3000); sw.frac_ms = 900;
+    tc_pause_ms(&sw, 3001, 100);
+    assert(sw.remaining == 0 && sw.frac_ms == 200);
+    tc_resume_overtime(&sw, 4000, 0);
+    assert(tc_overtime_ms(&sw, 4000, 0) == 200);
+    tc_reset(&sw, 5000);
+    assert(sw.state == TS_IDLE && sw.frac_ms == 0);
+
+    // a countdown still alarms, and its overtime counts from the alarm second
+    Timer cd = { .duration = 60, .remaining = 60, .state = TS_IDLE };
+    tc_start(&cd, 100);
+    assert(tc_check_expiry(&cd, 160) && cd.alarm_pending);
+    assert(tc_overtime_ms(&cd, 160, 250) == 250);
+    // pausing before zero is unchanged
+    tc_start(&cd, 100);
+    tc_pause_ms(&cd, 130, 777);
+    assert(cd.remaining == 30 && cd.frac_ms == 0);
+    // leaving overtime drops the fraction
+    tc_extend(&cd, 60, 100);
+    tc_pause_ms(&cd, 165, 300);
+    assert(cd.remaining == -5 && cd.frac_ms == 300);
+    tc_add(&cd, 60, 170);
+    assert(cd.remaining == 55 && cd.frac_ms == 0);
+
+    tc_format_overtime_cs(b, sizeof(b), 0);        assert(strcmp(b, "-00:00.00") == 0);
+    tc_format_overtime_cs(b, sizeof(b), 72349);    assert(strcmp(b, "-01:12.34") == 0);
+    tc_format_overtime_cs(b, sizeof(b), 3599999);  assert(strcmp(b, "-59:59.99") == 0);
+  }
 
   printf("All timer_calc tests passed\n");
   return 0;

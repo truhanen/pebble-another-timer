@@ -15,6 +15,10 @@ int store_load(Timer *out) {
   for (int i = 0; i < count; i++) {
     if (persist_exists(PERSIST_KEY_TIMER_BASE + i)) {
       persist_read_data(PERSIST_KEY_TIMER_BASE + i, &out[i], sizeof(Timer));
+      // Records written before frac_ms existed hold struct padding there.
+      if (out[i].frac_ms > 999) { out[i].frac_ms = 0; }
+      // Versions that still alarmed for 0-length timers may have left one queued.
+      if (tc_is_stopwatch(&out[i])) { out[i].alarm_pending = false; }
     } else {
       memset(&out[i], 0, sizeof(Timer));
     }
@@ -87,6 +91,15 @@ int store_load_idleexit(void) {
 
 void store_save_idleexit(int seconds) {
   persist_write_int(PERSIST_KEY_IDLEEXIT, seconds);
+}
+
+bool store_load_overtime_stay_open(void) {
+  if (!persist_exists(PERSIST_KEY_OVERTIME_STAY_OPEN)) { return true; }   // default ON
+  return persist_read_bool(PERSIST_KEY_OVERTIME_STAY_OPEN);
+}
+
+void store_save_overtime_stay_open(bool on) {
+  persist_write_bool(PERSIST_KEY_OVERTIME_STAY_OPEN, on);
 }
 
 uint32_t store_load_delete_on_finish_mask(void) {

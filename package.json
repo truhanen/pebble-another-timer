@@ -55,7 +55,8 @@
       "TestSetClockDisplay",
       "TestSetClockDisplayToleranceMinutes",
       "TestSetLaunchElapsedDisplaySec",
-      "TestSetLaunchElapsedDisplayToleranceSec"
+      "TestSetLaunchElapsedDisplayToleranceSec",
+      "OvertimeStayOpen"
     ],
     "resources": {
       "media": [

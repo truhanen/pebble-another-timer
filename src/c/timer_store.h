@@ -31,6 +31,7 @@
 // plan); 24/25 were PERSIST_KEY_RESCUE_TIMER_ID/_WAKEUP_ID (a since-removed
 // fallback wakeup for an evicted early-wake plan). The conflict feature itself
 // was removed once PebbleOS stopped rejecting wakeups near other apps' ones.
+#define PERSIST_KEY_OVERTIME_STAY_OPEN 26 // no idle auto-exit while a timer is in overtime (0/1)
 #define PERSIST_KEY_TIMER_BASE 100   // timer i -> key 100+i (one Timer per key; 256B/key cap)
 #define STORE_SCHEMA 6
 
@@ -61,6 +62,9 @@ void store_save_runningfirst(bool on);
 // Idle auto-exit timeout in seconds (defaults to 15 when unset; 0 = off).
 int store_load_idleexit(void);
 void store_save_idleexit(int seconds);
+// Skip idle auto-exit while any timer is in overtime (defaults to true when unset).
+bool store_load_overtime_stay_open(void);
+void store_save_overtime_stay_open(bool on);
 // Bitmask of "delete on finish" timers (bit i corresponds to row i in persisted timer list).
 uint32_t store_load_delete_on_finish_mask(void);
 void store_save_delete_on_finish_mask(uint32_t mask);
