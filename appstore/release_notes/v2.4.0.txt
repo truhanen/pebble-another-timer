@@ -1,7 +1,7 @@
-- Stopwatch: start a 0-length timer to count up without an alarm.
-- Overtime is shown with hundredths of a second.
-- Battery saver: seconds are hidden after 30 seconds without a button press or touch, so the app can be left open. Any press or touch brings them back, and the last minute of a countdown always shows them. Change the delay or turn it off in the settings.
-- Touch dial: minute segments are visible, and the selected one is highlighted.
-- Touch dial: 0 is easier to select. Keep dragging back past it to set seconds.
-- Automatic exit: the app now stays open while a timer is in overtime. Can be turned off in the settings.
-- Fix: automatic exit now works also while a timer is running.
+- Added stopwatch: start a 0-length timer to count up without an alarm
+- Overtime shows hundredths of a second
+- Added battery saver: seconds are hidden after 30 seconds without a button press or touch, configurable
+- App stays open while a timer is in overtime, configurable
+- Touch dial shows minute segments & highlights the selected one
+- Easier to select 0 in the touch dial, drag further back past it to set seconds
+- Fixed idle auto-exit not working while a timer is running

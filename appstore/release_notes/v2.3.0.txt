@@ -1,6 +1,10 @@
-- "+ New timer" is now at the top of the list.
-- Alarm screen: button labels are rotated along the edges, longer names fit, and a live clock is shown.
-- Alarm screen: dismissing it returns to where you were, the watchface or the app.
-- Exit to watchface after stopping now applies also to timers that are deleted when finished.
-- The main menu no longer wraps around at the end.
-- Fixes: a glitch in the alarm sound, an empty duration in the touch dial, and outdated wakeups at launch.
+- "+ New timer" moved to the top
+- Rotated alarm screen button labels
+- Live clock on the alarm screen
+- More room for long names on the alarm screen
+- Alarm screen now returns to where you were, watchface or app
+- "Exit to watchface after stopping" now applies to delete-on-finish timers
+- Main menu no longer wraps around
+- Fixed alarm sound glitch
+- Fixed empty duration display in the touch dial
+- Fixed stale wakeups at launch

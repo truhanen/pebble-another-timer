@@ -1,1 +1,1 @@
-- Improved alarm screen texts.
+- Improve alarm screen texts

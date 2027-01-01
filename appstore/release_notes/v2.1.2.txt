@@ -1,2 +1,2 @@
-- Reordered some items on the phone config page.
-- Recreated app icon.
+- Reordered some phone config page items
+- Recreated app icon

@@ -1,1 +1,1 @@
-- Fix: the timer list now refreshes when creating several timers with the same duration and without starting them.
+- Fixed a timer list state refresh bug when creating multiple timers with the same duration & run-on-create off
