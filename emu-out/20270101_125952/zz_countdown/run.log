@@ -1,0 +1,40 @@
+[12:00:00] golden mode: comparing/updating /golden/zz_countdown (fuzz=0%) - remember to make any live displays deterministic yourself first (an app-side freeze hook, or a CMD emu-set-time step as a fallback); this runner does not do it for you
+[12:00:00] sequence: /tmp/pebble-proj.pE8OTV/tests/functional/sequences/walkthroughs/zz_countdown.seq
+[12:00:00] platform=emery vnc=1 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
+[12:00:00] output dir: /out/20270101_125952/zz_countdown
+[12:00:00] [/tmp/pebble-proj.pE8OTV/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:23] KILL
+[12:00:00] + pebble kill
+[12:00:00] [/tmp/pebble-proj.pE8OTV/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:24] WIPE
+[12:00:00] + pebble wipe
+[12:00:00] [/tmp/pebble-proj.pE8OTV/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:25] INSTALL
+[12:00:01] + pebble install --emulator emery --vnc
+[12:00:07] [/tmp/pebble-proj.pE8OTV/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:26] SLEEP 3
+[12:00:10] [/tmp/pebble-proj.pE8OTV/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:53] APPMSG --int 10011=0
+[12:00:10] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0
+[12:00:11] [/tmp/pebble-proj.pE8OTV/tests/functional/sequences/walkthroughs/zz_countdown.seq:2] APPMSG --int 10003=0 10018=0
+[12:00:11] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10003=0 10018=0
+[12:00:11] [/tmp/pebble-proj.pE8OTV/tests/functional/sequences/walkthroughs/zz_countdown.seq:3] APPMSG --string 10000="$(printf 'Tea\0373\0377')"
+[12:00:11] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --string 10000=Tea37
+[12:00:12] [/tmp/pebble-proj.pE8OTV/tests/functional/sequences/walkthroughs/zz_countdown.seq:4] SLEEP 1
+[12:00:13] [/tmp/pebble-proj.pE8OTV/tests/functional/sequences/walkthroughs/zz_countdown.seq:5] TAP down
+[12:00:13] + pebble emu-button --emulator emery --vnc click down --duration 150
+[12:00:15] [/tmp/pebble-proj.pE8OTV/tests/functional/sequences/walkthroughs/zz_countdown.seq:6] TAP select
+[12:00:15] + pebble emu-button --emulator emery --vnc click select --duration 150
+[12:00:16] [/tmp/pebble-proj.pE8OTV/tests/functional/sequences/walkthroughs/zz_countdown.seq:7] SLEEP 5
+[12:00:21] [/tmp/pebble-proj.pE8OTV/tests/functional/sequences/walkthroughs/zz_countdown.seq:8] SCREENSHOT alarm_after_3s
+[12:00:21] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/zz_countdown/01_alarm_after_3s.png
+[12:00:22] [/tmp/pebble-proj.pE8OTV/tests/functional/sequences/walkthroughs/zz_countdown.seq:9] TAP back
+[12:00:22] + pebble emu-button --emulator emery --vnc click back --duration 150
+[12:00:23] [/tmp/pebble-proj.pE8OTV/tests/functional/sequences/walkthroughs/zz_countdown.seq:10] SLEEP 1
+[12:00:24] [/tmp/pebble-proj.pE8OTV/tests/functional/sequences/walkthroughs/zz_countdown.seq:11] SCREENSHOT overtime_hundredths
+[12:00:24] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/zz_countdown/02_overtime_hundredths.png
+[12:00:25] [/tmp/pebble-proj.pE8OTV/tests/functional/sequences/walkthroughs/zz_countdown.seq:12] APPMSG --int 10020=0 10021=1 10022=-3700
+[12:00:25] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10021=1 10022=-3700
+[12:00:26] [/tmp/pebble-proj.pE8OTV/tests/functional/sequences/walkthroughs/zz_countdown.seq:13] SLEEP 1
+[12:00:27] [/tmp/pebble-proj.pE8OTV/tests/functional/sequences/walkthroughs/zz_countdown.seq:14] TAP back
+[12:00:27] + pebble emu-button --emulator emery --vnc click back --duration 150
+[12:00:28] [/tmp/pebble-proj.pE8OTV/tests/functional/sequences/walkthroughs/zz_countdown.seq:15] SLEEP 1
+[12:00:29] [/tmp/pebble-proj.pE8OTV/tests/functional/sequences/walkthroughs/zz_countdown.seq:16] SCREENSHOT overtime_over_an_hour
+[12:00:29] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/zz_countdown/03_overtime_over_an_hour.png
+[12:00:30] sequence PASSED - log: /out/20270101_125952/zz_countdown/run.log
+[12:00:30] ERROR: no golden baseline at /golden/zz_countdown - run with --update-golden first

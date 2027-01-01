@@ -1,0 +1,73 @@
+[12:00:00] golden mode: comparing/updating /golden/edit_vibration_sound_toggle (fuzz=0%) - remember to make any live displays deterministic yourself first (an app-side freeze hook, or a CMD emu-set-time step as a fallback); this runner does not do it for you
+[12:00:00] sequence: /tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/edit_vibration_sound_toggle.seq
+[12:00:00] platform=emery vnc=1 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
+[12:00:00] output dir: /out/20270101_125952/edit_vibration_sound_toggle
+[12:00:00] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:23] KILL
+[12:00:00] + pebble kill
+[12:00:00] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:24] WIPE
+[12:00:00] + pebble wipe
+[12:00:01] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:25] INSTALL
+[12:00:01] + pebble install --emulator emery --vnc
+[12:00:07] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:26] SLEEP 3
+[12:00:10] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:53] APPMSG --int 10011=0
+[12:00:10] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0
+[12:00:11] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/edit_vibration_sound_toggle.seq:10] APPMSG --string 10000="$(printf 'Quick Timer\0375\0371')"
+[12:00:11] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --string 10000=Quick Timer51
+[12:00:12] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/edit_vibration_sound_toggle.seq:11] SLEEP 1
+[12:00:13] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/edit_vibration_sound_toggle.seq:18] TAP down
+[12:00:13] + pebble emu-button --emulator emery --vnc click down --duration 150
+[12:00:14] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/edit_vibration_sound_toggle.seq:19] LONGPRESS select
+[12:00:14] + pebble emu-button --emulator emery --vnc click select --duration 700
+[12:00:16] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/edit_vibration_sound_toggle.seq:20] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:16] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:16] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/edit_vibration_sound_toggle.seq:21] SCREENSHOT edit_menu
+[12:00:16] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/edit_vibration_sound_toggle/01_edit_menu.png
+[12:00:17] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/edit_vibration_sound_toggle.seq:22] TAP down
+[12:00:17] + pebble emu-button --emulator emery --vnc click down --duration 150
+[12:00:19] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/edit_vibration_sound_toggle.seq:23] TAP down
+[12:00:19] + pebble emu-button --emulator emery --vnc click down --duration 150
+[12:00:20] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/edit_vibration_sound_toggle.seq:24] TAP down
+[12:00:20] + pebble emu-button --emulator emery --vnc click down --duration 150
+[12:00:21] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/edit_vibration_sound_toggle.seq:25] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:21] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:22] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/edit_vibration_sound_toggle.seq:26] SCREENSHOT vibration_row_selected
+[12:00:22] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/edit_vibration_sound_toggle/02_vibration_row_selected.png
+[12:00:23] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/edit_vibration_sound_toggle.seq:27] TAP select
+[12:00:23] + pebble emu-button --emulator emery --vnc click select --duration 150
+[12:00:24] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/edit_vibration_sound_toggle.seq:28] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:24] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:25] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/edit_vibration_sound_toggle.seq:29] SCREENSHOT vibration_toggled_off
+[12:00:25] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/edit_vibration_sound_toggle/03_vibration_toggled_off.png
+[12:00:26] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/edit_vibration_sound_toggle.seq:30] TAP down
+[12:00:26] + pebble emu-button --emulator emery --vnc click down --duration 150
+[12:00:27] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/edit_vibration_sound_toggle.seq:31] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:27] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:28] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/edit_vibration_sound_toggle.seq:32] SCREENSHOT sound_row_selected
+[12:00:28] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/edit_vibration_sound_toggle/04_sound_row_selected.png
+[12:00:29] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/edit_vibration_sound_toggle.seq:33] TAP select
+[12:00:29] + pebble emu-button --emulator emery --vnc click select --duration 150
+[12:00:30] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/edit_vibration_sound_toggle.seq:34] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:30] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:31] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/edit_vibration_sound_toggle.seq:35] SCREENSHOT sound_toggled_off
+[12:00:31] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/edit_vibration_sound_toggle/05_sound_toggled_off.png
+[12:00:32] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/edit_vibration_sound_toggle.seq:36] TAP back
+[12:00:32] + pebble emu-button --emulator emery --vnc click back --duration 150
+[12:00:33] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/edit_vibration_sound_toggle.seq:38] APPMSG --int 10020=0 10021=1 10022=5
+[12:00:33] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10021=1 10022=5
+[12:00:34] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/edit_vibration_sound_toggle.seq:39] SLEEP 1
+[12:00:35] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/edit_vibration_sound_toggle.seq:40] SLEEP 7
+[12:00:42] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/edit_vibration_sound_toggle.seq:50] APPMSG --int 10020=0 10027=-8 10028=5 10031=0 --string 10029="12:00"
+[12:00:42] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10027=-8 10028=5 10031=0 --string 10029=12:00
+[12:00:42] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/edit_vibration_sound_toggle.seq:51] SCREENSHOT alarm_still_shows_with_both_disabled
+[12:00:42] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/edit_vibration_sound_toggle/06_alarm_still_shows_with_both_disabled.png
+[12:00:44] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/edit_vibration_sound_toggle.seq:52] TAP down
+[12:00:44] + pebble emu-button --emulator emery --vnc click down --duration 150
+[12:00:45] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/edit_vibration_sound_toggle.seq:53] SLEEP 1
+[12:00:46] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/edit_vibration_sound_toggle.seq:57] APPMSG --int 10020=0 10027=5 10028=2 10031=0 --string 10029="12:00"
+[12:00:46] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10027=5 10028=2 10031=0 --string 10029=12:00
+[12:00:47] [/tmp/pebble-proj.vsmCYo/tests/functional/sequences/walkthroughs/edit_vibration_sound_toggle.seq:58] SCREENSHOT dismissed_cleanly
+[12:00:47] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/edit_vibration_sound_toggle/07_dismissed_cleanly.png
+[12:00:48] sequence PASSED - log: /out/20270101_125952/edit_vibration_sound_toggle/run.log
+[12:00:48] ERROR: golden mismatch: 01_edit_menu.png differs (14 pixel(s), fuzz=0%) - see /out/20270101_125952/edit_vibration_sound_toggle/diffs/01_edit_menu.png
+[12:00:48] ERROR: golden mismatch: 06_alarm_still_shows_with_both_disabled.png differs (8 pixel(s), fuzz=0%) - see /out/20270101_125952/edit_vibration_sound_toggle/diffs/06_alarm_still_shows_with_both_disabled.png
+[12:00:48] ERROR: golden comparison FAILED against /golden/edit_vibration_sound_toggle

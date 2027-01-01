@@ -1,0 +1,46 @@
+[12:00:01] golden mode: comparing/updating /golden/edit_label_open_cancel (fuzz=0%) - remember to make any live displays deterministic yourself first (an app-side freeze hook, or a CMD emu-set-time step as a fallback); this runner does not do it for you
+[12:00:01] sequence: /tmp/pebble-proj.F9XMKb/tests/functional/sequences/walkthroughs/edit_label_open_cancel.seq
+[12:00:01] platform=emery vnc=1 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
+[12:00:01] output dir: /out/20270101_125952/edit_label_open_cancel
+[12:00:01] [/tmp/pebble-proj.F9XMKb/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:23] KILL
+[12:00:01] + pebble kill
+[12:00:01] [/tmp/pebble-proj.F9XMKb/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:24] WIPE
+[12:00:01] + pebble wipe
+[12:00:02] [/tmp/pebble-proj.F9XMKb/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:25] INSTALL
+[12:00:02] + pebble install --emulator emery --vnc
+[12:00:08] [/tmp/pebble-proj.F9XMKb/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:26] SLEEP 3
+[12:00:11] [/tmp/pebble-proj.F9XMKb/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:53] APPMSG --int 10011=0
+[12:00:11] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0
+[12:00:11] [/tmp/pebble-proj.F9XMKb/tests/functional/sequences/walkthroughs/edit_label_open_cancel.seq:11] APPMSG --string 10000="$(printf 'Original Name\037300\0371')"
+[12:00:11] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --string 10000=Original Name3001
+[12:00:12] [/tmp/pebble-proj.F9XMKb/tests/functional/sequences/walkthroughs/edit_label_open_cancel.seq:12] SLEEP 1
+[12:00:13] [/tmp/pebble-proj.F9XMKb/tests/functional/sequences/walkthroughs/edit_label_open_cancel.seq:13] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:13] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:14] [/tmp/pebble-proj.F9XMKb/tests/functional/sequences/walkthroughs/edit_label_open_cancel.seq:14] SCREENSHOT initial_list
+[12:00:14] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/edit_label_open_cancel/01_initial_list.png
+[12:00:15] [/tmp/pebble-proj.F9XMKb/tests/functional/sequences/walkthroughs/edit_label_open_cancel.seq:18] TAP down
+[12:00:15] + pebble emu-button --emulator emery --vnc click down --duration 150
+[12:00:17] [/tmp/pebble-proj.F9XMKb/tests/functional/sequences/walkthroughs/edit_label_open_cancel.seq:19] LONGPRESS select
+[12:00:17] + pebble emu-button --emulator emery --vnc click select --duration 700
+[12:00:18] [/tmp/pebble-proj.F9XMKb/tests/functional/sequences/walkthroughs/edit_label_open_cancel.seq:20] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:18] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:19] [/tmp/pebble-proj.F9XMKb/tests/functional/sequences/walkthroughs/edit_label_open_cancel.seq:21] SCREENSHOT edit_menu
+[12:00:19] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/edit_label_open_cancel/02_edit_menu.png
+[12:00:20] [/tmp/pebble-proj.F9XMKb/tests/functional/sequences/walkthroughs/edit_label_open_cancel.seq:22] TAP down
+[12:00:20] + pebble emu-button --emulator emery --vnc click down --duration 150
+[12:00:21] [/tmp/pebble-proj.F9XMKb/tests/functional/sequences/walkthroughs/edit_label_open_cancel.seq:23] TAP select
+[12:00:21] + pebble emu-button --emulator emery --vnc click select --duration 150
+[12:00:22] [/tmp/pebble-proj.F9XMKb/tests/functional/sequences/walkthroughs/edit_label_open_cancel.seq:24] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:22] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:23] [/tmp/pebble-proj.F9XMKb/tests/functional/sequences/walkthroughs/edit_label_open_cancel.seq:25] SCREENSHOT label_keyboard_open
+[12:00:23] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/edit_label_open_cancel/03_label_keyboard_open.png
+[12:00:24] [/tmp/pebble-proj.F9XMKb/tests/functional/sequences/walkthroughs/edit_label_open_cancel.seq:26] TAP back
+[12:00:24] + pebble emu-button --emulator emery --vnc click back --duration 150
+[12:00:25] [/tmp/pebble-proj.F9XMKb/tests/functional/sequences/walkthroughs/edit_label_open_cancel.seq:27] SLEEP 1
+[12:00:26] [/tmp/pebble-proj.F9XMKb/tests/functional/sequences/walkthroughs/edit_label_open_cancel.seq:28] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:26] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:27] [/tmp/pebble-proj.F9XMKb/tests/functional/sequences/walkthroughs/edit_label_open_cancel.seq:29] SCREENSHOT name_should_be_unchanged
+[12:00:27] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/edit_label_open_cancel/04_name_should_be_unchanged.png
+[12:00:28] sequence PASSED - log: /out/20270101_125952/edit_label_open_cancel/run.log
+[12:00:28] ERROR: golden mismatch: 03_label_keyboard_open.png differs (66 pixel(s), fuzz=0%) - see /out/20270101_125952/edit_label_open_cancel/diffs/03_label_keyboard_open.png
+[12:00:28] ERROR: golden comparison FAILED against /golden/edit_label_open_cancel

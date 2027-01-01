@@ -1,0 +1,58 @@
+[12:00:00] golden mode: comparing/updating /golden/touch_keyboard_label (fuzz=0%) - remember to make any live displays deterministic yourself first (an app-side freeze hook, or a CMD emu-set-time step as a fallback); this runner does not do it for you
+[12:00:00] sequence: /tmp/pebble-proj.BLzeCN/tests/functional/sequences/walkthroughs/touch_keyboard_label.seq
+[12:00:00] platform=emery vnc=0 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
+[12:00:00] output dir: /out/20270101_125952/touch_keyboard_label
+[12:00:00] [/tmp/pebble-proj.BLzeCN/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:23] KILL
+[12:00:00] + pebble kill
+[12:00:01] [/tmp/pebble-proj.BLzeCN/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:24] WIPE
+[12:00:01] + pebble wipe
+[12:00:01] [/tmp/pebble-proj.BLzeCN/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:25] INSTALL
+[12:00:01] + pebble install --emulator emery
+[12:00:07] [/tmp/pebble-proj.BLzeCN/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:26] SLEEP 3
+[12:00:10] [/tmp/pebble-proj.BLzeCN/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:53] APPMSG --int 10011=0
+[12:00:10] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0
+[12:00:11] [/tmp/pebble-proj.BLzeCN/tests/functional/sequences/walkthroughs/touch_keyboard_label.seq:42] APPMSG --int 10015=0 10003=0
+[12:00:11] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10015=0 10003=0
+[12:00:12] [/tmp/pebble-proj.BLzeCN/tests/functional/sequences/walkthroughs/touch_keyboard_label.seq:43] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:12] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:13] [/tmp/pebble-proj.BLzeCN/tests/functional/sequences/walkthroughs/touch_keyboard_label.seq:44] SCREENSHOT list_empty
+[12:00:13] + pebble screenshot --emulator emery --no-open /out/20270101_125952/touch_keyboard_label/01_list_empty.png
+[12:00:14] [/tmp/pebble-proj.BLzeCN/tests/functional/sequences/walkthroughs/touch_keyboard_label.seq:46] TAP select
+[12:00:14] + pebble emu-button --emulator emery click select --duration 150
+[12:00:15] [/tmp/pebble-proj.BLzeCN/tests/functional/sequences/walkthroughs/touch_keyboard_label.seq:47] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:15] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:16] [/tmp/pebble-proj.BLzeCN/tests/functional/sequences/walkthroughs/touch_keyboard_label.seq:48] SCREENSHOT duration_dial_default
+[12:00:16] + pebble screenshot --emulator emery --no-open /out/20270101_125952/touch_keyboard_label/02_duration_dial_default.png
+[12:00:17] [/tmp/pebble-proj.BLzeCN/tests/functional/sequences/walkthroughs/touch_keyboard_label.seq:86] TOUCHDOWN 170 135
+[12:00:17] + xdotool mousemove --window 2097160 170 135 mousedown 1
+[12:00:17] [/tmp/pebble-proj.BLzeCN/tests/functional/sequences/walkthroughs/touch_keyboard_label.seq:87] SLEEP 1.2
+[12:00:18] [/tmp/pebble-proj.BLzeCN/tests/functional/sequences/walkthroughs/touch_keyboard_label.seq:88] TOUCHUP
+[12:00:18] + xdotool mouseup 1
+[12:00:18] [/tmp/pebble-proj.BLzeCN/tests/functional/sequences/walkthroughs/touch_keyboard_label.seq:101] SLEEP 4.5
+[12:00:23] [/tmp/pebble-proj.BLzeCN/tests/functional/sequences/walkthroughs/touch_keyboard_label.seq:102] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:23] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:24] [/tmp/pebble-proj.BLzeCN/tests/functional/sequences/walkthroughs/touch_keyboard_label.seq:103] SCREENSHOT keyboard_open
+[12:00:24] + pebble screenshot --emulator emery --no-open /out/20270101_125952/touch_keyboard_label/03_keyboard_open.png
+[12:00:25] [/tmp/pebble-proj.BLzeCN/tests/functional/sequences/walkthroughs/touch_keyboard_label.seq:108] TOUCH 166 113 0.1
+[12:00:25] + xdotool mousemove --window 2097160 166 113 mousedown 1 sleep 0.1 mouseup 1
+[12:00:25] [/tmp/pebble-proj.BLzeCN/tests/functional/sequences/walkthroughs/touch_keyboard_label.seq:109] TOUCH 166 113 0.1
+[12:00:25] + xdotool mousemove --window 2097160 166 113 mousedown 1 sleep 0.1 mouseup 1
+[12:00:25] [/tmp/pebble-proj.BLzeCN/tests/functional/sequences/walkthroughs/touch_keyboard_label.seq:110] TOUCH 166 113 0.1
+[12:00:25] + xdotool mousemove --window 2097160 166 113 mousedown 1 sleep 0.1 mouseup 1
+[12:00:25] [/tmp/pebble-proj.BLzeCN/tests/functional/sequences/walkthroughs/touch_keyboard_label.seq:116] TOUCH 100 113 0.1
+[12:00:25] + xdotool mousemove --window 2097160 100 113 mousedown 1 sleep 0.1 mouseup 1
+[12:00:25] [/tmp/pebble-proj.BLzeCN/tests/functional/sequences/walkthroughs/touch_keyboard_label.seq:117] TOUCH 100 113 0.1
+[12:00:25] + xdotool mousemove --window 2097160 100 113 mousedown 1 sleep 0.1 mouseup 1
+[12:00:25] [/tmp/pebble-proj.BLzeCN/tests/functional/sequences/walkthroughs/touch_keyboard_label.seq:118] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:25] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:26] [/tmp/pebble-proj.BLzeCN/tests/functional/sequences/walkthroughs/touch_keyboard_label.seq:119] SCREENSHOT keyboard_typed
+[12:00:26] + pebble screenshot --emulator emery --no-open /out/20270101_125952/touch_keyboard_label/04_keyboard_typed.png
+[12:00:27] [/tmp/pebble-proj.BLzeCN/tests/functional/sequences/walkthroughs/touch_keyboard_label.seq:123] TAP select
+[12:00:27] + pebble emu-button --emulator emery click select --duration 150
+[12:00:28] [/tmp/pebble-proj.BLzeCN/tests/functional/sequences/walkthroughs/touch_keyboard_label.seq:124] SLEEP 0.5
+[12:00:29] [/tmp/pebble-proj.BLzeCN/tests/functional/sequences/walkthroughs/touch_keyboard_label.seq:125] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:29] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:30] [/tmp/pebble-proj.BLzeCN/tests/functional/sequences/walkthroughs/touch_keyboard_label.seq:126] SCREENSHOT timer_created
+[12:00:30] + pebble screenshot --emulator emery --no-open /out/20270101_125952/touch_keyboard_label/05_timer_created.png
+[12:00:31] sequence PASSED - log: /out/20270101_125952/touch_keyboard_label/run.log
+[12:00:31] golden comparison PASSED against /golden/touch_keyboard_label

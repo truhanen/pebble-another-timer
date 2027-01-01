@@ -1,0 +1,46 @@
+[12:00:00] golden mode: comparing/updating /golden/alarm_multiple_queue (fuzz=0%) - remember to make any live displays deterministic yourself first (an app-side freeze hook, or a CMD emu-set-time step as a fallback); this runner does not do it for you
+[12:00:00] sequence: /tmp/pebble-proj.HAu8jO/tests/functional/sequences/walkthroughs/alarm_multiple_queue.seq
+[12:00:00] platform=emery vnc=1 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
+[12:00:00] output dir: /out/20270101_125952/alarm_multiple_queue
+[12:00:00] [/tmp/pebble-proj.HAu8jO/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:23] KILL
+[12:00:00] + pebble kill
+[12:00:01] [/tmp/pebble-proj.HAu8jO/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:24] WIPE
+[12:00:01] + pebble wipe
+[12:00:01] [/tmp/pebble-proj.HAu8jO/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:25] INSTALL
+[12:00:01] + pebble install --emulator emery --vnc
+[12:00:07] [/tmp/pebble-proj.HAu8jO/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:26] SLEEP 3
+[12:00:10] [/tmp/pebble-proj.HAu8jO/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:53] APPMSG --int 10011=0
+[12:00:10] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0
+[12:00:11] [/tmp/pebble-proj.HAu8jO/tests/functional/sequences/walkthroughs/alarm_multiple_queue.seq:13] APPMSG --int 10018=0
+[12:00:11] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10018=0
+[12:00:12] [/tmp/pebble-proj.HAu8jO/tests/functional/sequences/walkthroughs/alarm_multiple_queue.seq:14] APPMSG --string 10000="$(printf 'Timer A\0375\0371\036Timer B\0375\0372')"
+[12:00:12] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --string 10000=Timer A51Timer B52
+[12:00:13] [/tmp/pebble-proj.HAu8jO/tests/functional/sequences/walkthroughs/alarm_multiple_queue.seq:15] SLEEP 1
+[12:00:14] [/tmp/pebble-proj.HAu8jO/tests/functional/sequences/walkthroughs/alarm_multiple_queue.seq:16] APPMSG --int 10020=0 10021=1 10022=5
+[12:00:14] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10021=1 10022=5
+[12:00:15] [/tmp/pebble-proj.HAu8jO/tests/functional/sequences/walkthroughs/alarm_multiple_queue.seq:17] APPMSG --int 10020=1 10021=1 10022=5
+[12:00:15] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=1 10021=1 10022=5
+[12:00:16] [/tmp/pebble-proj.HAu8jO/tests/functional/sequences/walkthroughs/alarm_multiple_queue.seq:29] SLEEP 16
+[12:00:32] [/tmp/pebble-proj.HAu8jO/tests/functional/sequences/walkthroughs/alarm_multiple_queue.seq:61] SLEEP 7
+[12:00:39] [/tmp/pebble-proj.HAu8jO/tests/functional/sequences/walkthroughs/alarm_multiple_queue.seq:62] APPMSG --int 10020=0 10027=-27 10028=8 10031=0 --string 10029="12:00"
+[12:00:39] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10027=-27 10028=8 10031=0 --string 10029=12:00
+[12:00:39] [/tmp/pebble-proj.HAu8jO/tests/functional/sequences/walkthroughs/alarm_multiple_queue.seq:63] SCREENSHOT first_alarm_showing
+[12:00:39] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/alarm_multiple_queue/01_first_alarm_showing.png
+[12:00:41] [/tmp/pebble-proj.HAu8jO/tests/functional/sequences/walkthroughs/alarm_multiple_queue.seq:70] TAP down
+[12:00:41] + pebble emu-button --emulator emery --vnc click down --duration 150
+[12:00:42] [/tmp/pebble-proj.HAu8jO/tests/functional/sequences/walkthroughs/alarm_multiple_queue.seq:71] SLEEP 1
+[12:00:43] [/tmp/pebble-proj.HAu8jO/tests/functional/sequences/walkthroughs/alarm_multiple_queue.seq:72] APPMSG --int 10020=1 10027=-32 10028=10 10031=0 --string 10029="12:00"
+[12:00:43] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=1 10027=-32 10028=10 10031=0 --string 10029=12:00
+[12:00:44] [/tmp/pebble-proj.HAu8jO/tests/functional/sequences/walkthroughs/alarm_multiple_queue.seq:73] SCREENSHOT second_alarm_should_now_be_showing
+[12:00:44] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/alarm_multiple_queue/02_second_alarm_should_now_be_showing.png
+[12:00:45] [/tmp/pebble-proj.HAu8jO/tests/functional/sequences/walkthroughs/alarm_multiple_queue.seq:78] TAP down
+[12:00:45] + pebble emu-button --emulator emery --vnc click down --duration 150
+[12:00:46] [/tmp/pebble-proj.HAu8jO/tests/functional/sequences/walkthroughs/alarm_multiple_queue.seq:79] SLEEP 1
+[12:00:47] [/tmp/pebble-proj.HAu8jO/tests/functional/sequences/walkthroughs/alarm_multiple_queue.seq:80] APPMSG --int 10020=0 10027=5 10028=2 10031=0 --string 10029="12:00"
+[12:00:47] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10027=5 10028=2 10031=0 --string 10029=12:00
+[12:00:48] [/tmp/pebble-proj.HAu8jO/tests/functional/sequences/walkthroughs/alarm_multiple_queue.seq:81] APPMSG --int 10020=1 10027=5 10028=2 10031=0 --string 10029="12:00"
+[12:00:48] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=1 10027=5 10028=2 10031=0 --string 10029=12:00
+[12:00:49] [/tmp/pebble-proj.HAu8jO/tests/functional/sequences/walkthroughs/alarm_multiple_queue.seq:82] SCREENSHOT both_dismissed_back_to_list
+[12:00:49] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/alarm_multiple_queue/03_both_dismissed_back_to_list.png
+[12:00:50] sequence PASSED - log: /out/20270101_125952/alarm_multiple_queue/run.log
+[12:00:50] golden comparison PASSED against /golden/alarm_multiple_queue

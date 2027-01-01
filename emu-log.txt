@@ -1,0 +1,150 @@
+[job_8] [12:00:25] [/tmp/pebble-proj.mPiajO/tests/functional/sequences/walkthroughs/create_new_timer_wizard_run_on_create.seq:38] SCREENSHOT should_already_be_running_and_near_watchface --mask-rect 170x45+15+93
+[job_8] [12:00:25] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/create_new_timer_wizard_run_on_create/04_should_already_be_running_and_near_watchface.png
+[job_8] WARNING:pebble_tool.sdk.manager:eng-dash list failed (eng-dash request to /api/sdk/list failed: HTTPSConnectionPool(host='dash.repebble.com', port=443): Max retries exceeded with url: /api/sdk/list (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:992)')))); falling back to https://sdk.repebble.com
+[job_8] N/A%[=                                                      ]   0.0 B/s 0:00:00
+[job_8] N/A%[=                                                    ] 188.3 KiB/s 0:00:00
+[job_8] N/A%[=                                                    ] 281.8 KiB/s 0:00:00
+[job_8] N/A%[=                                                    ] 253.4 KiB/s 0:00:00
+[job_8] Saved screenshot to /out/20270101_125952/create_new_timer_wizard_run_on_create/04_should_already_be_running_and_near_watchface.png
+[job_8] [12:00:26] sequence PASSED - log: /out/20270101_125952/create_new_timer_wizard_run_on_create/run.log
+[job_8] [12:00:26] golden comparison PASSED against /golden/create_new_timer_wizard_run_on_create
+[job_9] [12:00:00] golden mode: comparing/updating /golden/edit_after_finished_delete_toggle (fuzz=0%) - remember to make any live displays deterministic yourself first (an app-side freeze hook, or a CMD emu-set-time step as a fallback); this runner does not do it for you
+[job_9] [12:00:00] sequence: /tmp/pebble-proj.SWPsye/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq
+[job_9] [12:00:00] platform=emery vnc=1 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
+[job_9] [12:00:00] output dir: /out/20270101_125952/edit_after_finished_delete_toggle
+[job_9] [12:00:00] [/tmp/pebble-proj.SWPsye/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:23] KILL
+[job_9] [12:00:00] + pebble kill
+[job_9] WARNING:pebble_tool.sdk.manager:eng-dash list failed (eng-dash request to /api/sdk/list failed: HTTPSConnectionPool(host='dash.repebble.com', port=443): Max retries exceeded with url: /api/sdk/list (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:992)')))); falling back to https://sdk.repebble.com
+[job_9] [12:00:01] [/tmp/pebble-proj.SWPsye/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:24] WIPE
+[job_9] [12:00:01] + pebble wipe
+[job_9] WARNING:pebble_tool.sdk.manager:eng-dash list failed (eng-dash request to /api/sdk/list failed: HTTPSConnectionPool(host='dash.repebble.com', port=443): Max retries exceeded with url: /api/sdk/list (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:992)')))); falling back to https://sdk.repebble.com
+[job_9] [12:00:01] [/tmp/pebble-proj.SWPsye/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:25] INSTALL
+[job_9] [12:00:01] + pebble install --emulator emery --vnc
+[job_9] WARNING:pebble_tool.sdk.manager:eng-dash list failed (eng-dash request to /api/sdk/list failed: HTTPSConnectionPool(host='dash.repebble.com', port=443): Max retries exceeded with url: /api/sdk/list (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:992)')))); falling back to https://sdk.repebble.com
+[job_9] Launching VNC...
+[job_9] Installing app...
+[job_9] App install succeeded.
+[job_9] [12:00:07] [/tmp/pebble-proj.SWPsye/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:26] SLEEP 3
+[job_9] [12:00:10] [/tmp/pebble-proj.SWPsye/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:53] APPMSG --int 10011=0
+[job_9] [12:00:10] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0
+[job_9] WARNING:pebble_tool.sdk.manager:eng-dash list failed (eng-dash request to /api/sdk/list failed: HTTPSConnectionPool(host='dash.repebble.com', port=443): Max retries exceeded with url: /api/sdk/list (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:992)')))); falling back to https://sdk.repebble.com
+[job_9] [12:00:11] [/tmp/pebble-proj.SWPsye/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:17] APPMSG --string 10000="$(printf 'Quick Timer\0375\0371')"
+[job_9] [12:00:11] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --string 10000=Quick Timer51
+[job_9] WARNING:pebble_tool.sdk.manager:eng-dash list failed (eng-dash request to /api/sdk/list failed: HTTPSConnectionPool(host='dash.repebble.com', port=443): Max retries exceeded with url: /api/sdk/list (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:992)')))); falling back to https://sdk.repebble.com
+[job_9] [12:00:12] [/tmp/pebble-proj.SWPsye/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:18] SLEEP 1
+[job_9] [12:00:13] [/tmp/pebble-proj.SWPsye/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:19] APPMSG --int 10031=0 --string 10029="12:00"
+[job_9] [12:00:13] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[job_9] WARNING:pebble_tool.sdk.manager:eng-dash list failed (eng-dash request to /api/sdk/list failed: HTTPSConnectionPool(host='dash.repebble.com', port=443): Max retries exceeded with url: /api/sdk/list (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:992)')))); falling back to https://sdk.repebble.com
+[job_9] [12:00:14] [/tmp/pebble-proj.SWPsye/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:20] SCREENSHOT initial_idle
+[job_9] [12:00:14] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/edit_after_finished_delete_toggle/01_initial_idle.png
+[job_9] WARNING:pebble_tool.sdk.manager:eng-dash list failed (eng-dash request to /api/sdk/list failed: HTTPSConnectionPool(host='dash.repebble.com', port=443): Max retries exceeded with url: /api/sdk/list (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:992)')))); falling back to https://sdk.repebble.com
+[job_9] N/A%[=                                                      ]   0.0 B/s 0:00:00
+[job_9] N/A%[=                                                    ] 203.2 KiB/s 0:00:00
+[job_9] N/A%[=                                                    ] 284.4 KiB/s 0:00:00
+[job_9] Saved screenshot to /out/20270101_125952/edit_after_finished_delete_toggle/01_initial_idle.png
+[job_9] [12:00:15] [/tmp/pebble-proj.SWPsye/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:27] TAP down
+[job_9] [12:00:15] + pebble emu-button --emulator emery --vnc click down --duration 150
+[job_9] WARNING:pebble_tool.sdk.manager:eng-dash list failed (eng-dash request to /api/sdk/list failed: HTTPSConnectionPool(host='dash.repebble.com', port=443): Max retries exceeded with url: /api/sdk/list (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:992)')))); falling back to https://sdk.repebble.com
+[job_9] [12:00:16] [/tmp/pebble-proj.SWPsye/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:28] LONGPRESS select
+[job_9] [12:00:16] + pebble emu-button --emulator emery --vnc click select --duration 700
+[job_9] WARNING:pebble_tool.sdk.manager:eng-dash list failed (eng-dash request to /api/sdk/list failed: HTTPSConnectionPool(host='dash.repebble.com', port=443): Max retries exceeded with url: /api/sdk/list (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:992)')))); falling back to https://sdk.repebble.com
+[job_9] [12:00:17] [/tmp/pebble-proj.SWPsye/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:29] APPMSG --int 10031=0 --string 10029="12:00"
+[job_9] [12:00:17] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[job_9] WARNING:pebble_tool.sdk.manager:eng-dash list failed (eng-dash request to /api/sdk/list failed: HTTPSConnectionPool(host='dash.repebble.com', port=443): Max retries exceeded with url: /api/sdk/list (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:992)')))); falling back to https://sdk.repebble.com
+[job_9] [12:00:18] [/tmp/pebble-proj.SWPsye/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:30] SCREENSHOT edit_menu
+[job_9] [12:00:18] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/edit_after_finished_delete_toggle/02_edit_menu.png
+[job_9] WARNING:pebble_tool.sdk.manager:eng-dash list failed (eng-dash request to /api/sdk/lisuences/walkthroughs/alarm_title_label_layouts.seq:126] TAP down
+[job_4] [12:02:04] + pebble emu-button --emulator emery --vnc click down --duration 150
+[job_4] WARNING:pebble_tool.sdk.manager:eng-dash list failed (eng-dash request to /api/sdk/list failed: HTTPSConnectionPool(host='dash.repebble.com', port=443): Max retries exceeded with url: /api/sdk/list (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:992)')))); falling back to https://sdk.repebble.com
+[job_4] [12:02:05] [/tmp/pebble-proj.9vxwkU/tests/functional/sequences/walkthroughs/alarm_title_label_layouts.seq:127] SLEEP 1
+[job_4] [12:02:06] [/tmp/pebble-proj.9vxwkU/tests/functional/sequences/walkthroughs/alarm_title_label_layouts.seq:130] APPMSG --string 10000="$(printf '\03736000\0376')"
+[job_4] [12:02:06] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --string 10000=360006
+[job_4] WARNING:pebble_tool.sdk.manager:eng-dash list failed (eng-dash request to /api/sdk/list failed: HTTPSConnectionPool(host='dash.repebble.com', port=443): Max retries exceeded with url: /api/sdk/list (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:992)')))); falling back to https://sdk.repebble.com
+[job_4] [12:02:07] [/tmp/pebble-proj.9vxwkU/tests/functional/sequences/walkthroughs/alarm_title_label_layouts.seq:131] SLEEP 1
+[job_4] [12:02:08] [/tmp/pebble-proj.9vxwkU/tests/functional/sequences/walkthroughs/alarm_title_label_layouts.seq:132] APPMSG --int 10020=0 10021=1 10022=2
+[job_4] [12:02:08] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10021=1 10022=2
+[job_4] WARNING:pebble_tool.sdk.manager:eng-dash list failed (eng-dash request to /api/sdk/list failed: HTTPSConnectionPool(host='dash.repebble.com', port=443): Max retries exceeded with url: /api/sdk/list (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:992)')))); falling back to https://sdk.repebble.com
+[job_4] [12:02:09] [/tmp/pebble-proj.9vxwkU/tests/functional/sequences/walkthroughs/alarm_title_label_layouts.seq:133] SLEEP 16
+[job_4] [12:02:25] [/tmp/pebble-proj.9vxwkU/tests/functional/sequences/walkthroughs/alarm_title_label_layouts.seq:134] APPMSG --int 10020=0 10027=-14 10028=10 10031=0 --string 10029="12:00"
+[job_4] [12:02:25] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10027=-14 10028=10 10031=0 --string 10029=12:00
+[job_4] WARNING:pebble_tool.sdk.manager:eng-dash list failed (eng-dash request to /api/sdk/list failed: HTTPSConnectionPool(host='dash.repebble.com', port=443): Max retries exceeded with url: /api/sdk/list (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:992)')))); falling back to https://sdk.repebble.com
+[job_4] [12:02:25] [/tmp/pebble-proj.9vxwkU/tests/functional/sequences/walkthroughs/alarm_title_label_layouts.seq:135] SCREENSHOT no_label_10h_timer
+[job_4] [12:02:25] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/alarm_title_label_layouts/06_no_label_10h_timer.png
+[job_4] WARNING:pebble_tool.sdk.manager:eng-dash list failed (eng-dash request to /api/sdk/list failed: HTTPSConnectionPool(host='dash.repebble.com', port=443): Max retries exceeded with url: /api/sdk/list (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:992)')))); falling back to https://sdk.repebble.com
+[job_4] N/A%[=                                                      ]   0.0 B/s 0:00:00
+[job_4] N/A%[=                                                    ] 209.3 KiB/s 0:00:00
+[job_4] N/A%[=                                                    ] 107.8 KiB/s 0:00:00
+[job_4] N/A%[=                                                    ] 153.6 KiB/s 0:00:00
+[job_4] Saved screenshot to /out/20270101_125952/alarm_title_label_layouts/06_no_label_10h_timer.png
+[job_4] [12:02:27] [/tmp/pebble-proj.9vxwkU/tests/functional/sequences/walkthroughs/alarm_title_label_layouts.seq:136] TAP down
+[job_4] [12:02:27] + pebble emu-button --emulator emery --vnc click down --duration 150
+[job_4] WARNING:pebble_tool.sdk.manager:eng-dash list failed (eng-dash request to /api/sdk/list failed: HTTPSConnectionPool(host='dash.repebble.com', port=443): Max retries exceeded with url: /api/sdk/list (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:992)')))); falling back to https://sdk.repebble.com
+[job_4] [12:02:28] [/tmp/pebble-proj.9vxwkU/tests/functional/sequences/walkthroughs/alarm_title_label_layouts.seq:137] SLEEP 1
+[job_4] [12:02:29] sequence PASSED - log: /out/20270101_125952/alarm_title_label_layouts/run.log
+[job_4] [12:02:29] ERROR: golden mismatch: 01_label_one_short_word.png differs (65 pixel(s), fuzz=0%) - see /out/20270101_125952/alarm_title_label_layouts/diffs/01_label_one_short_word.png
+[job_4] [12:02:29] ERROR: golden comparison FAILED against /golden/alarm_title_label_layouts
+t failed: HTTPSConnectionPool(host='dash.repebble.com', port=443): Max retries exceeded with url: /api/sdk/list (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:992)')))); falling back to https://sdk.repebble.com
+[job_9] N/A%[=                                                      ]   0.0 B/s 0:00:00
+[job_9] N/A%[=                                                    ] 161.0 KiB/s 0:00:00
+[job_9] N/A%[=                                                    ] 270.2 KiB/s 0:00:00
+[job_9] Saved screenshot to /out/20270101_125952/edit_after_finished_delete_toggle/02_edit_menu.png
+[job_9] [12:00:19] [/tmp/pebble-proj.SWPsye/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:31] TAP down
+[job_9] [12:00:19] + pebble emu-button --emulator emery --vnc click down --duration 150
+[job_9] WARNING:pebble_tool.sdk.manager:eng-dash list failed (eng-dash request to /api/sdk/list failed: HTTPSConnectionPool(host='dash.repebble.com', port=443): Max retries exceeded with url: /api/sdk/list (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:992)')))); falling back to https://sdk.repebble.com
+[job_9] [12:00:20] [/tmp/pebble-proj.SWPsye/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:32] TAP down
+[job_9] [12:00:20] + pebble emu-button --emulator emery --vnc click down --duration 150
+[job_9] WARNING:pebble_tool.sdk.manager:eng-dash list failed (eng-dash request to /api/sdk/list failed: HTTPSConnectionPool(host='dash.repebble.com', port=443): Max retries exceeded with url: /api/sdk/list (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:992)')))); falling back to https://sdk.repebble.com
+[job_9] [12:00:21] [/tmp/pebble-proj.SWPsye/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:33] APPMSG --int 10031=0 --string 10029="12:00"
+[job_9] [12:00:21] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[job_9] WARNING:pebble_tool.sdk.manager:eng-dash list failed (eng-dash request to /api/sdk/list failed: HTTPSConnectionPool(host='dash.repebble.com', port=443): Max retries exceeded with url: /api/sdk/list (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:992)')))); falling back to https://sdk.repebble.com
+[job_9] [12:00:22] [/tmp/pebble-proj.SWPsye/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:34] SCREENSHOT after_finished_row_selected
+[job_9] [12:00:22] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/edit_after_finished_delete_toggle/03_after_finished_row_selected.png
+[job_9] WARNING:pebble_tool.sdk.manager:eng-dash list failed (eng-dash request to /api/sdk/list failed: HTTPSConnectionPool(host='dash.repebble.com', port=443): Max retries exceeded with url: /api/sdk/list (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:992)')))); falling back to https://sdk.repebble.com
+[job_9] N/A%[=                                                      ]   0.0 B/s 0:00:00
+[job_9] N/A%[=                                                    ] 396.3 KiB/s 0:00:00
+[job_9] N/A%[=                                                    ] 331.9 KiB/s 0:00:00
+[job_9] Saved screenshot to /out/20270101_125952/edit_after_finished_delete_toggle/03_after_finished_row_selected.png
+[job_9] [12:00:23] [/tmp/pebble-proj.SWPsye/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:35] TAP select
+[job_9] [12:00:23] + pebble emu-button --emulator emery --vnc click select --duration 150
+[job_9] WARNING:pebble_tool.sdk.manager:eng-dash list failed (eng-dash request to /api/sdk/list failed: HTTPSConnectionPool(host='dash.repebble.com', port=443): Max retries exceeded with url: /api/sdk/list (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:992)')))); falling back to https://sdk.repebble.com
+[job_9] [12:00:24] [/tmp/pebble-proj.SWPsye/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:36] SLEEP 1
+[job_9] [12:00:25] [/tmp/pebble-proj.SWPsye/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:37] APPMSG --int 10031=0 --string 10029="12:00"
+[job_9] [12:00:25] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[job_9] WARNING:pebble_tool.sdk.manager:eng-dash list failed (eng-dash request to /api/sdk/list failed: HTTPSConnectionPool(host='dash.repebble.com', port=443): Max retries exceeded with url: /api/sdk/list (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:992)')))); falling back to https://sdk.repebble.com
+[job_9] [12:00:26] [/tmp/pebble-proj.SWPsye/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:38] SCREENSHOT delete_confirm_shown
+[job_9] [12:00:26] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/edit_after_finished_delete_toggle/04_delete_confirm_shown.png
+[job_9] WARNING:pebble_tool.sdk.manager:eng-dash list failed (eng-dash request to /api/sdk/list failed: HTTPSConnectionPool(host='dash.repebble.com', port=443): Max retries exceeded with url: /api/sdk/list (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:992)')))); falling back to https://sdk.repebble.com
+[job_9] N/A%[=                                                      ]   0.0 B/s 0:00:00
+[job_9] N/A%[=                                                    ] 159.1 KiB/s 0:00:00
+[job_9] N/A%[=                                                    ] 285.0 KiB/s 0:00:00
+[job_9] Saved screenshot to /out/20270101_125952/edit_after_finished_delete_toggle/04_delete_confirm_shown.png
+[job_9] [12:00:27] [/tmp/pebble-proj.SWPsye/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:42] TAP select
+[job_9] [12:00:27] + pebble emu-button --emulator emery --vnc click select --duration 150
+[job_9] WARNING:pebble_tool.sdk.manager:eng-dash list failed (eng-dash request to /api/sdk/list failed: HTTPSConnectionPool(host='dash.repebble.com', port=443): Max retries exceeded with url: /api/sdk/list (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:992)')))); falling back to https://sdk.repebble.com
+[job_9] [12:00:28] [/tmp/pebble-proj.SWPsye/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:43] SLEEP 1
+[job_9] [12:00:29] [/tmp/pebble-proj.SWPsye/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:44] APPMSG --int 10031=0 --string 10029="12:00"
+[job_9] [12:00:29] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[job_9] WARNING:pebble_tool.sdk.manager:eng-dash list failed (eng-dash request to /api/sdk/list failed: HTTPSConnectionPool(host='dash.repebble.com', port=443): Max retries exceeded with url: /api/sdk/list (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:992)')))); falling back to https://sdk.repebble.com
+[job_9] [12:00:30] [/tmp/pebble-proj.SWPsye/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:45] SCREENSHOT should_be_gone_from_list_immediately
+[job_9] [12:00:30] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/edit_after_finished_delete_toggle/05_should_be_gone_from_list_immediately.png
+[job_9] WARNING:pebble_tool.sdk.manager:eng-dash list failed (eng-dash request to /api/sdk/list failed: HTTPSConnectionPool(host='dash.repebble.com', port=443): Max retries exceeded with url: /api/sdk/list (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:992)')))); falling back to https://sdk.repebble.com
+[job_9] N/A%[=                                                      ]   0.0 B/s 0:00:00
+[job_9] N/A%[=                                                    ] 202.3 KiB/s 0:00:00
+[job_9] N/A%[=                                                    ] 284.9 KiB/s 0:00:00
+[job_9] Saved screenshot to /out/20270101_125952/edit_after_finished_delete_toggle/05_should_be_gone_from_list_immediately.png
+[job_9] [12:00:31] sequence PASSED - log: /out/20270101_125952/edit_after_finished_delete_toggle/run.log
+[job_9] [12:00:31] golden comparison PASSED against /golden/edit_after_finished_delete_toggle
+
+========================================
+18 passed, 10 failed (of 28 run, pattern '*', 3 parallel)
+Failed:
+  - alarm_natural_expiry_stop
+  - alarm_title_label_layouts
+  - edit_label_open_cancel
+  - edit_vibration_sound_toggle
+  - touch_dial_below_one_minute
+  - touch_dial_open_screenshot
+  - touch_dial_set_via_position
+  - zz_countdown
+  - zz_dial
+  - zz_stopwatch

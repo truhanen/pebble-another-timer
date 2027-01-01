@@ -1,0 +1,52 @@
+[12:00:01] golden mode: comparing/updating /golden/run_control_restart (fuzz=0%) - remember to make any live displays deterministic yourself first (an app-side freeze hook, or a CMD emu-set-time step as a fallback); this runner does not do it for you
+[12:00:01] sequence: /tmp/pebble-proj.hO8HQ9/tests/functional/sequences/walkthroughs/run_control_restart.seq
+[12:00:01] platform=emery vnc=1 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
+[12:00:01] output dir: /out/20270101_125952/run_control_restart
+[12:00:01] [/tmp/pebble-proj.hO8HQ9/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:23] KILL
+[12:00:01] + pebble kill
+[12:00:01] [/tmp/pebble-proj.hO8HQ9/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:24] WIPE
+[12:00:01] + pebble wipe
+[12:00:02] [/tmp/pebble-proj.hO8HQ9/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:25] INSTALL
+[12:00:02] + pebble install --emulator emery --vnc
+[12:00:07] [/tmp/pebble-proj.hO8HQ9/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:26] SLEEP 3
+[12:00:10] [/tmp/pebble-proj.hO8HQ9/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:53] APPMSG --int 10011=0
+[12:00:10] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0
+[12:00:11] [/tmp/pebble-proj.hO8HQ9/tests/functional/sequences/walkthroughs/run_control_restart.seq:10] APPMSG --string 10000="$(printf 'Timer A\037300\0371')"
+[12:00:11] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --string 10000=Timer A3001
+[12:00:12] [/tmp/pebble-proj.hO8HQ9/tests/functional/sequences/walkthroughs/run_control_restart.seq:11] SLEEP 1
+[12:00:13] [/tmp/pebble-proj.hO8HQ9/tests/functional/sequences/walkthroughs/run_control_restart.seq:15] APPMSG --int 10020=0 10021=1 10022=60
+[12:00:13] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10021=1 10022=60
+[12:00:14] [/tmp/pebble-proj.hO8HQ9/tests/functional/sequences/walkthroughs/run_control_restart.seq:16] SLEEP 1
+[12:00:15] [/tmp/pebble-proj.hO8HQ9/tests/functional/sequences/walkthroughs/run_control_restart.seq:17] APPMSG --int 10020=0 10027=57 10028=8 10031=0 --string 10029="12:00"
+[12:00:15] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10027=57 10028=8 10031=0 --string 10029=12:00
+[12:00:16] [/tmp/pebble-proj.hO8HQ9/tests/functional/sequences/walkthroughs/run_control_restart.seq:18] SCREENSHOT running_60s_left
+[12:00:16] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/run_control_restart/01_running_60s_left.png
+[12:00:17] [/tmp/pebble-proj.hO8HQ9/tests/functional/sequences/walkthroughs/run_control_restart.seq:33] TAP down
+[12:00:17] + pebble emu-button --emulator emery --vnc click down --duration 150
+[12:00:18] [/tmp/pebble-proj.hO8HQ9/tests/functional/sequences/walkthroughs/run_control_restart.seq:34] TAP select
+[12:00:18] + pebble emu-button --emulator emery --vnc click select --duration 150
+[12:00:19] [/tmp/pebble-proj.hO8HQ9/tests/functional/sequences/walkthroughs/run_control_restart.seq:35] APPMSG --int 10020=0 10027=46 10028=8 10031=0 --string 10029="12:00"
+[12:00:19] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10027=46 10028=8 10031=0 --string 10029=12:00
+[12:00:20] [/tmp/pebble-proj.hO8HQ9/tests/functional/sequences/walkthroughs/run_control_restart.seq:36] SCREENSHOT run_control_menu
+[12:00:20] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/run_control_restart/02_run_control_menu.png
+[12:00:21] [/tmp/pebble-proj.hO8HQ9/tests/functional/sequences/walkthroughs/run_control_restart.seq:37] TAP down
+[12:00:21] + pebble emu-button --emulator emery --vnc click down --duration 150
+[12:00:22] [/tmp/pebble-proj.hO8HQ9/tests/functional/sequences/walkthroughs/run_control_restart.seq:38] TAP down
+[12:00:22] + pebble emu-button --emulator emery --vnc click down --duration 150
+[12:00:23] [/tmp/pebble-proj.hO8HQ9/tests/functional/sequences/walkthroughs/run_control_restart.seq:39] TAP down
+[12:00:23] + pebble emu-button --emulator emery --vnc click down --duration 150
+[12:00:24] [/tmp/pebble-proj.hO8HQ9/tests/functional/sequences/walkthroughs/run_control_restart.seq:40] TAP down
+[12:00:24] + pebble emu-button --emulator emery --vnc click down --duration 150
+[12:00:25] [/tmp/pebble-proj.hO8HQ9/tests/functional/sequences/walkthroughs/run_control_restart.seq:46] APPMSG --int 10020=0 10027=45 10028=10 10031=0 --string 10029="12:00"
+[12:00:25] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10027=45 10028=10 10031=0 --string 10029=12:00
+[12:00:26] [/tmp/pebble-proj.hO8HQ9/tests/functional/sequences/walkthroughs/run_control_restart.seq:47] SCREENSHOT restart_selected
+[12:00:26] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/run_control_restart/03_restart_selected.png
+[12:00:27] [/tmp/pebble-proj.hO8HQ9/tests/functional/sequences/walkthroughs/run_control_restart.seq:48] TAP select
+[12:00:27] + pebble emu-button --emulator emery --vnc click select --duration 150
+[12:00:28] [/tmp/pebble-proj.hO8HQ9/tests/functional/sequences/walkthroughs/run_control_restart.seq:49] SLEEP 1
+[12:00:29] [/tmp/pebble-proj.hO8HQ9/tests/functional/sequences/walkthroughs/run_control_restart.seq:55] APPMSG --int 10020=0 10027=295 10028=20 10031=0 --string 10029="12:00"
+[12:00:29] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10027=295 10028=20 10031=0 --string 10029=12:00
+[12:00:30] [/tmp/pebble-proj.hO8HQ9/tests/functional/sequences/walkthroughs/run_control_restart.seq:56] SCREENSHOT should_read_5_00_again_not_1_00
+[12:00:30] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/run_control_restart/04_should_read_5_00_again_not_1_00.png
+[12:00:31] sequence PASSED - log: /out/20270101_125952/run_control_restart/run.log
+[12:00:31] golden comparison PASSED against /golden/run_control_restart

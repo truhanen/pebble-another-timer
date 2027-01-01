@@ -1,0 +1,65 @@
+[12:00:00] golden mode: comparing/updating /golden/zz_stopwatch (fuzz=0%) - remember to make any live displays deterministic yourself first (an app-side freeze hook, or a CMD emu-set-time step as a fallback); this runner does not do it for you
+[12:00:00] sequence: /tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/zz_stopwatch.seq
+[12:00:00] platform=emery vnc=0 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
+[12:00:00] output dir: /out/20270101_125952/zz_stopwatch
+[12:00:00] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:23] KILL
+[12:00:00] + pebble kill
+[12:00:01] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:24] WIPE
+[12:00:01] + pebble wipe
+[12:00:01] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:25] INSTALL
+[12:00:01] + pebble install --emulator emery
+[12:00:08] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:26] SLEEP 3
+[12:00:11] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:53] APPMSG --int 10011=0
+[12:00:11] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0
+[12:00:12] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/zz_stopwatch.seq:2] APPMSG --int 10016=0 10017=0 10015=1 10003=1 10018=0
+[12:00:12] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10016=0 10017=0 10015=1 10003=1 10018=0
+[12:00:13] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/zz_stopwatch.seq:3] TOUCHDOWN 100 50
+[12:00:13] + xdotool mousemove --window 2097160 100 50 mousedown 1
+[12:00:13] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/zz_stopwatch.seq:4] SLEEP 0.5
+[12:00:13] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/zz_stopwatch.seq:5] SCREENSHOT dial_0
+[12:00:13] + pebble screenshot --emulator emery --no-open /out/20270101_125952/zz_stopwatch/01_dial_0.png
+[12:00:15] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/zz_stopwatch.seq:6] TOUCHUP
+[12:00:15] + xdotool mouseup 1
+[12:00:15] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/zz_stopwatch.seq:7] SLEEP 2
+[12:00:17] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/zz_stopwatch.seq:8] SCREENSHOT stopwatch_running_no_alarm
+[12:00:17] + pebble screenshot --emulator emery --no-open /out/20270101_125952/zz_stopwatch/02_stopwatch_running_no_alarm.png
+[12:00:18] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/zz_stopwatch.seq:9] TAP select
+[12:00:18] + pebble emu-button --emulator emery click select --duration 150
+[12:00:19] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/zz_stopwatch.seq:10] SLEEP 1
+[12:00:20] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/zz_stopwatch.seq:11] SCREENSHOT stopwatch_menu
+[12:00:20] + pebble screenshot --emulator emery --no-open /out/20270101_125952/zz_stopwatch/03_stopwatch_menu.png
+[12:00:21] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/zz_stopwatch.seq:12] TAP down
+[12:00:21] + pebble emu-button --emulator emery click down --duration 150
+[12:00:22] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/zz_stopwatch.seq:13] TAP select
+[12:00:22] + pebble emu-button --emulator emery click select --duration 150
+[12:00:23] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/zz_stopwatch.seq:14] SLEEP 1
+[12:00:24] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/zz_stopwatch.seq:15] SCREENSHOT stopwatch_paused
+[12:00:24] + pebble screenshot --emulator emery --no-open /out/20270101_125952/zz_stopwatch/04_stopwatch_paused.png
+[12:00:25] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/zz_stopwatch.seq:16] SLEEP 3
+[12:00:28] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/zz_stopwatch.seq:17] SCREENSHOT stopwatch_paused_same
+[12:00:28] + pebble screenshot --emulator emery --no-open /out/20270101_125952/zz_stopwatch/05_stopwatch_paused_same.png
+[12:00:29] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/zz_stopwatch.seq:18] TAP select
+[12:00:29] + pebble emu-button --emulator emery click select --duration 150
+[12:00:30] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/zz_stopwatch.seq:19] SLEEP 0.5
+[12:00:30] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/zz_stopwatch.seq:20] TAP down
+[12:00:30] + pebble emu-button --emulator emery click down --duration 150
+[12:00:31] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/zz_stopwatch.seq:21] TAP select
+[12:00:31] + pebble emu-button --emulator emery click select --duration 150
+[12:00:32] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/zz_stopwatch.seq:22] SLEEP 1
+[12:00:33] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/zz_stopwatch.seq:23] SCREENSHOT stopwatch_resumed
+[12:00:33] + pebble screenshot --emulator emery --no-open /out/20270101_125952/zz_stopwatch/06_stopwatch_resumed.png
+[12:00:34] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/zz_stopwatch.seq:24] APPMSG --int 10011=5
+[12:00:34] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=5
+[12:00:35] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/zz_stopwatch.seq:25] SLEEP 9
+[12:00:44] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/zz_stopwatch.seq:26] SCREENSHOT idle5_still_open
+[12:00:44] + pebble screenshot --emulator emery --no-open /out/20270101_125952/zz_stopwatch/07_idle5_still_open.png
+[12:00:45] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/zz_stopwatch.seq:27] SLEEP 62
+[12:01:47] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/zz_stopwatch.seq:28] SCREENSHOT whole_seconds_after_a_minute
+[12:01:47] + pebble screenshot --emulator emery --no-open /out/20270101_125952/zz_stopwatch/08_whole_seconds_after_a_minute.png
+[12:01:48] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/zz_stopwatch.seq:29] APPMSG --int 10033=0
+[12:01:48] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10033=0
+[12:01:49] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/zz_stopwatch.seq:30] SLEEP 9
+[12:01:58] [/tmp/pebble-proj.nBcb3w/tests/functional/sequences/walkthroughs/zz_stopwatch.seq:31] SCREENSHOT setting_off_exited
+[12:01:58] + pebble screenshot --emulator emery --no-open /out/20270101_125952/zz_stopwatch/09_setting_off_exited.png
+[12:01:59] sequence PASSED - log: /out/20270101_125952/zz_stopwatch/run.log
+[12:01:59] ERROR: no golden baseline at /golden/zz_stopwatch - run with --update-golden first

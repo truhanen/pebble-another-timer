@@ -1,0 +1,41 @@
+[12:00:00] golden mode: comparing/updating /golden/alarm_natural_expiry_stop (fuzz=0%) - remember to make any live displays deterministic yourself first (an app-side freeze hook, or a CMD emu-set-time step as a fallback); this runner does not do it for you
+[12:00:00] sequence: /tmp/pebble-proj.mr02UK/tests/functional/sequences/walkthroughs/alarm_natural_expiry_stop.seq
+[12:00:00] platform=emery vnc=1 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
+[12:00:00] output dir: /out/20270101_125952/alarm_natural_expiry_stop
+[12:00:00] [/tmp/pebble-proj.mr02UK/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:23] KILL
+[12:00:00] + pebble kill
+[12:00:00] [/tmp/pebble-proj.mr02UK/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:24] WIPE
+[12:00:00] + pebble wipe
+[12:00:01] [/tmp/pebble-proj.mr02UK/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:25] INSTALL
+[12:00:01] + pebble install --emulator emery --vnc
+[12:00:07] [/tmp/pebble-proj.mr02UK/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:26] SLEEP 3
+[12:00:10] [/tmp/pebble-proj.mr02UK/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:53] APPMSG --int 10011=0
+[12:00:10] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0
+[12:00:11] [/tmp/pebble-proj.mr02UK/tests/functional/sequences/walkthroughs/alarm_natural_expiry_stop.seq:18] APPMSG --int 10018=1
+[12:00:11] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10018=1
+[12:00:12] [/tmp/pebble-proj.mr02UK/tests/functional/sequences/walkthroughs/alarm_natural_expiry_stop.seq:19] APPMSG --string 10000="$(printf 'Quick Timer\0375\0371')"
+[12:00:12] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --string 10000=Quick Timer51
+[12:00:13] [/tmp/pebble-proj.mr02UK/tests/functional/sequences/walkthroughs/alarm_natural_expiry_stop.seq:20] SLEEP 1
+[12:00:14] [/tmp/pebble-proj.mr02UK/tests/functional/sequences/walkthroughs/alarm_natural_expiry_stop.seq:21] APPMSG --int 10020=0 10021=1 10022=5
+[12:00:14] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10021=1 10022=5
+[12:00:15] [/tmp/pebble-proj.mr02UK/tests/functional/sequences/walkthroughs/alarm_natural_expiry_stop.seq:53] SLEEP 16
+[12:00:31] [/tmp/pebble-proj.mr02UK/tests/functional/sequences/walkthroughs/alarm_natural_expiry_stop.seq:54] APPMSG --int 10020=0 10027=-14 10028=5 10031=0 --string 10029="12:00"
+[12:00:31] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10027=-14 10028=5 10031=0 --string 10029=12:00
+[12:00:32] [/tmp/pebble-proj.mr02UK/tests/functional/sequences/walkthroughs/alarm_natural_expiry_stop.seq:55] SCREENSHOT alarm_showing_after_5s_timer
+[12:00:32] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/alarm_natural_expiry_stop/01_alarm_showing_after_5s_timer.png
+[12:00:33] [/tmp/pebble-proj.mr02UK/tests/functional/sequences/walkthroughs/alarm_natural_expiry_stop.seq:66] SLEEP 7
+[12:00:40] [/tmp/pebble-proj.mr02UK/tests/functional/sequences/walkthroughs/alarm_natural_expiry_stop.seq:67] APPMSG --int 10020=0 10027=-24 10028=7 10031=0 --string 10029="12:00"
+[12:00:40] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10027=-24 10028=7 10031=0 --string 10029=12:00
+[12:00:41] [/tmp/pebble-proj.mr02UK/tests/functional/sequences/walkthroughs/alarm_natural_expiry_stop.seq:68] SCREENSHOT alarm_screen_should_be_showing
+[12:00:41] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/alarm_natural_expiry_stop/02_alarm_screen_should_be_showing.png
+[12:00:42] [/tmp/pebble-proj.mr02UK/tests/functional/sequences/walkthroughs/alarm_natural_expiry_stop.seq:73] TAP down
+[12:00:42] + pebble emu-button --emulator emery --vnc click down --duration 150
+[12:00:43] [/tmp/pebble-proj.mr02UK/tests/functional/sequences/walkthroughs/alarm_natural_expiry_stop.seq:74] SLEEP 1
+[12:00:44] [/tmp/pebble-proj.mr02UK/tests/functional/sequences/walkthroughs/alarm_natural_expiry_stop.seq:75] APPMSG --int 10020=0 10027=5 10028=2 10031=0 --string 10029="12:00"
+[12:00:44] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10027=5 10028=2 10031=0 --string 10029=12:00
+[12:00:45] [/tmp/pebble-proj.mr02UK/tests/functional/sequences/walkthroughs/alarm_natural_expiry_stop.seq:76] SCREENSHOT after_stop_should_be_list_autoreturnstop_has_no_effect_on_alarm_dismissal
+[12:00:45] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/alarm_natural_expiry_stop/03_after_stop_should_be_list_autoreturnstop_has_no_effect_on_alarm_dismissal.png
+[12:00:46] sequence PASSED - log: /out/20270101_125952/alarm_natural_expiry_stop/run.log
+[12:00:46] ERROR: golden mismatch: 01_alarm_showing_after_5s_timer.png differs (70 pixel(s), fuzz=0%) - see /out/20270101_125952/alarm_natural_expiry_stop/diffs/01_alarm_showing_after_5s_timer.png
+[12:00:46] ERROR: golden mismatch: 02_alarm_screen_should_be_showing.png differs (49 pixel(s), fuzz=0%) - see /out/20270101_125952/alarm_natural_expiry_stop/diffs/02_alarm_screen_should_be_showing.png
+[12:00:46] ERROR: golden comparison FAILED against /golden/alarm_natural_expiry_stop

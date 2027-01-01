@@ -1,0 +1,43 @@
+[12:00:00] golden mode: comparing/updating /golden/touch_dial_below_one_minute (fuzz=0%) - remember to make any live displays deterministic yourself first (an app-side freeze hook, or a CMD emu-set-time step as a fallback); this runner does not do it for you
+[12:00:00] sequence: /tmp/pebble-proj.7S18hs/tests/functional/sequences/walkthroughs/touch_dial_below_one_minute.seq
+[12:00:00] platform=emery vnc=0 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
+[12:00:00] output dir: /out/20270101_125952/touch_dial_below_one_minute
+[12:00:00] [/tmp/pebble-proj.7S18hs/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:23] KILL
+[12:00:00] + pebble kill
+[12:00:00] [/tmp/pebble-proj.7S18hs/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:24] WIPE
+[12:00:00] + pebble wipe
+[12:00:01] [/tmp/pebble-proj.7S18hs/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:25] INSTALL
+[12:00:01] + pebble install --emulator emery
+[12:00:07] [/tmp/pebble-proj.7S18hs/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:26] SLEEP 3
+[12:00:10] [/tmp/pebble-proj.7S18hs/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:53] APPMSG --int 10011=0
+[12:00:10] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0
+[12:00:11] [/tmp/pebble-proj.7S18hs/tests/functional/sequences/walkthroughs/touch_dial_below_one_minute.seq:31] APPMSG --int 10016=0 10015=0 10003=0
+[12:00:11] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10016=0 10015=0 10003=0
+[12:00:12] [/tmp/pebble-proj.7S18hs/tests/functional/sequences/walkthroughs/touch_dial_below_one_minute.seq:32] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:12] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:13] [/tmp/pebble-proj.7S18hs/tests/functional/sequences/walkthroughs/touch_dial_below_one_minute.seq:33] SCREENSHOT list_empty
+[12:00:13] + pebble screenshot --emulator emery --no-open /out/20270101_125952/touch_dial_below_one_minute/01_list_empty.png
+[12:00:14] [/tmp/pebble-proj.7S18hs/tests/functional/sequences/walkthroughs/touch_dial_below_one_minute.seq:35] TAP select
+[12:00:14] + pebble emu-button --emulator emery click select --duration 150
+[12:00:15] [/tmp/pebble-proj.7S18hs/tests/functional/sequences/walkthroughs/touch_dial_below_one_minute.seq:36] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:15] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:16] [/tmp/pebble-proj.7S18hs/tests/functional/sequences/walkthroughs/touch_dial_below_one_minute.seq:37] SCREENSHOT duration_dial_default
+[12:00:16] + pebble screenshot --emulator emery --no-open /out/20270101_125952/touch_dial_below_one_minute/02_duration_dial_default.png
+[12:00:17] [/tmp/pebble-proj.7S18hs/tests/functional/sequences/walkthroughs/touch_dial_below_one_minute.seq:57] TOUCHDOWN 135 196
+[12:00:17] + xdotool mousemove --window 2097160 135 196 mousedown 1
+[12:00:17] [/tmp/pebble-proj.7S18hs/tests/functional/sequences/walkthroughs/touch_dial_below_one_minute.seq:58] TOUCHSWEEP 100 135 70 150 -30 36
+[12:00:17] + xdotool mousemove --window 2097160 <arc waypoints> (36-step sweep 150 -> -30 deg)
+[12:00:18] [/tmp/pebble-proj.7S18hs/tests/functional/sequences/walkthroughs/touch_dial_below_one_minute.seq:59] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:18] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:19] [/tmp/pebble-proj.7S18hs/tests/functional/sequences/walkthroughs/touch_dial_below_one_minute.seq:60] SCREENSHOT touch_dial_open_below_one_minute
+[12:00:19] + pebble screenshot --emulator emery --no-open /out/20270101_125952/touch_dial_below_one_minute/03_touch_dial_open_below_one_minute.png
+[12:00:20] [/tmp/pebble-proj.7S18hs/tests/functional/sequences/walkthroughs/touch_dial_below_one_minute.seq:61] TOUCHUP
+[12:00:20] + xdotool mouseup 1
+[12:00:20] [/tmp/pebble-proj.7S18hs/tests/functional/sequences/walkthroughs/touch_dial_below_one_minute.seq:64] SLEEP 0.5
+[12:00:20] [/tmp/pebble-proj.7S18hs/tests/functional/sequences/walkthroughs/touch_dial_below_one_minute.seq:65] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:20] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:21] [/tmp/pebble-proj.7S18hs/tests/functional/sequences/walkthroughs/touch_dial_below_one_minute.seq:66] SCREENSHOT timer_created
+[12:00:21] + pebble screenshot --emulator emery --no-open /out/20270101_125952/touch_dial_below_one_minute/04_timer_created.png
+[12:00:22] sequence PASSED - log: /out/20270101_125952/touch_dial_below_one_minute/run.log
+[12:00:22] ERROR: golden mismatch: 03_touch_dial_open_below_one_minute.png differs (5065 pixel(s), fuzz=0%) - see /out/20270101_125952/touch_dial_below_one_minute/diffs/03_touch_dial_open_below_one_minute.png
+[12:00:23] ERROR: golden comparison FAILED against /golden/touch_dial_below_one_minute

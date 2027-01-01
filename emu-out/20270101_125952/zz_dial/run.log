@@ -1,0 +1,45 @@
+[12:00:00] golden mode: comparing/updating /golden/zz_dial (fuzz=0%) - remember to make any live displays deterministic yourself first (an app-side freeze hook, or a CMD emu-set-time step as a fallback); this runner does not do it for you
+[12:00:00] sequence: /tmp/pebble-proj.EoI6r8/tests/functional/sequences/walkthroughs/zz_dial.seq
+[12:00:00] platform=emery vnc=0 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
+[12:00:00] output dir: /out/20270101_125952/zz_dial
+[12:00:00] [/tmp/pebble-proj.EoI6r8/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:23] KILL
+[12:00:00] + pebble kill
+[12:00:00] [/tmp/pebble-proj.EoI6r8/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:24] WIPE
+[12:00:00] + pebble wipe
+[12:00:01] [/tmp/pebble-proj.EoI6r8/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:25] INSTALL
+[12:00:01] + pebble install --emulator emery
+[12:00:07] [/tmp/pebble-proj.EoI6r8/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:26] SLEEP 3
+[12:00:10] [/tmp/pebble-proj.EoI6r8/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:53] APPMSG --int 10011=0
+[12:00:10] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0
+[12:00:11] [/tmp/pebble-proj.EoI6r8/tests/functional/sequences/walkthroughs/zz_dial.seq:2] APPMSG --int 10016=0 10015=0 10003=0
+[12:00:11] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10016=0 10015=0 10003=0
+[12:00:12] [/tmp/pebble-proj.EoI6r8/tests/functional/sequences/walkthroughs/zz_dial.seq:3] TOUCHDOWN 171 97
+[12:00:12] + xdotool mousemove --window 2097160 171 97 mousedown 1
+[12:00:12] [/tmp/pebble-proj.EoI6r8/tests/functional/sequences/walkthroughs/zz_dial.seq:4] SLEEP 0.5
+[12:00:12] [/tmp/pebble-proj.EoI6r8/tests/functional/sequences/walkthroughs/zz_dial.seq:5] SCREENSHOT dial_10
+[12:00:12] + pebble screenshot --emulator emery --no-open /out/20270101_125952/zz_dial/01_dial_10.png
+[12:00:13] [/tmp/pebble-proj.EoI6r8/tests/functional/sequences/walkthroughs/zz_dial.seq:6] TOUCHMOVE 176 112
+[12:00:13] + xdotool mousemove --window 2097160 176 112
+[12:00:13] [/tmp/pebble-proj.EoI6r8/tests/functional/sequences/walkthroughs/zz_dial.seq:7] SLEEP 0.3
+[12:00:14] [/tmp/pebble-proj.EoI6r8/tests/functional/sequences/walkthroughs/zz_dial.seq:8] SCREENSHOT dial_12
+[12:00:14] + pebble screenshot --emulator emery --no-open /out/20270101_125952/zz_dial/02_dial_12.png
+[12:00:15] [/tmp/pebble-proj.EoI6r8/tests/functional/sequences/walkthroughs/zz_dial.seq:9] TOUCHMOVE 125 140
+[12:00:15] + xdotool mousemove --window 2097160 125 140
+[12:00:15] [/tmp/pebble-proj.EoI6r8/tests/functional/sequences/walkthroughs/zz_dial.seq:10] SLEEP 0.3
+[12:00:15] [/tmp/pebble-proj.EoI6r8/tests/functional/sequences/walkthroughs/zz_dial.seq:11] SCREENSHOT dial_cancel
+[12:00:15] + pebble screenshot --emulator emery --no-open /out/20270101_125952/zz_dial/03_dial_cancel.png
+[12:00:16] [/tmp/pebble-proj.EoI6r8/tests/functional/sequences/walkthroughs/zz_dial.seq:12] TOUCHMOVE 60 205
+[12:00:16] + xdotool mousemove --window 2097160 60 205
+[12:00:16] [/tmp/pebble-proj.EoI6r8/tests/functional/sequences/walkthroughs/zz_dial.seq:13] SLEEP 0.3
+[12:00:17] [/tmp/pebble-proj.EoI6r8/tests/functional/sequences/walkthroughs/zz_dial.seq:14] SCREENSHOT dial_35
+[12:00:17] + pebble screenshot --emulator emery --no-open /out/20270101_125952/zz_dial/04_dial_35.png
+[12:00:18] [/tmp/pebble-proj.EoI6r8/tests/functional/sequences/walkthroughs/zz_dial.seq:15] TOUCHMOVE 125 140
+[12:00:18] + xdotool mousemove --window 2097160 125 140
+[12:00:18] [/tmp/pebble-proj.EoI6r8/tests/functional/sequences/walkthroughs/zz_dial.seq:16] SLEEP 0.3
+[12:00:18] [/tmp/pebble-proj.EoI6r8/tests/functional/sequences/walkthroughs/zz_dial.seq:17] TOUCHUP
+[12:00:18] + xdotool mouseup 1
+[12:00:18] [/tmp/pebble-proj.EoI6r8/tests/functional/sequences/walkthroughs/zz_dial.seq:18] SLEEP 1
+[12:00:19] [/tmp/pebble-proj.EoI6r8/tests/functional/sequences/walkthroughs/zz_dial.seq:19] SCREENSHOT cancelled
+[12:00:19] + pebble screenshot --emulator emery --no-open /out/20270101_125952/zz_dial/05_cancelled.png
+[12:00:20] sequence PASSED - log: /out/20270101_125952/zz_dial/run.log
+[12:00:20] ERROR: no golden baseline at /golden/zz_dial - run with --update-golden first

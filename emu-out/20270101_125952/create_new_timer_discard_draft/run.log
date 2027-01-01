@@ -1,0 +1,40 @@
+[12:00:00] golden mode: comparing/updating /golden/create_new_timer_discard_draft (fuzz=0%) - remember to make any live displays deterministic yourself first (an app-side freeze hook, or a CMD emu-set-time step as a fallback); this runner does not do it for you
+[12:00:00] sequence: /tmp/pebble-proj.NeGw0a/tests/functional/sequences/walkthroughs/create_new_timer_discard_draft.seq
+[12:00:00] platform=emery vnc=1 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
+[12:00:00] output dir: /out/20270101_125952/create_new_timer_discard_draft
+[12:00:00] [/tmp/pebble-proj.NeGw0a/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:23] KILL
+[12:00:00] + pebble kill
+[12:00:01] [/tmp/pebble-proj.NeGw0a/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:24] WIPE
+[12:00:01] + pebble wipe
+[12:00:01] [/tmp/pebble-proj.NeGw0a/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:25] INSTALL
+[12:00:01] + pebble install --emulator emery --vnc
+[12:00:07] [/tmp/pebble-proj.NeGw0a/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:26] SLEEP 3
+[12:00:10] [/tmp/pebble-proj.NeGw0a/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:53] APPMSG --int 10011=0
+[12:00:10] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0
+[12:00:11] [/tmp/pebble-proj.NeGw0a/tests/functional/sequences/walkthroughs/create_new_timer_discard_draft.seq:11] APPMSG --int 10016=0 10015=0 10003=0
+[12:00:11] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10016=0 10015=0 10003=0
+[12:00:12] [/tmp/pebble-proj.NeGw0a/tests/functional/sequences/walkthroughs/create_new_timer_discard_draft.seq:12] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:12] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:13] [/tmp/pebble-proj.NeGw0a/tests/functional/sequences/walkthroughs/create_new_timer_discard_draft.seq:13] SCREENSHOT list_empty
+[12:00:13] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/create_new_timer_discard_draft/01_list_empty.png
+[12:00:14] [/tmp/pebble-proj.NeGw0a/tests/functional/sequences/walkthroughs/create_new_timer_discard_draft.seq:15] TAP select
+[12:00:14] + pebble emu-button --emulator emery --vnc click select --duration 150
+[12:00:15] [/tmp/pebble-proj.NeGw0a/tests/functional/sequences/walkthroughs/create_new_timer_discard_draft.seq:16] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:15] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:16] [/tmp/pebble-proj.NeGw0a/tests/functional/sequences/walkthroughs/create_new_timer_discard_draft.seq:17] SCREENSHOT duration_dial_default
+[12:00:16] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/create_new_timer_discard_draft/02_duration_dial_default.png
+[12:00:17] [/tmp/pebble-proj.NeGw0a/tests/functional/sequences/walkthroughs/create_new_timer_discard_draft.seq:25] TAP back
+[12:00:17] + pebble emu-button --emulator emery --vnc click back --duration 150
+[12:00:18] [/tmp/pebble-proj.NeGw0a/tests/functional/sequences/walkthroughs/create_new_timer_discard_draft.seq:26] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:18] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:19] [/tmp/pebble-proj.NeGw0a/tests/functional/sequences/walkthroughs/create_new_timer_discard_draft.seq:27] SCREENSHOT duration_dial_hour_field_focused
+[12:00:19] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/create_new_timer_discard_draft/03_duration_dial_hour_field_focused.png
+[12:00:20] [/tmp/pebble-proj.NeGw0a/tests/functional/sequences/walkthroughs/create_new_timer_discard_draft.seq:28] TAP back
+[12:00:20] + pebble emu-button --emulator emery --vnc click back --duration 150
+[12:00:21] [/tmp/pebble-proj.NeGw0a/tests/functional/sequences/walkthroughs/create_new_timer_discard_draft.seq:29] SLEEP 1
+[12:00:22] [/tmp/pebble-proj.NeGw0a/tests/functional/sequences/walkthroughs/create_new_timer_discard_draft.seq:30] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:22] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:23] [/tmp/pebble-proj.NeGw0a/tests/functional/sequences/walkthroughs/create_new_timer_discard_draft.seq:31] SCREENSHOT should_still_be_empty_no_phantom_timer
+[12:00:23] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_125952/create_new_timer_discard_draft/04_should_still_be_empty_no_phantom_timer.png
+[12:00:24] sequence PASSED - log: /out/20270101_125952/create_new_timer_discard_draft/run.log
+[12:00:24] golden comparison PASSED against /golden/create_new_timer_discard_draft
