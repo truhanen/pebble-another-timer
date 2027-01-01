@@ -1,28 +1,28 @@
 Yet another timer app, built for fast, versatile, & straightforward usage.
 
-FEATURE HIGHLIGHTS
+Features:
 - Only one touch to create & start new timers
 - Multiple timers
-- Stopwatch with hundredths of a second
-- Battery saver, so the app can be left open
-
-TIMERS
-- Reusable saved timers & run-once timers
-- Labels
-- Remaining time, elapsed time & overtime
-- Pause, restart, or adjust a running timer by a minute
+- Reusable saved timers
+- Run-once timers
+- Labeled timers
+- Track remaining time, elapsed time, & overtime
+- Configure timers either from the phone or from the watch
 - Optionally start counting from app launch
+- High configurability
 
-ALARMS
-- Vibration & optional sound
-- Work also when the app is closed
-- Keep running in overtime, add a minute, or stop
+The user interface follows the design of the Another Alarm app. Use them both to feel familiar.
 
-CONFIGURATION
-- Set up timers on the phone or on the watch
-- High configurability: sorting, automatic return to the watchface, defaults for new timers
+The app was originally forked from Sykerö Software's Countdown Timer, later mixed with many extra ideas and useful features from other open source apps.
 
-CREDITS
-- Forked from Sykerö Software's Countdown Timer, github.com/Sykero-Software/PebbleCountdownTimer
-- Touch dial from howeaj's Instant Timer, github.com/howeaj/pebble-instant-timer
-- Label keyboard from metuuu's Mölkky scorekeeper, github.com/metuuu/pebble-molkky-scorekeeper
+The touch dial is adopted from howeaj's Instant Timer, and the label input keyboard from metuuu's Mölkky scorekeeper. Check out also those brilliant apps!
+
+Attribution links, Pebble app store:
+- https://apps.repebble.com/countdown-timer_c1e3e132dae74bbcaf1a8320
+- https://apps.repebble.com/timer-instant-timer_1a42bf7ed056404abbdd7bf9
+- https://apps.repebble.com/m-lkky-scorekeeper_bb6ffbee520f4c4cafc2b424
+
+Attribution links, GitHub:
+- https://github.com/Sykero-Software/PebbleCountdownTimer
+- https://github.com/howeaj/pebble-instant-timer
+- https://github.com/metuuu/pebble-molkky-scorekeeper
