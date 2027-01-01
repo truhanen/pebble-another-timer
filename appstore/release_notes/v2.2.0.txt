@@ -1,0 +1,4 @@
+- Running timers can be restarted.
+- Timer labels are bold and aligned to the right.
+- Simpler confirmation when deleting a timer.
+- Fix: moving in the main view now counts as activity for automatic exit.

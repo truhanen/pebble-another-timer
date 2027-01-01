@@ -1,0 +1,5 @@
+- Optional alarm sound.
+- Touch dial: improved triggering of the seconds mode.
+- Improved timer edit menu.
+- Fix: the app no longer exits automatically while the alarm screen is open.
+- Fix: the touch dial no longer selects 00:00 just before 1 hour.

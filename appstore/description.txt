@@ -1,0 +1,28 @@
+Yet another timer app, built for fast, versatile, & straightforward usage.
+
+FEATURE HIGHLIGHTS
+- Only one touch to create & start new timers
+- Multiple timers
+- Stopwatch with hundredths of a second
+- Battery saver, so the app can be left open
+
+TIMERS
+- Reusable saved timers & run-once timers
+- Labels
+- Remaining time, elapsed time & overtime
+- Pause, restart, or adjust a running timer by a minute
+- Optionally start counting from app launch
+
+ALARMS
+- Vibration & optional sound
+- Work also when the app is closed
+- Keep running in overtime, add a minute, or stop
+
+CONFIGURATION
+- Set up timers on the phone or on the watch
+- High configurability: sorting, automatic return to the watchface, defaults for new timers
+
+CREDITS
+- Forked from Sykerö Software's Countdown Timer, github.com/Sykero-Software/PebbleCountdownTimer
+- Touch dial from howeaj's Instant Timer, github.com/howeaj/pebble-instant-timer
+- Label keyboard from metuuu's Mölkky scorekeeper, github.com/metuuu/pebble-molkky-scorekeeper

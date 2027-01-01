@@ -17,14 +17,14 @@ if [ ! -f "$SVG" ]; then
   exit 1
 fi
 
-OUTDIR="$(dirname "$SVG")"
+STORE_ICON_DIR="appstore"
 MENU_ICON_OUT="resources/images/menuicon.png"
 
 for size in 25 80 144; do
   if [ "$size" -eq 25 ]; then
     OUT="$MENU_ICON_OUT"
   else
-    OUT="$OUTDIR/icon_${size}x${size}.png"
+    OUT="$STORE_ICON_DIR/icon-${size}.png"
   fi
   RAW="$(mktemp -t icon_raw).png"
   MASK="$(mktemp -t icon_mask).png"
