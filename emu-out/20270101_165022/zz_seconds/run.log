@@ -1,0 +1,75 @@
+[12:00:00] golden mode: comparing/updating /golden/zz_seconds (fuzz=0%) - remember to make any live displays deterministic yourself first (an app-side freeze hook, or a CMD emu-set-time step as a fallback); this runner does not do it for you
+[12:00:00] sequence: /tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq
+[12:00:00] platform=emery vnc=0 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
+[12:00:00] output dir: /out/20270101_165022/zz_seconds
+[12:00:01] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:23] KILL
+[12:00:01] + pebble kill
+[12:00:01] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:24] WIPE
+[12:00:01] + pebble wipe
+[12:00:01] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:25] INSTALL
+[12:00:01] + pebble install --emulator emery
+[12:00:07] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:26] SLEEP 3
+[12:00:10] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:55] APPMSG --int 10011=0 10034=0
+[12:00:10] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0 10034=0
+[12:00:11] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:2] APPMSG --int 10016=0 10017=0 10015=1 10003=0 10018=0
+[12:00:11] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10016=0 10017=0 10015=1 10003=0 10018=0
+[12:00:11] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:3] SLEEP 1
+[12:00:13] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:4] TOUCHDOWN 117 57
+[12:00:13] + xdotool mousemove --window 2097160 117 57 mousedown 1
+[12:00:13] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:5] SLEEP 0.5
+[12:00:13] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:6] TOUCHMOVE 75 59
+[12:00:13] + xdotool mousemove --window 2097160 75 59
+[12:00:13] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:7] SLEEP 0.3
+[12:00:13] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:8] SCREENSHOT drag_to_57_holds_0
+[12:00:13] + pebble screenshot --emulator emery --no-open /out/20270101_165022/zz_seconds/01_drag_to_57_holds_0.png
+[12:00:14] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:9] TOUCHMOVE 67 62
+[12:00:14] + xdotool mousemove --window 2097160 67 62
+[12:00:14] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:10] SLEEP 0.3
+[12:00:15] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:11] SCREENSHOT past_boundary_56_seconds
+[12:00:15] + pebble screenshot --emulator emery --no-open /out/20270101_165022/zz_seconds/02_past_boundary_56_seconds.png
+[12:00:16] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:12] TOUCHMOVE 92 55
+[12:00:16] + xdotool mousemove --window 2097160 92 55
+[12:00:16] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:13] SLEEP 0.3
+[12:00:16] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:14] SCREENSHOT back_to_59_seconds
+[12:00:16] + pebble screenshot --emulator emery --no-open /out/20270101_165022/zz_seconds/03_back_to_59_seconds.png
+[12:00:17] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:15] TOUCHMOVE 109 55
+[12:00:17] + xdotool mousemove --window 2097160 109 55
+[12:00:17] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:16] SLEEP 0.3
+[12:00:17] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:17] SCREENSHOT clockwise_to_1m01s
+[12:00:17] + pebble screenshot --emulator emery --no-open /out/20270101_165022/zz_seconds/04_clockwise_to_1m01s.png
+[12:00:18] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:18] TOUCHMOVE 92 55
+[12:00:18] + xdotool mousemove --window 2097160 92 55
+[12:00:18] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:19] SLEEP 0.3
+[12:00:18] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:20] SCREENSHOT down_to_59s
+[12:00:18] + pebble screenshot --emulator emery --no-open /out/20270101_165022/zz_seconds/05_down_to_59s.png
+[12:00:19] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:21] TOUCHMOVE 100 135
+[12:00:19] + xdotool mousemove --window 2097160 100 135
+[12:00:19] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:22] SLEEP 0.3
+[12:00:20] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:23] SCREENSHOT cancel
+[12:00:20] + pebble screenshot --emulator emery --no-open /out/20270101_165022/zz_seconds/06_cancel.png
+[12:00:21] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:24] TOUCHMOVE 67 62
+[12:00:21] + xdotool mousemove --window 2097160 67 62
+[12:00:21] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:25] SLEEP 0.3
+[12:00:21] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:26] TOUCHMOVE 100 135
+[12:00:21] + xdotool mousemove --window 2097160 100 135
+[12:00:21] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:27] SLEEP 0.3
+[12:00:21] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:28] TOUCHUP
+[12:00:21] + xdotool mouseup 1
+[12:00:21] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:29] SLEEP 1
+[12:00:22] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:30] TOUCHDOWN 67 62
+[12:00:22] + xdotool mousemove --window 2097160 67 62 mousedown 1
+[12:00:22] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:31] SLEEP 0.5
+[12:00:23] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:32] SCREENSHOT direct_touch_56_minutes
+[12:00:23] + pebble screenshot --emulator emery --no-open /out/20270101_165022/zz_seconds/07_direct_touch_56_minutes.png
+[12:00:24] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:33] TOUCHMOVE 92 55
+[12:00:24] + xdotool mousemove --window 2097160 92 55
+[12:00:24] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:34] SLEEP 0.3
+[12:00:24] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:35] SCREENSHOT then_59_minutes
+[12:00:24] + pebble screenshot --emulator emery --no-open /out/20270101_165022/zz_seconds/08_then_59_minutes.png
+[12:00:25] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:36] TOUCHMOVE 100 135
+[12:00:25] + xdotool mousemove --window 2097160 100 135
+[12:00:25] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:37] SLEEP 0.3
+[12:00:25] [/tmp/pebble-proj.S8VuLI/tests/functional/sequences/walkthroughs/zz_seconds.seq:38] TOUCHUP
+[12:00:25] + xdotool mouseup 1
+[12:00:25] sequence PASSED - log: /out/20270101_165022/zz_seconds/run.log
+[12:00:25] ERROR: no golden baseline at /golden/zz_seconds - run with --update-golden first
