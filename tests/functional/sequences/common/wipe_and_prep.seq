@@ -50,4 +50,6 @@ SLEEP 3
 # emulator_configuration.mk for the full settings key numbering; only the
 # ones this sequence actually needs are repeated here to avoid coupling
 # this framework to that Makefile-specific file.
-APPMSG --int 10011=0
+# BatterySaverSec=0 (key 10034) keeps seconds visible however long a walkthrough
+# goes without a button press.
+APPMSG --int 10011=0 10034=0

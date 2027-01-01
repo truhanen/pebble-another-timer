@@ -74,6 +74,10 @@ bool tc_is_stopwatch(const Timer *t);
 // `now` + `now_ms`, or by a timer PAUSED in overtime (then the time is ignored).
 int64_t tc_overtime_ms(const Timer *t, int64_t now, uint16_t now_ms);
 
+// Milliseconds until something minute-sized changes for this timer: the minute of its
+// shown remaining/overtime or elapsed time, or its expiry. 1..60000; 60000 if not RUNNING.
+int32_t tc_ms_to_minute_change(const Timer *t, int64_t now, uint16_t now_ms);
+
 // Seconds left to show for a timer at time `now`. Negative when RUNNING and
 // past end_time (overtime) - not clamped to 0, so display code can show the
 // timer counting up past zero instead of sitting at "0:00".

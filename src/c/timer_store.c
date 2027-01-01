@@ -102,6 +102,15 @@ void store_save_overtime_stay_open(bool on) {
   persist_write_bool(PERSIST_KEY_OVERTIME_STAY_OPEN, on);
 }
 
+int32_t store_load_battery_saver(void) {
+  if (!persist_exists(PERSIST_KEY_BATTERY_SAVER)) { return 30; }   // default ON
+  return persist_read_int(PERSIST_KEY_BATTERY_SAVER);
+}
+
+void store_save_battery_saver(int32_t secs) {
+  persist_write_int(PERSIST_KEY_BATTERY_SAVER, secs);
+}
+
 uint32_t store_load_delete_on_finish_mask(void) {
   if (!persist_exists(PERSIST_KEY_EPHEMERAL)) { return 0; }
   return (uint32_t)persist_read_int(PERSIST_KEY_EPHEMERAL);

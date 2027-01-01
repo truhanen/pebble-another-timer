@@ -16,6 +16,7 @@ A multi-timer watchapp for Pebble, built for fast, versatile, & straightforward 
 - Configure timers either from the phone or from the watch
 - Optionally start counting from app launch
 - Use a 0-length timer as a stopwatch, with hundredths & without an alarm
+- Battery saver, so the app can be left open
 - High configurability
 
 ## Build

@@ -345,6 +345,16 @@ static bool detail_style_has_bottom_bar(void) {
   return true;
 }
 
+static bool battery_saver_active(void);   // defined below, with the idle/input tracking
+
+// "00:12:34" -> "00:12:--", "-12:34.56" -> "-12:--.--"
+static void mask_seconds(char *buf) {
+  char *p = strrchr(buf, ':');
+  for (; p && *p; p++) {
+    if (*p >= '0' && *p <= '9') { *p = '-'; }
+  }
+}
+
 static void draw_bottom_bar(GContext *gctx, GRect bounds) {
   graphics_context_set_stroke_color(gctx, PBL_IF_COLOR_ELSE(GColorDarkGray, GColorBlack));
   graphics_context_set_stroke_width(gctx, 1);
@@ -363,6 +373,7 @@ static void draw_bottom_bar(GContext *gctx, GRect bounds) {
   if (!test_launch_elapsed_override_get(&elapsed_secs)) { elapsed_secs = raw_launch_elapsed_s(); }
   if (test_launch_elapsed_override_invalid()) { snprintf(elapsed, sizeof(elapsed), "BAD"); }
   else { tc_format_remaining(elapsed, sizeof(elapsed), elapsed_secs); }
+  if (battery_saver_active()) { mask_seconds(elapsed); }
   char right[24];
   snprintf(right, sizeof(right), "%s", elapsed);
 
@@ -381,6 +392,7 @@ static void format_launch_sync_suffix(char *buf, size_t n) {
   int m = e / 60;
   int s = e % 60;
   snprintf(buf, n, "-%d:%02d", m, s);
+  if (battery_saver_active()) { mask_seconds(buf); }
 }
 
 // Close the app to the WATCHFACE (not the launcher). exit_reason_set tells
@@ -437,7 +449,25 @@ static bool any_timer_in_overtime(void) {
 static int64_t   s_last_input_s;
 static AppTimer *s_overtime_cs_timer;
 
-static bool overtime_cs_active(int active_s) { return now_s() - s_last_input_s < active_s; }
+// ---- battery saver ----
+// After s_battery_saver_sec without a button press or touch, ticking seconds are
+// shown as "--" and tick_cb sleeps until the next minute change or expiry (see
+// next_tick_ms()) instead of redrawing every second. Never while the alarm is up.
+static int32_t   s_battery_saver_sec = 30;   // config; 0 = off
+
+static bool battery_saver_active(void) {
+  return s_battery_saver_sec > 0 && now_s() - s_last_input_s >= s_battery_saver_sec
+      && window_stack_get_top_window() != s_alarm_window;
+}
+
+// Tick right away, e.g. to leave the battery saver or pick up changed timers.
+static void tick_soon(void) {
+  if (s_tick) { app_timer_reschedule(s_tick, 1); }
+}
+
+static bool overtime_cs_active(int active_s) {
+  return now_s() - s_last_input_s < active_s && !battery_saver_active();
+}
 
 // Shown overtime of timer `idx` (running or paused, test overrides included) in ms;
 // false if it is not in overtime.
@@ -506,7 +536,9 @@ static void overtime_cs_ensure(void) {
 }
 
 static void note_user_input(void) {
+  bool was_saving = battery_saver_active();
   s_last_input_s = now_s();
+  if (was_saving) { tick_soon(); }
   overtime_cs_ensure();
 }
 
@@ -1547,6 +1579,22 @@ static void trigger_alarm(int idx, int count) {
 }
 
 // ---- 1s foreground tick: refresh running rows + catch foreground expiries ----
+// Delay to the next tick: 1 s normally; with the battery saver on, until the first
+// change of a shown minute (clock, time since launch, any timer) or expiry.
+static uint32_t next_tick_ms(void) {
+  if (!battery_saver_active()) { return 1000; }
+  uint16_t ms;
+  int64_t now = now_s_ms(&ms);
+  int32_t next = (int32_t)(60 - now % 60) * 1000 - ms;
+  int32_t launch = (60 - raw_launch_elapsed_s() % 60) * 1000 - ms;
+  if (launch < next) { next = launch; }
+  for (int i = 0; i < s_count; i++) {
+    int32_t t = tc_ms_to_minute_change(&s_timers[i], now, ms);
+    if (t < next) { next = t; }
+  }
+  return (uint32_t)(next > 0 ? next : 0) + 20;   // land just after the change
+}
+
 static void tick_cb(void *ctx) {
   int fired = sweep_expiries();
   bool running = false;
@@ -1584,7 +1632,7 @@ static void tick_cb(void *ctx) {
     show_next_pending_alarm();
   }
   overtime_cs_ensure();
-  s_tick = app_timer_register(1000, tick_cb, NULL);
+  s_tick = app_timer_register(next_tick_ms(), tick_cb, NULL);
 }
 
 static void ensure_ticking(void) {
@@ -1998,6 +2046,9 @@ static void dl_draw_header(GContext *gctx, const Layer *cell, uint16_t section, 
     // rem_head is filled in
   } else {
     tc_format_remaining(rem_head, sizeof(rem_head), shown);
+  }
+  if (s_detail_style == DSTYLE_LEGACY && t->state == TS_RUNNING && battery_saver_active()) {
+    mask_seconds(rem_head);
   }
   const char *title = t->name[0] ? t->name : "<No label>";
   GRect b = layer_get_bounds(cell);
@@ -2999,6 +3050,8 @@ static void ml_draw_detail_line(GContext *gctx, GRect b, const Timer *t, GColor 
   } else {
     tc_format_fixed(rem, sizeof(rem), detail_secs);
   }
+  bool hide_seconds = running && battery_saver_active();
+  if (hide_seconds) { mask_seconds(rem); }
   char value_display[40];
   snprintf(value_display, sizeof(value_display), "%s", rem);
   if (!running && launch_sync_applies_for_timer(t)) {
@@ -3025,6 +3078,7 @@ static void ml_draw_detail_line(GContext *gctx, GRect b, const Timer *t, GColor 
     float frac = (t->duration > 0) ? ((float)elapsed / (float)t->duration) : 1.f;
     char elapsed_str[24];
     tc_format_fixed(elapsed_str, sizeof(elapsed_str), elapsed);
+    if (hide_seconds) { mask_seconds(elapsed_str); }
     GSize ew = graphics_text_layout_get_content_size(elapsed_str, f_value,
       GRect(0, 0, b.size.w, th), GTextOverflowModeFill, GTextAlignmentLeft);
     int arrow_h = small ? 10 : 12;
@@ -3396,6 +3450,11 @@ static void inbox_received(DictionaryIterator *iter, void *ctx) {
     s_overtime_stay_open = otopen->value->int32 != 0;
     store_save_overtime_stay_open(s_overtime_stay_open);
   }
+  Tuple *saver = dict_find(iter, MESSAGE_KEY_BatterySaverSec);
+  if (saver) {
+    s_battery_saver_sec = saver->value->int32;
+    store_save_battery_saver(s_battery_saver_sec);
+  }
   Tuple *ls = dict_find(iter, MESSAGE_KEY_LaunchSync);
   if (ls) {
     s_launch_sync = ls->value->int32 != 0;
@@ -3648,6 +3707,7 @@ static void inbox_received(DictionaryIterator *iter, void *ctx) {
   }
 #endif
   reload_ui();
+  tick_soon();   // timers or the battery saver setting may have changed
 }
 
 // Outbox result handlers. These MUST be registered before sending: on hardware
@@ -3978,6 +4038,7 @@ static void init(void) {
   s_keyboard_on_main_touch = store_load_keyboard_main_touch();
   s_idle_timeout_sec = store_load_idleexit();
   s_overtime_stay_open = store_load_overtime_stay_open();
+  s_battery_saver_sec = store_load_battery_saver();
   s_launch_sync = store_load_launchsync();
   s_next_local_id = store_load_next_local_id();
   s_vibe_pattern = store_load_vibe_pattern();

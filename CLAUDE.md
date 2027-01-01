@@ -176,6 +176,12 @@ part for display only; expiry, wakeups and sorting stay in whole seconds. The
 fast redraw (`overtime_cs_*` in `main.c`) stops 30 s (list) or 60 s (menu) after the last
 button press or touch to save battery, and the text then shows `-MM:SS.--`.
 
+**Battery saver.** After `s_battery_saver_sec` without a button press or touch,
+`battery_saver_active()` turns true: ticking seconds are drawn as `--`
+(`mask_seconds`), and `tick_cb` sleeps until the next shown minute change or
+expiry (`next_tick_ms`) instead of running every second. Code that changes timers
+without user input must call `tick_soon()`. It is off in the functional tests.
+
 ### Phone side (`src/ts/`)
 
 - **`timer_config.ts`** — the shared serialization contract: the RS/US-
@@ -204,7 +210,7 @@ AppMessage keys (declared in `package.json` under `pebble.messageKeys`, used
 as `MESSAGE_KEY_*` in C): phone→watch config push is
 `TimerConfig`/`SortOrder`/`AutoReturn`/`RunningFirst`/`IdleExitSec`/
 `LaunchSync`/`OvertimeStayOpen` (no idle auto-exit while any timer is in
-overtime, default on)/`DefaultFinishAction` (default "After finished" behavior,
+overtime, default on)/`BatterySaverSec` (0 = off, default 30)/`DefaultFinishAction` (default "After finished" behavior,
 Delete/Save, for newly created timers); watch→phone is `Request` (ask for
 config), `AddTimer`/`AddTimerName`/`AddTimerId`, `DeleteTimer`,
 `UpdateTimerIndex`/`UpdateTimerSeconds`/`UpdateTimerName` (one-way, no echo —
