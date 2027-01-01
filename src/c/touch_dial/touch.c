@@ -528,7 +528,25 @@ static void apply_windup(uint32_t prev_angle, uint32_t current_angle) {
     }
 }
 
-static void update_selection(GPoint touch) {
+// How far past 0 an anticlockwise drag must go before it wraps to the high values.
+// Within this zone the selection sticks to 0, which makes 0 easy to hit.
+#define ZERO_OVERDRAG_SEGMENTS (3)
+
+// True if the drag has just gone anticlockwise past 0 with nothing left to decrement (i.e. the
+// whole selection is at its minimum), but not yet beyond the overdrag zone.
+static bool is_held_at_zero(uint32_t prev_angle, uint32_t current_angle) {
+    if ((s_select_mode != SELECTMODE_WINDUP) || (s_touch_area != TOUCH_AREA_OUTER)) {
+        return false;
+    }
+    const bool at_minimum = s_is_windup_seconds ? (s_selected_minutes == 0) : (s_selected_hours == 0);
+    return at_minimum
+        && (prev_angle < DEG_TO_TRIGANGLE(45))
+        && (current_angle >= (uint32_t)(TRIG_MAX_ANGLE
+                                        - (ZERO_OVERDRAG_SEGMENTS * TRIG_MAX_ANGLE) / NUM_SEGMENTS));
+}
+
+// `is_drag` is false for the initial touchdown, which selects exactly what was touched.
+static void update_selection(GPoint touch, bool is_drag) {
     const uint32_t prev_windup_angle = s_windup_angle;
 
     if (s_touch_area == TOUCH_AREA_OUTER) {
@@ -551,6 +569,17 @@ static void update_selection(GPoint touch) {
             s_selected_minutes = -1;
         } else {
             s_selected_seconds = -1;
+        }
+    }
+
+    if (is_drag && is_held_at_zero(prev_windup_angle, s_windup_angle)) {
+        // Staying at angle 0 keeps the hold going, until the drag either returns clockwise
+        // (no crossing) or leaves the zone (a normal anticlockwise crossing).
+        s_windup_angle = 0;
+        if (is_mode_windup_seconds()) {
+            s_selected_seconds = 0;
+        } else {
+            s_selected_minutes = 0;
         }
     }
 
@@ -623,16 +652,16 @@ static void handle_touch_event(const TouchEvent *event, void *context) {
                 s_select_mode = SELECTMODE_HOUR;
             }
         }
-        update_selection(touch);
+        update_selection(touch, false);
         register_touch_edge();
         break;
     case TouchEvent_PositionUpdate:
-        update_selection(touch);
+        update_selection(touch, true);
         break;
     case TouchEvent_Liftoff:
         if (s_touch_area == TOUCH_AREA_OUTER) {
             if (is_touch_state_long_enough(config_get()->touchMinDurationMs)) {
-                update_selection(touch);
+                update_selection(touch, true);
                 if (s_select_mode == SELECTMODE_HOUR) {
                     start_timeout();
                     s_select_mode = SELECTMODE_MINUTE;
