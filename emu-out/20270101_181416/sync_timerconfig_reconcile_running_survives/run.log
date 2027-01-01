@@ -1,0 +1,33 @@
+[12:00:01] golden mode: comparing/updating /golden/sync_timerconfig_reconcile_running_survives (fuzz=0%) - remember to make any live displays deterministic yourself first (an app-side freeze hook, or a CMD emu-set-time step as a fallback); this runner does not do it for you
+[12:00:01] sequence: /tmp/pebble-proj.HxbSkr/tests/functional/sequences/walkthroughs/sync_timerconfig_reconcile_running_survives.seq
+[12:00:01] platform=emery vnc=1 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
+[12:00:01] output dir: /out/20270101_181416/sync_timerconfig_reconcile_running_survives
+[12:00:01] [/tmp/pebble-proj.HxbSkr/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:23] KILL
+[12:00:01] + pebble kill
+[12:00:01] [/tmp/pebble-proj.HxbSkr/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:24] WIPE
+[12:00:01] + pebble wipe
+[12:00:02] [/tmp/pebble-proj.HxbSkr/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:25] INSTALL
+[12:00:02] + pebble install --emulator emery --vnc
+[12:00:08] [/tmp/pebble-proj.HxbSkr/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:26] SLEEP 3
+[12:00:11] [/tmp/pebble-proj.HxbSkr/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:55] APPMSG --int 10011=0 10034=0
+[12:00:11] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0 10034=0
+[12:00:12] [/tmp/pebble-proj.HxbSkr/tests/functional/sequences/walkthroughs/sync_timerconfig_reconcile_running_survives.seq:14] APPMSG --string 10000="$(printf 'Original Name\037300\0371')"
+[12:00:12] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --string 10000=Original Name3001
+[12:00:13] [/tmp/pebble-proj.HxbSkr/tests/functional/sequences/walkthroughs/sync_timerconfig_reconcile_running_survives.seq:15] SLEEP 1
+[12:00:14] [/tmp/pebble-proj.HxbSkr/tests/functional/sequences/walkthroughs/sync_timerconfig_reconcile_running_survives.seq:16] APPMSG --int 10020=0 10021=1 10022=200
+[12:00:14] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10021=1 10022=200
+[12:00:15] [/tmp/pebble-proj.HxbSkr/tests/functional/sequences/walkthroughs/sync_timerconfig_reconcile_running_survives.seq:17] SLEEP 1
+[12:00:16] [/tmp/pebble-proj.HxbSkr/tests/functional/sequences/walkthroughs/sync_timerconfig_reconcile_running_survives.seq:18] APPMSG --int 10020=0 10027=197 10028=8 10031=0 --string 10029="12:00"
+[12:00:16] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10027=197 10028=8 10031=0 --string 10029=12:00
+[12:00:17] [/tmp/pebble-proj.HxbSkr/tests/functional/sequences/walkthroughs/sync_timerconfig_reconcile_running_survives.seq:19] SCREENSHOT running_with_200s_left
+[12:00:17] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/sync_timerconfig_reconcile_running_survives/01_running_with_200s_left.png
+[12:00:18] [/tmp/pebble-proj.HxbSkr/tests/functional/sequences/walkthroughs/sync_timerconfig_reconcile_running_survives.seq:27] APPMSG --string 10000="$(printf 'Renamed\037600\0371')"
+[12:00:18] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --string 10000=Renamed6001
+[12:00:19] [/tmp/pebble-proj.HxbSkr/tests/functional/sequences/walkthroughs/sync_timerconfig_reconcile_running_survives.seq:28] SLEEP 1
+[12:00:20] [/tmp/pebble-proj.HxbSkr/tests/functional/sequences/walkthroughs/sync_timerconfig_reconcile_running_survives.seq:29] APPMSG --int 10020=0 10027=188 10028=8 10031=0 --string 10029="12:00"
+[12:00:20] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10027=188 10028=8 10031=0 --string 10029=12:00
+[12:00:21] [/tmp/pebble-proj.HxbSkr/tests/functional/sequences/walkthroughs/sync_timerconfig_reconcile_running_survives.seq:30] SCREENSHOT should_show_new_name_still_running_about_200s_left_not_600
+[12:00:21] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/sync_timerconfig_reconcile_running_survives/02_should_show_new_name_still_running_about_200s_left_not_600.png
+[12:00:22] sequence PASSED - log: /out/20270101_181416/sync_timerconfig_reconcile_running_survives/run.log
+[12:00:22] ERROR: golden mismatch: run.log differs - see /out/20270101_181416/sync_timerconfig_reconcile_running_survives/diffs/run.log.diff
+[12:00:22] ERROR: golden comparison FAILED against /golden/sync_timerconfig_reconcile_running_survives

@@ -1,0 +1,20 @@
+[12:00:00] golden mode: comparing/updating /golden/list_empty_state (fuzz=0%) - remember to make any live displays deterministic yourself first (an app-side freeze hook, or a CMD emu-set-time step as a fallback); this runner does not do it for you
+[12:00:00] sequence: /tmp/pebble-proj.9Z0rG0/tests/functional/sequences/walkthroughs/list_empty_state.seq
+[12:00:00] platform=emery vnc=1 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
+[12:00:00] output dir: /out/20270101_181416/list_empty_state
+[12:00:00] [/tmp/pebble-proj.9Z0rG0/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:23] KILL
+[12:00:00] + pebble kill
+[12:00:00] [/tmp/pebble-proj.9Z0rG0/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:24] WIPE
+[12:00:00] + pebble wipe
+[12:00:01] [/tmp/pebble-proj.9Z0rG0/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:25] INSTALL
+[12:00:01] + pebble install --emulator emery --vnc
+[12:00:07] [/tmp/pebble-proj.9Z0rG0/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:26] SLEEP 3
+[12:00:10] [/tmp/pebble-proj.9Z0rG0/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:55] APPMSG --int 10011=0 10034=0
+[12:00:10] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0 10034=0
+[12:00:11] [/tmp/pebble-proj.9Z0rG0/tests/functional/sequences/walkthroughs/list_empty_state.seq:6] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:11] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:12] [/tmp/pebble-proj.9Z0rG0/tests/functional/sequences/walkthroughs/list_empty_state.seq:7] SCREENSHOT empty_list_hint_text
+[12:00:12] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/list_empty_state/01_empty_list_hint_text.png
+[12:00:13] sequence PASSED - log: /out/20270101_181416/list_empty_state/run.log
+[12:00:13] ERROR: golden mismatch: run.log differs - see /out/20270101_181416/list_empty_state/diffs/run.log.diff
+[12:00:13] ERROR: golden comparison FAILED against /golden/list_empty_state

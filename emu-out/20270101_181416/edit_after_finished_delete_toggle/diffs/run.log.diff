@@ -1,0 +1,13 @@
+--- /golden/edit_after_finished_delete_toggle/run.log	2020-01-01 11:53:46.929541195 +0000
++++ /dev/fd/63	2020-01-01 12:00:33.422199602 +0000
+@@ -7,8 +7,8 @@
+ [wipe_and_prep.seq:25] INSTALL
+ + pebble install --emulator emery --vnc
+ [wipe_and_prep.seq:26] SLEEP 3
+-[wipe_and_prep.seq:53] APPMSG --int 10011=0
+-+ pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0
++[wipe_and_prep.seq:55] APPMSG --int 10011=0 10034=0
+++ pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0 10034=0
+ [edit_after_finished_delete_toggle.seq:17] APPMSG --string 10000="$(printf 'Quick Timer\0375\0371')"
+ + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --string 10000=Quick Timer51
+ [edit_after_finished_delete_toggle.seq:18] SLEEP 1

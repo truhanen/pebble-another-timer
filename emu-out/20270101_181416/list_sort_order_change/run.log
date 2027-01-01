@@ -1,0 +1,37 @@
+[12:00:00] golden mode: comparing/updating /golden/list_sort_order_change (fuzz=0%) - remember to make any live displays deterministic yourself first (an app-side freeze hook, or a CMD emu-set-time step as a fallback); this runner does not do it for you
+[12:00:00] sequence: /tmp/pebble-proj.QnNh79/tests/functional/sequences/walkthroughs/list_sort_order_change.seq
+[12:00:00] platform=emery vnc=1 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
+[12:00:00] output dir: /out/20270101_181416/list_sort_order_change
+[12:00:00] [/tmp/pebble-proj.QnNh79/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:23] KILL
+[12:00:00] + pebble kill
+[12:00:01] [/tmp/pebble-proj.QnNh79/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:24] WIPE
+[12:00:01] + pebble wipe
+[12:00:01] [/tmp/pebble-proj.QnNh79/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:25] INSTALL
+[12:00:01] + pebble install --emulator emery --vnc
+[12:00:08] [/tmp/pebble-proj.QnNh79/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:26] SLEEP 3
+[12:00:11] [/tmp/pebble-proj.QnNh79/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:55] APPMSG --int 10011=0 10034=0
+[12:00:11] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0 10034=0
+[12:00:12] [/tmp/pebble-proj.QnNh79/tests/functional/sequences/walkthroughs/list_sort_order_change.seq:17] APPMSG --string 10000="$(printf 'Egg 9 min\037540\03610 s\03710\036Egg 12 min\037720')"
+[12:00:12] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --string 10000=Egg 9 min54010 s10Egg 12 min720
+[12:00:13] [/tmp/pebble-proj.QnNh79/tests/functional/sequences/walkthroughs/list_sort_order_change.seq:18] SLEEP 1
+[12:00:14] [/tmp/pebble-proj.QnNh79/tests/functional/sequences/walkthroughs/list_sort_order_change.seq:19] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:14] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:15] [/tmp/pebble-proj.QnNh79/tests/functional/sequences/walkthroughs/list_sort_order_change.seq:20] SCREENSHOT sorted_mru_default
+[12:00:15] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/list_sort_order_change/01_sorted_mru_default.png
+[12:00:16] [/tmp/pebble-proj.QnNh79/tests/functional/sequences/walkthroughs/list_sort_order_change.seq:22] APPMSG --int 10001=1
+[12:00:16] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10001=1
+[12:00:17] [/tmp/pebble-proj.QnNh79/tests/functional/sequences/walkthroughs/list_sort_order_change.seq:23] SLEEP 1
+[12:00:18] [/tmp/pebble-proj.QnNh79/tests/functional/sequences/walkthroughs/list_sort_order_change.seq:24] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:18] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:19] [/tmp/pebble-proj.QnNh79/tests/functional/sequences/walkthroughs/list_sort_order_change.seq:25] SCREENSHOT sorted_shortest_first
+[12:00:19] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/list_sort_order_change/02_sorted_shortest_first.png
+[12:00:20] [/tmp/pebble-proj.QnNh79/tests/functional/sequences/walkthroughs/list_sort_order_change.seq:27] APPMSG --int 10001=2
+[12:00:20] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10001=2
+[12:00:21] [/tmp/pebble-proj.QnNh79/tests/functional/sequences/walkthroughs/list_sort_order_change.seq:28] SLEEP 1
+[12:00:22] [/tmp/pebble-proj.QnNh79/tests/functional/sequences/walkthroughs/list_sort_order_change.seq:29] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:22] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:22] [/tmp/pebble-proj.QnNh79/tests/functional/sequences/walkthroughs/list_sort_order_change.seq:30] SCREENSHOT sorted_longest_first
+[12:00:22] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/list_sort_order_change/03_sorted_longest_first.png
+[12:00:24] sequence PASSED - log: /out/20270101_181416/list_sort_order_change/run.log
+[12:00:24] ERROR: golden mismatch: run.log differs - see /out/20270101_181416/list_sort_order_change/diffs/run.log.diff
+[12:00:24] ERROR: golden comparison FAILED against /golden/list_sort_order_change

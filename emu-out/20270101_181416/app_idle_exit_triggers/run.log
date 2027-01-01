@@ -1,0 +1,25 @@
+[12:00:00] golden mode: comparing/updating /golden/app_idle_exit_triggers (fuzz=0%) - remember to make any live displays deterministic yourself first (an app-side freeze hook, or a CMD emu-set-time step as a fallback); this runner does not do it for you
+[12:00:00] sequence: /tmp/pebble-proj.lYceyF/tests/functional/sequences/walkthroughs/app_idle_exit_triggers.seq
+[12:00:00] platform=emery vnc=1 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
+[12:00:00] output dir: /out/20270101_181416/app_idle_exit_triggers
+[12:00:00] [/tmp/pebble-proj.lYceyF/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:23] KILL
+[12:00:00] + pebble kill
+[12:00:01] [/tmp/pebble-proj.lYceyF/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:24] WIPE
+[12:00:01] + pebble wipe
+[12:00:01] [/tmp/pebble-proj.lYceyF/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:25] INSTALL
+[12:00:02] + pebble install --emulator emery --vnc
+[12:00:08] [/tmp/pebble-proj.lYceyF/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:26] SLEEP 3
+[12:00:11] [/tmp/pebble-proj.lYceyF/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:55] APPMSG --int 10011=0 10034=0
+[12:00:11] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0 10034=0
+[12:00:12] [/tmp/pebble-proj.lYceyF/tests/functional/sequences/walkthroughs/app_idle_exit_triggers.seq:12] APPMSG --int 10011=5
+[12:00:12] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=5
+[12:00:13] [/tmp/pebble-proj.lYceyF/tests/functional/sequences/walkthroughs/app_idle_exit_triggers.seq:13] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:13] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:14] [/tmp/pebble-proj.lYceyF/tests/functional/sequences/walkthroughs/app_idle_exit_triggers.seq:14] SCREENSHOT list_idle_exit_5s
+[12:00:14] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/app_idle_exit_triggers/01_list_idle_exit_5s.png
+[12:00:15] [/tmp/pebble-proj.lYceyF/tests/functional/sequences/walkthroughs/app_idle_exit_triggers.seq:15] SLEEP 8
+[12:00:23] [/tmp/pebble-proj.lYceyF/tests/functional/sequences/walkthroughs/app_idle_exit_triggers.seq:30] SCREENSHOT should_have_auto_exited_to_watchface --mask-rect 170x45+15+93
+[12:00:23] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/app_idle_exit_triggers/02_should_have_auto_exited_to_watchface.png
+[12:00:24] sequence PASSED - log: /out/20270101_181416/app_idle_exit_triggers/run.log
+[12:00:24] ERROR: golden mismatch: run.log differs - see /out/20270101_181416/app_idle_exit_triggers/diffs/run.log.diff
+[12:00:24] ERROR: golden comparison FAILED against /golden/app_idle_exit_triggers

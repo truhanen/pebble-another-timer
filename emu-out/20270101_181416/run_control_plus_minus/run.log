@@ -1,0 +1,69 @@
+[12:00:00] golden mode: comparing/updating /golden/run_control_plus_minus (fuzz=0%) - remember to make any live displays deterministic yourself first (an app-side freeze hook, or a CMD emu-set-time step as a fallback); this runner does not do it for you
+[12:00:00] sequence: /tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/run_control_plus_minus.seq
+[12:00:00] platform=emery vnc=1 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
+[12:00:00] output dir: /out/20270101_181416/run_control_plus_minus
+[12:00:00] [/tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:23] KILL
+[12:00:00] + pebble kill
+[12:00:01] [/tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:24] WIPE
+[12:00:01] + pebble wipe
+[12:00:01] [/tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:25] INSTALL
+[12:00:01] + pebble install --emulator emery --vnc
+[12:00:08] [/tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:26] SLEEP 3
+[12:00:11] [/tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:55] APPMSG --int 10011=0 10034=0
+[12:00:11] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0 10034=0
+[12:00:12] [/tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/run_control_plus_minus.seq:22] APPMSG --string 10000="$(printf 'Timer A\037300\0371')"
+[12:00:12] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --string 10000=Timer A3001
+[12:00:13] [/tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/run_control_plus_minus.seq:23] SLEEP 1
+[12:00:14] [/tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/run_control_plus_minus.seq:24] APPMSG --int 10020=0 10021=1 10022=300
+[12:00:14] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10021=1 10022=300
+[12:00:15] [/tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/run_control_plus_minus.seq:25] SLEEP 1
+[12:00:16] [/tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/run_control_plus_minus.seq:30] TAP down
+[12:00:16] + pebble emu-button --emulator emery --vnc click down --duration 150
+[12:00:17] [/tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/run_control_plus_minus.seq:31] TAP select
+[12:00:17] + pebble emu-button --emulator emery --vnc click select --duration 150
+[12:00:18] [/tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/run_control_plus_minus.seq:32] TAP down
+[12:00:18] + pebble emu-button --emulator emery --vnc click down --duration 150
+[12:00:19] [/tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/run_control_plus_minus.seq:33] TAP down
+[12:00:19] + pebble emu-button --emulator emery --vnc click down --duration 150
+[12:00:20] [/tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/run_control_plus_minus.seq:36] APPMSG --int 10020=0 10027=286 10028=8 10031=0 --string 10029="12:00"
+[12:00:20] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10027=286 10028=8 10031=0 --string 10029=12:00
+[12:00:21] [/tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/run_control_plus_minus.seq:37] SCREENSHOT plus_one_selected
+[12:00:21] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/run_control_plus_minus/01_plus_one_selected.png
+[12:00:22] [/tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/run_control_plus_minus.seq:38] TAP select
+[12:00:22] + pebble emu-button --emulator emery --vnc click select --duration 150
+[12:00:23] [/tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/run_control_plus_minus.seq:39] SLEEP 1
+[12:00:24] [/tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/run_control_plus_minus.seq:45] APPMSG --int 10020=0 10027=348 10028=10 10031=0 --string 10029="12:00"
+[12:00:24] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10027=348 10028=10 10031=0 --string 10029=12:00
+[12:00:25] [/tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/run_control_plus_minus.seq:46] SCREENSHOT should_read_about_6_00
+[12:00:25] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/run_control_plus_minus/02_should_read_about_6_00.png
+[12:00:26] [/tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/run_control_plus_minus.seq:51] TAP down
+[12:00:26] + pebble emu-button --emulator emery --vnc click down --duration 150
+[12:00:27] [/tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/run_control_plus_minus.seq:54] APPMSG --int 10020=0 10027=344 10028=10 10031=0 --string 10029="12:00"
+[12:00:27] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10027=344 10028=10 10031=0 --string 10029=12:00
+[12:00:28] [/tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/run_control_plus_minus.seq:55] SCREENSHOT minus_one_selected
+[12:00:28] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/run_control_plus_minus/03_minus_one_selected.png
+[12:00:29] [/tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/run_control_plus_minus.seq:56] TAP select
+[12:00:29] + pebble emu-button --emulator emery --vnc click select --duration 150
+[12:00:30] [/tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/run_control_plus_minus.seq:57] SLEEP 1
+[12:00:31] [/tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/run_control_plus_minus.seq:60] APPMSG --int 10020=0 10027=280 10028=12 10031=0 --string 10029="12:00"
+[12:00:31] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10027=280 10028=12 10031=0 --string 10029=12:00
+[12:00:32] [/tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/run_control_plus_minus.seq:61] SCREENSHOT should_read_about_5_00
+[12:00:32] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/run_control_plus_minus/04_should_read_about_5_00.png
+[12:00:34] [/tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/run_control_plus_minus.seq:66] TAP select
+[12:00:34] + pebble emu-button --emulator emery --vnc click select --duration 150
+[12:00:35] [/tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/run_control_plus_minus.seq:67] TAP select
+[12:00:35] + pebble emu-button --emulator emery --vnc click select --duration 150
+[12:00:36] [/tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/run_control_plus_minus.seq:68] TAP select
+[12:00:36] + pebble emu-button --emulator emery --vnc click select --duration 150
+[12:00:37] [/tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/run_control_plus_minus.seq:69] TAP select
+[12:00:37] + pebble emu-button --emulator emery --vnc click select --duration 150
+[12:00:38] [/tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/run_control_plus_minus.seq:70] TAP select
+[12:00:38] + pebble emu-button --emulator emery --vnc click select --duration 150
+[12:00:39] [/tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/run_control_plus_minus.seq:71] SLEEP 1
+[12:00:40] [/tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/run_control_plus_minus.seq:78] APPMSG --int 10020=0 10027=-29 10028=15 10031=0 --string 10029="12:00"
+[12:00:40] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10027=-29 10028=15 10031=0 --string 10029=12:00
+[12:00:41] [/tmp/pebble-proj.9NGHou/tests/functional/sequences/walkthroughs/run_control_plus_minus.seq:79] SCREENSHOT after_many_minus_presses_should_not_be_negative
+[12:00:41] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/run_control_plus_minus/05_after_many_minus_presses_should_not_be_negative.png
+[12:00:42] sequence PASSED - log: /out/20270101_181416/run_control_plus_minus/run.log
+[12:00:42] ERROR: golden mismatch: run.log differs - see /out/20270101_181416/run_control_plus_minus/diffs/run.log.diff
+[12:00:42] ERROR: golden comparison FAILED against /golden/run_control_plus_minus

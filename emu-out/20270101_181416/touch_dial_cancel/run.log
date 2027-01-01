@@ -1,0 +1,28 @@
+[12:00:00] golden mode: comparing/updating /golden/touch_dial_cancel (fuzz=0%) - remember to make any live displays deterministic yourself first (an app-side freeze hook, or a CMD emu-set-time step as a fallback); this runner does not do it for you
+[12:00:00] sequence: /tmp/pebble-proj.ctGUjk/tests/functional/sequences/walkthroughs/touch_dial_cancel.seq
+[12:00:00] platform=emery vnc=0 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
+[12:00:00] output dir: /out/20270101_181416/touch_dial_cancel
+[12:00:00] [/tmp/pebble-proj.ctGUjk/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:23] KILL
+[12:00:00] + pebble kill
+[12:00:01] [/tmp/pebble-proj.ctGUjk/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:24] WIPE
+[12:00:01] + pebble wipe
+[12:00:01] [/tmp/pebble-proj.ctGUjk/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:25] INSTALL
+[12:00:01] + pebble install --emulator emery
+[12:00:08] [/tmp/pebble-proj.ctGUjk/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:26] SLEEP 3
+[12:00:11] [/tmp/pebble-proj.ctGUjk/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:55] APPMSG --int 10011=0 10034=0
+[12:00:11] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0 10034=0
+[12:00:12] [/tmp/pebble-proj.ctGUjk/tests/functional/sequences/walkthroughs/touch_dial_cancel.seq:17] TAP select
+[12:00:12] + pebble emu-button --emulator emery click select --duration 150
+[12:00:13] [/tmp/pebble-proj.ctGUjk/tests/functional/sequences/walkthroughs/touch_dial_cancel.seq:18] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:13] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:14] [/tmp/pebble-proj.ctGUjk/tests/functional/sequences/walkthroughs/touch_dial_cancel.seq:19] SCREENSHOT duration_dial_default
+[12:00:14] + pebble screenshot --emulator emery --no-open /out/20270101_181416/touch_dial_cancel/01_duration_dial_default.png
+[12:00:15] [/tmp/pebble-proj.ctGUjk/tests/functional/sequences/walkthroughs/touch_dial_cancel.seq:33] TOUCH 100 114 0.6
+[12:00:15] + xdotool mousemove --window 2097160 100 114 mousedown 1 sleep 0.6 mouseup 1
+[12:00:16] [/tmp/pebble-proj.ctGUjk/tests/functional/sequences/walkthroughs/touch_dial_cancel.seq:41] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:16] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:17] [/tmp/pebble-proj.ctGUjk/tests/functional/sequences/walkthroughs/touch_dial_cancel.seq:42] SCREENSHOT duration_dial_after_touch_cancel
+[12:00:17] + pebble screenshot --emulator emery --no-open /out/20270101_181416/touch_dial_cancel/02_duration_dial_after_touch_cancel.png
+[12:00:18] sequence PASSED - log: /out/20270101_181416/touch_dial_cancel/run.log
+[12:00:18] ERROR: golden mismatch: run.log differs - see /out/20270101_181416/touch_dial_cancel/diffs/run.log.diff
+[12:00:18] ERROR: golden comparison FAILED against /golden/touch_dial_cancel

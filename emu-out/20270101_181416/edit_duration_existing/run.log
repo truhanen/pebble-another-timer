@@ -1,0 +1,86 @@
+[12:00:00] golden mode: comparing/updating /golden/edit_duration_existing (fuzz=0%) - remember to make any live displays deterministic yourself first (an app-side freeze hook, or a CMD emu-set-time step as a fallback); this runner does not do it for you
+[12:00:00] sequence: /tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq
+[12:00:00] platform=emery vnc=1 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
+[12:00:00] output dir: /out/20270101_181416/edit_duration_existing
+[12:00:00] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:23] KILL
+[12:00:00] + pebble kill
+[12:00:01] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:24] WIPE
+[12:00:01] + pebble wipe
+[12:00:02] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:25] INSTALL
+[12:00:02] + pebble install --emulator emery --vnc
+[12:00:08] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:26] SLEEP 3
+[12:00:11] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:55] APPMSG --int 10011=0 10034=0
+[12:00:11] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0 10034=0
+[12:00:12] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:19] APPMSG --string 10000="$(printf 'Idle Timer\03760\0371\036Running Timer\037300\0372')"
+[12:00:12] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --string 10000=Idle Timer601Running Timer3002
+[12:00:13] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:20] SLEEP 1
+[12:00:14] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:21] APPMSG --int 10020=1 10021=1 10022=300
+[12:00:14] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=1 10021=1 10022=300
+[12:00:15] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:22] SLEEP 1
+[12:00:16] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:34] APPMSG --int 10020=1 10027=296 10028=8 10031=0 --string 10029="12:00"
+[12:00:16] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=1 10027=296 10028=8 10031=0 --string 10029=12:00
+[12:00:17] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:35] SCREENSHOT initial_list
+[12:00:17] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/edit_duration_existing/01_initial_list.png
+[12:00:18] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:39] TAP down
+[12:00:18] + pebble emu-button --emulator emery --vnc click down --duration 150
+[12:00:20] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:40] TAP down
+[12:00:20] + pebble emu-button --emulator emery --vnc click down --duration 150
+[12:00:21] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:41] LONGPRESS select
+[12:00:21] + pebble emu-button --emulator emery --vnc click select --duration 700
+[12:00:22] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:42] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:22] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:23] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:43] SCREENSHOT idle_edit_menu
+[12:00:23] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/edit_duration_existing/02_idle_edit_menu.png
+[12:00:24] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:44] TAP select
+[12:00:24] + pebble emu-button --emulator emery --vnc click select --duration 150
+[12:00:25] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:45] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:25] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:26] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:46] SCREENSHOT idle_duration_dial
+[12:00:26] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/edit_duration_existing/03_idle_duration_dial.png
+[12:00:28] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:47] TAP up
+[12:00:28] + pebble emu-button --emulator emery --vnc click up --duration 150
+[12:00:29] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:48] TAP select
+[12:00:29] + pebble emu-button --emulator emery --vnc click select --duration 150
+[12:00:30] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:49] TAP up
+[12:00:30] + pebble emu-button --emulator emery --vnc click up --duration 150
+[12:00:31] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:50] TAP select
+[12:00:31] + pebble emu-button --emulator emery --vnc click select --duration 150
+[12:00:32] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:51] SLEEP 1
+[12:00:33] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:52] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:33] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:34] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:53] SCREENSHOT idle_duration_changed_remaining_should_match
+[12:00:34] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/edit_duration_existing/04_idle_duration_changed_remaining_should_match.png
+[12:00:35] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:73] APPMSG --int 10020=1 10027=277 10028=12 10031=0 --string 10029="12:00"
+[12:00:35] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=1 10027=277 10028=12 10031=0 --string 10029=12:00
+[12:00:36] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:74] SCREENSHOT back_on_main_list_already
+[12:00:36] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/edit_duration_existing/05_back_on_main_list_already.png
+[12:00:37] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:77] TAP up
+[12:00:37] + pebble emu-button --emulator emery --vnc click up --duration 150
+[12:00:38] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:78] LONGPRESS select
+[12:00:38] + pebble emu-button --emulator emery --vnc click select --duration 700
+[12:00:40] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:79] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:40] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:41] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:80] SCREENSHOT running_edit_menu
+[12:00:41] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/edit_duration_existing/06_running_edit_menu.png
+[12:00:42] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:81] TAP select
+[12:00:42] + pebble emu-button --emulator emery --vnc click select --duration 150
+[12:00:43] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:82] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:43] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:44] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:83] SCREENSHOT running_duration_dial
+[12:00:44] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/edit_duration_existing/07_running_duration_dial.png
+[12:00:45] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:84] TAP up
+[12:00:45] + pebble emu-button --emulator emery --vnc click up --duration 150
+[12:00:46] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:85] TAP select
+[12:00:46] + pebble emu-button --emulator emery --vnc click select --duration 150
+[12:00:47] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:86] TAP up
+[12:00:47] + pebble emu-button --emulator emery --vnc click up --duration 150
+[12:00:49] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:87] TAP select
+[12:00:49] + pebble emu-button --emulator emery --vnc click select --duration 150
+[12:00:50] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:88] SLEEP 1
+[12:00:51] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:100] APPMSG --int 10020=1 10027=260 10028=25 10031=0 --string 10029="12:00"
+[12:00:51] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=1 10027=260 10028=25 10031=0 --string 10029=12:00
+[12:00:52] [/tmp/pebble-proj.NXCt9g/tests/functional/sequences/walkthroughs/edit_duration_existing.seq:101] SCREENSHOT running_duration_changed_should_NOT_affect_live_countdown
+[12:00:52] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/edit_duration_existing/08_running_duration_changed_should_NOT_affect_live_countdown.png
+[12:00:53] sequence PASSED - log: /out/20270101_181416/edit_duration_existing/run.log
+[12:00:53] ERROR: golden mismatch: run.log differs - see /out/20270101_181416/edit_duration_existing/diffs/run.log.diff
+[12:00:53] ERROR: golden comparison FAILED against /golden/edit_duration_existing

@@ -1,0 +1,53 @@
+[12:00:01] golden mode: comparing/updating /golden/edit_after_finished_delete_toggle (fuzz=0%) - remember to make any live displays deterministic yourself first (an app-side freeze hook, or a CMD emu-set-time step as a fallback); this runner does not do it for you
+[12:00:01] sequence: /tmp/pebble-proj.A9B7ie/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq
+[12:00:01] platform=emery vnc=1 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
+[12:00:01] output dir: /out/20270101_181416/edit_after_finished_delete_toggle
+[12:00:01] [/tmp/pebble-proj.A9B7ie/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:23] KILL
+[12:00:01] + pebble kill
+[12:00:01] [/tmp/pebble-proj.A9B7ie/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:24] WIPE
+[12:00:01] + pebble wipe
+[12:00:02] [/tmp/pebble-proj.A9B7ie/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:25] INSTALL
+[12:00:02] + pebble install --emulator emery --vnc
+[12:00:08] [/tmp/pebble-proj.A9B7ie/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:26] SLEEP 3
+[12:00:11] [/tmp/pebble-proj.A9B7ie/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:55] APPMSG --int 10011=0 10034=0
+[12:00:11] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0 10034=0
+[12:00:12] [/tmp/pebble-proj.A9B7ie/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:17] APPMSG --string 10000="$(printf 'Quick Timer\0375\0371')"
+[12:00:12] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --string 10000=Quick Timer51
+[12:00:13] [/tmp/pebble-proj.A9B7ie/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:18] SLEEP 1
+[12:00:14] [/tmp/pebble-proj.A9B7ie/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:19] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:14] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:15] [/tmp/pebble-proj.A9B7ie/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:20] SCREENSHOT initial_idle
+[12:00:15] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/edit_after_finished_delete_toggle/01_initial_idle.png
+[12:00:16] [/tmp/pebble-proj.A9B7ie/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:27] TAP down
+[12:00:16] + pebble emu-button --emulator emery --vnc click down --duration 150
+[12:00:17] [/tmp/pebble-proj.A9B7ie/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:28] LONGPRESS select
+[12:00:17] + pebble emu-button --emulator emery --vnc click select --duration 700
+[12:00:18] [/tmp/pebble-proj.A9B7ie/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:29] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:18] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:19] [/tmp/pebble-proj.A9B7ie/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:30] SCREENSHOT edit_menu
+[12:00:19] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/edit_after_finished_delete_toggle/02_edit_menu.png
+[12:00:21] [/tmp/pebble-proj.A9B7ie/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:31] TAP down
+[12:00:21] + pebble emu-button --emulator emery --vnc click down --duration 150
+[12:00:22] [/tmp/pebble-proj.A9B7ie/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:32] TAP down
+[12:00:22] + pebble emu-button --emulator emery --vnc click down --duration 150
+[12:00:23] [/tmp/pebble-proj.A9B7ie/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:33] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:23] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:24] [/tmp/pebble-proj.A9B7ie/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:34] SCREENSHOT after_finished_row_selected
+[12:00:24] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/edit_after_finished_delete_toggle/03_after_finished_row_selected.png
+[12:00:25] [/tmp/pebble-proj.A9B7ie/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:35] TAP select
+[12:00:25] + pebble emu-button --emulator emery --vnc click select --duration 150
+[12:00:26] [/tmp/pebble-proj.A9B7ie/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:36] SLEEP 1
+[12:00:27] [/tmp/pebble-proj.A9B7ie/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:37] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:27] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:28] [/tmp/pebble-proj.A9B7ie/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:38] SCREENSHOT delete_confirm_shown
+[12:00:28] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/edit_after_finished_delete_toggle/04_delete_confirm_shown.png
+[12:00:29] [/tmp/pebble-proj.A9B7ie/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:42] TAP select
+[12:00:29] + pebble emu-button --emulator emery --vnc click select --duration 150
+[12:00:30] [/tmp/pebble-proj.A9B7ie/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:43] SLEEP 1
+[12:00:31] [/tmp/pebble-proj.A9B7ie/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:44] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:31] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:32] [/tmp/pebble-proj.A9B7ie/tests/functional/sequences/walkthroughs/edit_after_finished_delete_toggle.seq:45] SCREENSHOT should_be_gone_from_list_immediately
+[12:00:32] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/edit_after_finished_delete_toggle/05_should_be_gone_from_list_immediately.png
+[12:00:33] sequence PASSED - log: /out/20270101_181416/edit_after_finished_delete_toggle/run.log
+[12:00:33] ERROR: golden mismatch: run.log differs - see /out/20270101_181416/edit_after_finished_delete_toggle/diffs/run.log.diff
+[12:00:33] ERROR: golden comparison FAILED against /golden/edit_after_finished_delete_toggle

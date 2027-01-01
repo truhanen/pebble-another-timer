@@ -1,0 +1,69 @@
+[12:00:00] golden mode: comparing/updating /golden/run_control_pause_resume_stop (fuzz=0%) - remember to make any live displays deterministic yourself first (an app-side freeze hook, or a CMD emu-set-time step as a fallback); this runner does not do it for you
+[12:00:00] sequence: /tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/run_control_pause_resume_stop.seq
+[12:00:00] platform=emery vnc=1 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
+[12:00:00] output dir: /out/20270101_181416/run_control_pause_resume_stop
+[12:00:00] [/tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:23] KILL
+[12:00:00] + pebble kill
+[12:00:00] [/tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:24] WIPE
+[12:00:00] + pebble wipe
+[12:00:01] [/tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:25] INSTALL
+[12:00:01] + pebble install --emulator emery --vnc
+[12:00:07] [/tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:26] SLEEP 3
+[12:00:10] [/tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:55] APPMSG --int 10011=0 10034=0
+[12:00:10] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0 10034=0
+[12:00:11] [/tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/run_control_pause_resume_stop.seq:15] APPMSG --int 10018=0
+[12:00:11] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10018=0
+[12:00:12] [/tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/run_control_pause_resume_stop.seq:17] APPMSG --string 10000="$(printf 'Timer A\037300\0371')"
+[12:00:12] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --string 10000=Timer A3001
+[12:00:13] [/tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/run_control_pause_resume_stop.seq:18] SLEEP 1
+[12:00:14] [/tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/run_control_pause_resume_stop.seq:19] APPMSG --int 10020=0 10021=1 10022=300
+[12:00:14] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10021=1 10022=300
+[12:00:15] [/tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/run_control_pause_resume_stop.seq:20] SLEEP 1
+[12:00:16] [/tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/run_control_pause_resume_stop.seq:21] APPMSG --int 10020=0 10027=296 10028=8 10031=0 --string 10029="12:00"
+[12:00:16] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10027=296 10028=8 10031=0 --string 10029=12:00
+[12:00:17] [/tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/run_control_pause_resume_stop.seq:22] SCREENSHOT running_300s
+[12:00:17] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/run_control_pause_resume_stop/01_running_300s.png
+[12:00:18] [/tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/run_control_pause_resume_stop.seq:37] TAP down
+[12:00:18] + pebble emu-button --emulator emery --vnc click down --duration 150
+[12:00:19] [/tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/run_control_pause_resume_stop.seq:38] TAP select
+[12:00:19] + pebble emu-button --emulator emery --vnc click select --duration 150
+[12:00:20] [/tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/run_control_pause_resume_stop.seq:39] APPMSG --int 10020=0 10027=286 10028=8 10031=0 --string 10029="12:00"
+[12:00:20] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10027=286 10028=8 10031=0 --string 10029=12:00
+[12:00:21] [/tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/run_control_pause_resume_stop.seq:40] SCREENSHOT run_control_menu
+[12:00:21] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/run_control_pause_resume_stop/02_run_control_menu.png
+[12:00:22] [/tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/run_control_pause_resume_stop.seq:41] TAP down
+[12:00:22] + pebble emu-button --emulator emery --vnc click down --duration 150
+[12:00:23] [/tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/run_control_pause_resume_stop.seq:42] TAP select
+[12:00:23] + pebble emu-button --emulator emery --vnc click select --duration 150
+[12:00:25] [/tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/run_control_pause_resume_stop.seq:43] SLEEP 1
+[12:00:26] [/tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/run_control_pause_resume_stop.seq:46] APPMSG --int 10020=0 10027=286 10028=20 10031=0 --string 10029="12:00"
+[12:00:26] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10027=286 10028=20 10031=0 --string 10029=12:00
+[12:00:26] [/tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/run_control_pause_resume_stop.seq:47] SCREENSHOT paused
+[12:00:27] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/run_control_pause_resume_stop/03_paused.png
+[12:00:28] [/tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/run_control_pause_resume_stop.seq:50] TAP select
+[12:00:28] + pebble emu-button --emulator emery --vnc click select --duration 150
+[12:00:29] [/tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/run_control_pause_resume_stop.seq:51] TAP down
+[12:00:29] + pebble emu-button --emulator emery --vnc click down --duration 150
+[12:00:30] [/tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/run_control_pause_resume_stop.seq:52] TAP select
+[12:00:30] + pebble emu-button --emulator emery --vnc click select --duration 150
+[12:00:31] [/tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/run_control_pause_resume_stop.seq:53] SLEEP 1
+[12:00:32] [/tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/run_control_pause_resume_stop.seq:59] APPMSG --int 10020=0 10027=285 10028=20 10031=0 --string 10029="12:00"
+[12:00:32] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10027=285 10028=20 10031=0 --string 10029=12:00
+[12:00:33] [/tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/run_control_pause_resume_stop.seq:60] SCREENSHOT resumed_running
+[12:00:33] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/run_control_pause_resume_stop/04_resumed_running.png
+[12:00:34] [/tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/run_control_pause_resume_stop.seq:63] TAP select
+[12:00:34] + pebble emu-button --emulator emery --vnc click select --duration 150
+[12:00:35] [/tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/run_control_pause_resume_stop.seq:64] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:35] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:36] [/tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/run_control_pause_resume_stop.seq:65] SCREENSHOT run_control_menu_again
+[12:00:36] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/run_control_pause_resume_stop/05_run_control_menu_again.png
+[12:00:37] [/tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/run_control_pause_resume_stop.seq:66] TAP select
+[12:00:37] + pebble emu-button --emulator emery --vnc click select --duration 150
+[12:00:38] [/tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/run_control_pause_resume_stop.seq:67] SLEEP 1
+[12:00:39] [/tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/run_control_pause_resume_stop.seq:70] APPMSG --int 10020=0 10027=300 10028=5 10031=0 --string 10029="12:00"
+[12:00:39] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10027=300 10028=5 10031=0 --string 10029=12:00
+[12:00:40] [/tmp/pebble-proj.NXl4uA/tests/functional/sequences/walkthroughs/run_control_pause_resume_stop.seq:71] SCREENSHOT stopped_should_show_full_duration_not_remaining
+[12:00:40] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/run_control_pause_resume_stop/06_stopped_should_show_full_duration_not_remaining.png
+[12:00:41] sequence PASSED - log: /out/20270101_181416/run_control_pause_resume_stop/run.log
+[12:00:42] ERROR: golden mismatch: run.log differs - see /out/20270101_181416/run_control_pause_resume_stop/diffs/run.log.diff
+[12:00:42] ERROR: golden comparison FAILED against /golden/run_control_pause_resume_stop

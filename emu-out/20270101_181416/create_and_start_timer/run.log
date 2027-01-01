@@ -1,0 +1,54 @@
+[12:00:00] golden mode: comparing/updating /golden/create_and_start_timer (fuzz=0%) - remember to make any live displays deterministic yourself first (an app-side freeze hook, or a CMD emu-set-time step as a fallback); this runner does not do it for you
+[12:00:00] sequence: /tmp/pebble-proj.bnJIYt/tests/functional/sequences/walkthroughs/create_and_start_timer.seq
+[12:00:00] platform=emery vnc=1 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
+[12:00:00] output dir: /out/20270101_181416/create_and_start_timer
+[12:00:00] [/tmp/pebble-proj.bnJIYt/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:23] KILL
+[12:00:00] + pebble kill
+[12:00:01] [/tmp/pebble-proj.bnJIYt/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:24] WIPE
+[12:00:01] + pebble wipe
+[12:00:01] [/tmp/pebble-proj.bnJIYt/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:25] INSTALL
+[12:00:01] + pebble install --emulator emery --vnc
+[12:00:07] [/tmp/pebble-proj.bnJIYt/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:26] SLEEP 3
+[12:00:10] [/tmp/pebble-proj.bnJIYt/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:55] APPMSG --int 10011=0 10034=0
+[12:00:10] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0 10034=0
+[12:00:11] [/tmp/pebble-proj.bnJIYt/tests/functional/sequences/walkthroughs/create_and_start_timer.seq:25] APPMSG --int 10016=0 10015=0 10003=0
+[12:00:11] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10016=0 10015=0 10003=0
+[12:00:12] [/tmp/pebble-proj.bnJIYt/tests/functional/sequences/walkthroughs/create_and_start_timer.seq:26] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:12] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:13] [/tmp/pebble-proj.bnJIYt/tests/functional/sequences/walkthroughs/create_and_start_timer.seq:27] SCREENSHOT list_empty
+[12:00:13] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/create_and_start_timer/01_list_empty.png
+[12:00:15] [/tmp/pebble-proj.bnJIYt/tests/functional/sequences/walkthroughs/create_and_start_timer.seq:31] TAP select
+[12:00:15] + pebble emu-button --emulator emery --vnc click select --duration 150
+[12:00:16] [/tmp/pebble-proj.bnJIYt/tests/functional/sequences/walkthroughs/create_and_start_timer.seq:32] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:16] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:17] [/tmp/pebble-proj.bnJIYt/tests/functional/sequences/walkthroughs/create_and_start_timer.seq:33] SCREENSHOT duration_dial_default
+[12:00:17] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/create_and_start_timer/02_duration_dial_default.png
+[12:00:18] [/tmp/pebble-proj.bnJIYt/tests/functional/sequences/walkthroughs/create_and_start_timer.seq:37] TAP up
+[12:00:18] + pebble emu-button --emulator emery --vnc click up --duration 150
+[12:00:19] [/tmp/pebble-proj.bnJIYt/tests/functional/sequences/walkthroughs/create_and_start_timer.seq:38] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:19] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:20] [/tmp/pebble-proj.bnJIYt/tests/functional/sequences/walkthroughs/create_and_start_timer.seq:39] SCREENSHOT duration_minute_adjusted
+[12:00:20] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/create_and_start_timer/03_duration_minute_adjusted.png
+[12:00:21] [/tmp/pebble-proj.bnJIYt/tests/functional/sequences/walkthroughs/create_and_start_timer.seq:40] TAP select
+[12:00:21] + pebble emu-button --emulator emery --vnc click select --duration 150
+[12:00:22] [/tmp/pebble-proj.bnJIYt/tests/functional/sequences/walkthroughs/create_and_start_timer.seq:41] TAP up
+[12:00:22] + pebble emu-button --emulator emery --vnc click up --duration 150
+[12:00:23] [/tmp/pebble-proj.bnJIYt/tests/functional/sequences/walkthroughs/create_and_start_timer.seq:42] APPMSG --int 10031=0 --string 10029="12:00"
+[12:00:23] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=0 --string 10029=12:00
+[12:00:24] [/tmp/pebble-proj.bnJIYt/tests/functional/sequences/walkthroughs/create_and_start_timer.seq:43] SCREENSHOT duration_seconds_adjusted
+[12:00:24] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/create_and_start_timer/04_duration_seconds_adjusted.png
+[12:00:25] [/tmp/pebble-proj.bnJIYt/tests/functional/sequences/walkthroughs/create_and_start_timer.seq:44] TAP select
+[12:00:25] + pebble emu-button --emulator emery --vnc click select --duration 150
+[12:00:26] [/tmp/pebble-proj.bnJIYt/tests/functional/sequences/walkthroughs/create_and_start_timer.seq:48] APPMSG --int 10020=0 10027=121 10028=5 10031=0 --string 10029="12:00"
+[12:00:26] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10027=121 10028=5 10031=0 --string 10029=12:00
+[12:00:27] [/tmp/pebble-proj.bnJIYt/tests/functional/sequences/walkthroughs/create_and_start_timer.seq:49] SCREENSHOT timer_created
+[12:00:27] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/create_and_start_timer/05_timer_created.png
+[12:00:28] [/tmp/pebble-proj.bnJIYt/tests/functional/sequences/walkthroughs/create_and_start_timer.seq:53] TAP select
+[12:00:28] + pebble emu-button --emulator emery --vnc click select --duration 150
+[12:00:29] [/tmp/pebble-proj.bnJIYt/tests/functional/sequences/walkthroughs/create_and_start_timer.seq:60] APPMSG --int 10020=0 10027=118 10028=20 10031=0 --string 10029="12:00"
+[12:00:29] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10027=118 10028=20 10031=0 --string 10029=12:00
+[12:00:30] [/tmp/pebble-proj.bnJIYt/tests/functional/sequences/walkthroughs/create_and_start_timer.seq:61] SCREENSHOT timer_running
+[12:00:30] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_181416/create_and_start_timer/06_timer_running.png
+[12:00:31] sequence PASSED - log: /out/20270101_181416/create_and_start_timer/run.log
+[12:00:32] ERROR: golden mismatch: run.log differs - see /out/20270101_181416/create_and_start_timer/diffs/run.log.diff
+[12:00:32] ERROR: golden comparison FAILED against /golden/create_and_start_timer
