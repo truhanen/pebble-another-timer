@@ -1,15 +1,17 @@
-name: Tagged build
+name: Test build
 
-# Builds any commit tagged build-*, typically one on a PR branch, and publishes
-# the .pbw as a prerelease so it can be downloaded directly on a phone.
+# Builds a pushed branch when its last commit has [build] in the message, and
+# publishes the .pbw as a prerelease tagged build-<run number>-<commit>, so it
+# can be downloaded directly on a phone. Only the latest 5 are kept.
 # Proper releases use v* tags, see release.yml.
 on:
   push:
-    tags:
-      - 'build-*'
+    branches:
+      - '**'
 
 jobs:
   build:
+    if: contains(github.event.head_commit.message, '[build]')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -40,14 +42,14 @@ jobs:
 
       - name: Publish prerelease
         run: |
-          pbw="$RUNNER_TEMP/${GITHUB_REPOSITORY#*/}-$TAG.pbw"
+          tag="build-$GITHUB_RUN_NUMBER-${GITHUB_SHA:0:7}"
+          pbw="$RUNNER_TEMP/${GITHUB_REPOSITORY#*/}-$tag.pbw"
           cp build/*.pbw "$pbw"
-          gh release create "$TAG" "$pbw" --verify-tag --prerelease --latest=false --title "$TAG" --notes "Test build of $GITHUB_SHA."
+          gh release create "$tag" "$pbw" --target "$GITHUB_SHA" --prerelease --latest=false --title "$tag" --notes "Test build of $GITHUB_SHA."
         env:
-          TAG: ${{ github.ref_name }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Delete old tagged builds
+      - name: Delete old test builds
         run: |
           gh release list --limit 100 --json tagName,isPrerelease,publishedAt \
             --jq '[.[] | select(.isPrerelease and (.tagName | startswith("build-")))] | sort_by(.publishedAt) | reverse | .[5:][].tagName' |
