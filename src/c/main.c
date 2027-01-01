@@ -460,6 +460,11 @@ static bool battery_saver_active(void) {
       && window_stack_get_top_window() != s_alarm_window;
 }
 
+// Whether the battery saver hides this timer's seconds. Not in a countdown's final minute.
+static bool timer_seconds_hidden(const Timer *t) {
+  return t->state == TS_RUNNING && battery_saver_active() && !tc_in_final_minute(t, now_s());
+}
+
 // Tick right away, e.g. to leave the battery saver or pick up changed timers.
 static void tick_soon(void) {
   if (s_tick) { app_timer_reschedule(s_tick, 1); }
@@ -1580,7 +1585,8 @@ static void trigger_alarm(int idx, int count) {
 
 // ---- 1s foreground tick: refresh running rows + catch foreground expiries ----
 // Delay to the next tick: 1 s normally; with the battery saver on, until the first
-// change of a shown minute (clock, time since launch, any timer) or expiry.
+// change of a shown minute (clock, time since launch, any timer) or expiry. Still
+// 1 s while a countdown is in its final minute.
 static uint32_t next_tick_ms(void) {
   if (!battery_saver_active()) { return 1000; }
   uint16_t ms;
@@ -1589,7 +1595,7 @@ static uint32_t next_tick_ms(void) {
   int32_t launch = (60 - raw_launch_elapsed_s() % 60) * 1000 - ms;
   if (launch < next) { next = launch; }
   for (int i = 0; i < s_count; i++) {
-    int32_t t = tc_ms_to_minute_change(&s_timers[i], now, ms);
+    int32_t t = tc_saver_tick_ms(&s_timers[i], now, ms);
     if (t < next) { next = t; }
   }
   return (uint32_t)(next > 0 ? next : 0) + 20;   // land just after the change
@@ -2047,7 +2053,7 @@ static void dl_draw_header(GContext *gctx, const Layer *cell, uint16_t section, 
   } else {
     tc_format_remaining(rem_head, sizeof(rem_head), shown);
   }
-  if (s_detail_style == DSTYLE_LEGACY && t->state == TS_RUNNING && battery_saver_active()) {
+  if (s_detail_style == DSTYLE_LEGACY && timer_seconds_hidden(t)) {
     mask_seconds(rem_head);
   }
   const char *title = t->name[0] ? t->name : "<No label>";
@@ -3050,7 +3056,7 @@ static void ml_draw_detail_line(GContext *gctx, GRect b, const Timer *t, GColor 
   } else {
     tc_format_fixed(rem, sizeof(rem), detail_secs);
   }
-  bool hide_seconds = running && battery_saver_active();
+  bool hide_seconds = timer_seconds_hidden(t);
   if (hide_seconds) { mask_seconds(rem); }
   char value_display[40];
   snprintf(value_display, sizeof(value_display), "%s", rem);

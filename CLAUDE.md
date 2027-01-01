@@ -179,7 +179,8 @@ button press or touch to save battery, and the text then shows `-MM:SS.--`.
 **Battery saver.** After `s_battery_saver_sec` without a button press or touch,
 `battery_saver_active()` turns true: ticking seconds are drawn as `--`
 (`mask_seconds`), and `tick_cb` sleeps until the next shown minute change or
-expiry (`next_tick_ms`) instead of running every second. Code that changes timers
+expiry (`next_tick_ms`) instead of running every second. A countdown in its final
+minute is exempt: its seconds stay visible and the tick is 1 s. Code that changes timers
 without user input must call `tick_soon()`. It is off in the functional tests.
 
 ### Phone side (`src/ts/`)

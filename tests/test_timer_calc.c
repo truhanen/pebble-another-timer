@@ -353,27 +353,29 @@ int main(void) {
     tc_format_overtime_cs(b, sizeof(b), 3599999);  assert(strcmp(b, "-59:59.99") == 0);
   }
 
-  // --- tc_ms_to_minute_change (battery saver tick) ---
+  // --- tc_saver_tick_ms (battery saver tick) ---
   {
     Timer t = { .duration = 600, .state = TS_IDLE };
-    assert(tc_ms_to_minute_change(&t, 1000, 0) == 60000);
+    assert(tc_saver_tick_ms(&t, 1000, 0) == 60000);
     tc_extend(&t, 600, 1000);                                    // ends at 1600
-    assert(tc_ms_to_minute_change(&t, 1000, 0) == 1000);         // 10:00 -> 9:59
-    assert(tc_ms_to_minute_change(&t, 1001, 0) == 59000);        // elapsed 0:01 -> 1:00
-    assert(tc_ms_to_minute_change(&t, 1001, 400) == 58600);
-    assert(tc_ms_to_minute_change(&t, 1060, 0) == 1000);         // 9:00 -> 8:59
-    assert(tc_ms_to_minute_change(&t, 1590, 250) == 9750);       // expiry (and elapsed 10:00)
+    assert(tc_saver_tick_ms(&t, 1000, 0) == 1000);         // 10:00 -> 9:59
+    assert(tc_saver_tick_ms(&t, 1001, 0) == 59000);        // elapsed 0:01 -> 1:00
+    assert(tc_saver_tick_ms(&t, 1001, 400) == 58600);
+    assert(tc_saver_tick_ms(&t, 1060, 0) == 1000);         // 9:00 -> 8:59
+    assert(tc_saver_tick_ms(&t, 1590, 250) == 750);        // final minute: every second
+    assert(!tc_in_final_minute(&t, 1540) && tc_in_final_minute(&t, 1541));
+    assert(tc_in_final_minute(&t, 1599) && !tc_in_final_minute(&t, 1600));
     Timer u = { .duration = 90, .state = TS_IDLE };
     tc_extend(&u, 90, 1000);                                     // ends at 1090
-    assert(tc_ms_to_minute_change(&u, 1065, 0) == 25000);        // expiry comes first
-    assert(tc_ms_to_minute_change(&u, 1090, 0) == 30000);        // overtime: elapsed 1:30 -> 2:00
-    assert(tc_ms_to_minute_change(&u, 1125, 0) == 25000);        // overtime 0:35 -> 1:00
+    assert(tc_saver_tick_ms(&u, 1030, 0) == 1000);         // 1:00 -> 0:59, seconds return
+    assert(tc_saver_tick_ms(&u, 1090, 0) == 30000);        // overtime: elapsed 1:30 -> 2:00
+    assert(tc_saver_tick_ms(&u, 1125, 0) == 25000);        // overtime 0:35 -> 1:00
     tc_extend(&u, 130, 1000);                                    // "+": elapsed is negative
-    assert(tc_ms_to_minute_change(&u, 1000, 0) == 11000);
+    assert(tc_saver_tick_ms(&u, 1000, 0) == 11000);
     // every shown minute changes within the returned time, never before it
     for (int64_t ms = 0; ms < 200000; ms += 130) {
       tc_extend(&u, 90, 1000);
-      int64_t a = 1000000 + ms, b = a + tc_ms_to_minute_change(&u, a / 1000, a % 1000);
+      int64_t a = 1000000 + ms, b = a + tc_saver_tick_ms(&u, a / 1000, a % 1000);
       assert(b > a && b - a <= 60000);
       int64_t c = b - 1;
       if (c / 1000 < u.end_time) {

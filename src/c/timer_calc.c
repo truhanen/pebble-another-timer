@@ -87,18 +87,21 @@ int64_t tc_overtime_ms(const Timer *t, int64_t now, uint16_t now_ms) {
   return ms > 0 ? ms : 0;
 }
 
-int32_t tc_ms_to_minute_change(const Timer *t, int64_t now, uint16_t now_ms) {
+bool tc_in_final_minute(const Timer *t, int64_t now) {
+  return t->state == TS_RUNNING && t->end_time > now && t->end_time - now < 60;
+}
+
+int32_t tc_saver_tick_ms(const Timer *t, int64_t now, uint16_t now_ms) {
   if (t->state != TS_RUNNING) { return 60000; }
+  if (tc_in_final_minute(t, now)) { return 1000 - now_ms; }
   int64_t to_shown, elapsed_ms;
   if (tc_is_overtime(t, now)) {
     int64_t over_ms = tc_overtime_ms(t, now, now_ms);
     to_shown = 60000 - over_ms % 60000;
     elapsed_ms = (int64_t)t->duration * 1000 + over_ms;
   } else {
-    int64_t rem = t->end_time - now;             // > 0, flips on whole seconds
+    int64_t rem = t->end_time - now;             // >= 60, flips on whole seconds
     to_shown = (rem % 60 + 1) * 1000 - now_ms;   // HH:MM:00 -> previous minute
-    int64_t to_expiry = rem * 1000 - now_ms;
-    if (to_expiry < to_shown) { to_shown = to_expiry; }
     elapsed_ms = ((int64_t)t->duration - rem) * 1000 + now_ms;   // < 0 after "+1 min"
   }
   int64_t to_elapsed = 60000 - ((elapsed_ms % 60000) + 60000) % 60000;

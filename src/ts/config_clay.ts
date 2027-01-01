@@ -118,7 +118,7 @@ const config = [
         defaultValue: true },
       { type: 'select', messageKey: 'BatterySaverSec',
         label: 'Battery saver',
-        description: 'Hides seconds & updates the screen only about once a minute when the watch has not been used for this long. Any button press or touch brings the seconds back. Alarms are not affected.',
+        description: 'Hides seconds & updates the screen only about once a minute when the watch has not been used for this long. Any button press or touch brings the seconds back, & a countdown\'s last minute always shows them. Alarms are not affected.',
         defaultValue: '30',
         options: [
           { label: 'Off', value: '0' },

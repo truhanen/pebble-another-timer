@@ -74,9 +74,14 @@ bool tc_is_stopwatch(const Timer *t);
 // `now` + `now_ms`, or by a timer PAUSED in overtime (then the time is ignored).
 int64_t tc_overtime_ms(const Timer *t, int64_t now, uint16_t now_ms);
 
-// Milliseconds until something minute-sized changes for this timer: the minute of its
-// shown remaining/overtime or elapsed time, or its expiry. 1..60000; 60000 if not RUNNING.
-int32_t tc_ms_to_minute_change(const Timer *t, int64_t now, uint16_t now_ms);
+// True during the last minute of a RUNNING countdown (not in overtime): the battery
+// saver keeps showing seconds then.
+bool tc_in_final_minute(const Timer *t, int64_t now);
+
+// Battery saver: milliseconds until what is shown for this timer changes, i.e. the minute
+// of its remaining/overtime or elapsed time, every second in its final minute, or its
+// expiry. 1..60000; 60000 if not RUNNING.
+int32_t tc_saver_tick_ms(const Timer *t, int64_t now, uint16_t now_ms);
 
 // Seconds left to show for a timer at time `now`. Negative when RUNNING and
 // past end_time (overtime) - not clamped to 0, so display code can show the
