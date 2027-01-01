@@ -429,7 +429,7 @@ static bool any_timer_in_overtime(void) {
 // ---- overtime hundredths: fast redraw of the list and the run control menu ----
 // Runs only while one of them is on top and shows a timer under 1 h in overtime,
 // and for OVERTIME_CS_*_ACTIVE_S after the last button press or touch; after that
-// the normal 1 s tick shows whole seconds, to save battery.
+// the normal 1 s tick shows "--" for the hundredths, to save battery.
 #define OVERTIME_CS_LIST_ACTIVE_S 30
 #define OVERTIME_CS_MENU_ACTIVE_S 60
 #define OVERTIME_CS_MAX_S 3600
@@ -457,10 +457,16 @@ static bool overtime_ms_shown(int idx, int64_t *out) {
   return true;
 }
 
-// Whether that overtime is shown with hundredths right now, or as whole seconds.
-static bool overtime_shows_cs(int idx, int64_t overtime_ms, int active_s) {
-  return overtime_ms < (int64_t)OVERTIME_CS_MAX_S * 1000
-      && (s_timers[idx].state == TS_PAUSED || overtime_cs_active(active_s));
+// Writes that overtime as "-MM:SS.cc", or "-MM:SS.--" once the hundredths have
+// stopped running. False from 1 h on: the caller then uses its normal format.
+static bool overtime_format_cs(char *buf, size_t n, int idx, int64_t overtime_ms, int active_s) {
+  if (overtime_ms >= (int64_t)OVERTIME_CS_MAX_S * 1000) { return false; }
+  tc_format_overtime_cs(buf, n, overtime_ms);
+  if (s_timers[idx].state != TS_PAUSED && !overtime_cs_active(active_s)) {
+    size_t len = strlen(buf);
+    buf[len - 1] = buf[len - 2] = '-';
+  }
+  return true;
 }
 
 static bool overtime_cs_ticks(int idx, int64_t now) {
@@ -1988,8 +1994,8 @@ static void dl_draw_header(GContext *gctx, const Layer *cell, uint16_t section, 
   char rem_head[36];
   if (s_detail_style == DSTYLE_LEGACY && remaining_override_invalid(s_detail_idx)) {
     snprintf(rem_head, sizeof(rem_head), "BAD");
-  } else if (overtime && overtime_shows_cs(s_detail_idx, overtime_ms, OVERTIME_CS_MENU_ACTIVE_S)) {
-    tc_format_overtime_cs(rem_head, sizeof(rem_head), overtime_ms);
+  } else if (overtime && overtime_format_cs(rem_head, sizeof(rem_head), s_detail_idx, overtime_ms, OVERTIME_CS_MENU_ACTIVE_S)) {
+    // rem_head is filled in
   } else {
     tc_format_remaining(rem_head, sizeof(rem_head), shown);
   }
@@ -2988,8 +2994,8 @@ static void ml_draw_detail_line(GContext *gctx, GRect b, const Timer *t, GColor 
   }
   if (remaining_override_invalid(idx)) {
     snprintf(rem, sizeof(rem), "BAD");
-  } else if (overtime && overtime_shows_cs(idx, overtime_ms, OVERTIME_CS_LIST_ACTIVE_S)) {
-    tc_format_overtime_cs(rem, sizeof(rem), overtime_ms);
+  } else if (overtime && overtime_format_cs(rem, sizeof(rem), idx, overtime_ms, OVERTIME_CS_LIST_ACTIVE_S)) {
+    // rem is filled in
   } else {
     tc_format_fixed(rem, sizeof(rem), detail_secs);
   }
