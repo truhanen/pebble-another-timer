@@ -1,0 +1,31 @@
+IMPORT ../common/wipe_and_prep.seq
+APPMSG --int 10016=0 10017=0 10015=1 10003=1 10018=0
+TOUCHDOWN 100 50
+SLEEP 0.5
+SCREENSHOT dial_0
+TOUCHUP
+SLEEP 2
+SCREENSHOT stopwatch_running_no_alarm
+TAP select
+SLEEP 1
+SCREENSHOT stopwatch_menu
+TAP down
+TAP select
+SLEEP 1
+SCREENSHOT stopwatch_paused
+SLEEP 3
+SCREENSHOT stopwatch_paused_same
+TAP select
+SLEEP 0.5
+TAP down
+TAP select
+SLEEP 1
+SCREENSHOT stopwatch_resumed
+APPMSG --int 10011=5
+SLEEP 9
+SCREENSHOT idle5_still_open
+SLEEP 62
+SCREENSHOT whole_seconds_after_a_minute
+APPMSG --int 10033=0
+SLEEP 9
+SCREENSHOT setting_off_exited
