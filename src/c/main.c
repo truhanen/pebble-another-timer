@@ -617,6 +617,16 @@ static void rebuild_order(void) {
   }
 }
 
+// Reload the list without it counting as a user scroll: menu_layer_reload_data()
+// calls .selection_changed by itself, and the 1 s tick reloads the list whenever a
+// timer runs, so otherwise idle auto-exit would be postponed forever.
+static void ml_reload_data(void) {
+  bool was_internal = s_menu_internal_selection;
+  s_menu_internal_selection = true;
+  menu_layer_reload_data(s_menu);
+  s_menu_internal_selection = was_internal;
+}
+
 static void reload_ui(void) {
   rebuild_order();
   if (s_menu_selected_timer_idx != -1) {
@@ -624,7 +634,7 @@ static void reload_ui(void) {
     if (row < 0) { s_menu_selected_timer_idx = (s_count > 0) ? (int16_t)s_order[0] : -1; }
   }
   if (s_menu) {
-    menu_layer_reload_data(s_menu);
+    ml_reload_data();
     int target_row = (s_menu_selected_timer_idx == -1)
       ? ml_row_for_new(s_menu_selected_timer_idx)
       : ml_row_for_timer_primary(s_menu_selected_timer_idx, s_menu_selected_timer_idx);
@@ -1555,7 +1565,7 @@ static void select_timer_row(int idx) {
   s_menu_visual_y = (int16_t)to_y;
   s_menu_visual_h = (int16_t)to_h;
   s_menu_visual_valid = true;
-  menu_layer_reload_data(s_menu);
+  ml_reload_data();
   ml_scroll_item_bounds_into_view(to_y, to_h);
 }
 
@@ -3278,10 +3288,10 @@ static void ml_selection_changed(MenuLayer *ml, MenuIndex new_i, MenuIndex old_i
       s_menu_visual_y = (int16_t)to_y;
       s_menu_visual_h = (int16_t)to_h;
       s_menu_visual_valid = true;
-      menu_layer_reload_data(s_menu);
+      ml_reload_data();
       ml_scroll_item_bounds_into_view(to_y, to_h);
     } else {
-      menu_layer_reload_data(s_menu);
+      ml_reload_data();
     }
   }
   if (s_empty_hint_layer) { layer_mark_dirty(s_empty_hint_layer); }
