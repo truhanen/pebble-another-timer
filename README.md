@@ -32,6 +32,14 @@ Phone-side config (`src/ts/*.ts`) is TypeScript compiled to `src/pkjs/*.js` by
 pure, host-testable core in `timer_calc.c` (`gcc -I src/c tests/test_timer_calc.c
 src/c/timer_calc.c -o /tmp/t && /tmp/t`). Run the phone-side tests with `npm test`.
 
+### Test builds
+
+Put `[build]` in the message of the last commit of a push, on any branch, and
+GitHub Actions tests and builds it. The `.pbw` is published as a prerelease
+tagged `build-<run number>-<commit>` on the
+[releases page](https://github.com/truhanen/pebble-another-timer/releases).
+Only the latest 5 test builds are kept. Pushing a `v*` tag makes a proper release.
+
 ## Open-source attributions
 
 The app is originally forked from Sykerö Software's Countdown Timer, later mixed

@@ -50,6 +50,16 @@ Same goes for `pebble install --emulator`/other long-running `pebble`
 invocations: let a backgrounded one finish (or explicitly `pebble kill` it)
 rather than layering a fresh one on top.
 
+If the Pebble SDK can't be installed locally (e.g. a cloud sandbox whose
+network settings block `sdk.repebble.com`), get a watchapp build from GitHub
+Actions instead: put `[build]` in the message of the last commit of a branch
+push (`.github/workflows/test-build.yml`). It runs the phone-side and C core
+tests, runs `pebble build`, and publishes the `.pbw` as a public prerelease
+tagged `build-<run number>-<commit>`, keeping only the latest 5. The workflow
+creates the tag itself, since such sandboxes may not be able to push tags.
+Only the last commit's message in a push is checked; use an empty commit to
+build existing code. `v*` tags are for proper releases (`release.yml`).
+
 Other Makefile targets: `make clean`, `make kill_emulator`, `make wipe_emulator`,
 `make wipe_and_prep_emulator` (see below), `make build_and_install_emulator`,
 `make install_cloudpebble`.
