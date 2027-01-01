@@ -56,6 +56,7 @@ typedef enum TouchArea {
     TOUCH_AREA_OUTER
 } TouchArea;
 static TouchArea s_touch_area = TOUCH_AREA_NONE;
+static TouchArea s_prev_touch_area = TOUCH_AREA_NONE;  // of the previous touch event
 
 
 /******************************************************************************
@@ -110,7 +111,6 @@ static AppTimer* s_animation_timer = NULL;
 static int32_t s_circle_percent = 0;
 
 static bool s_is_windup_seconds = false;
-static bool s_is_windup_seconds_enablable = false;
 static bool is_mode_windup_seconds(void) {
     return (s_select_mode == SELECTMODE_WINDUP) && s_is_windup_seconds;
 }
@@ -466,13 +466,11 @@ static uint8_t selected_segment(GPoint touch, uint8_t num_segments) {
 
 // Increment or decrement hours when 12o'clock is passed.
 // To avoid accidental windup, only enable windup on the inner touch area after passing the 20-minute mark.
-// Entering seconds windup requires passing the 20-minute mark and then 12o'clock, both anticlockwise
-// and both while on the outer ring; touching the inner ring in between cancels the attempt.
+// Seconds windup is entered by dragging anticlockwise past 0 (and the overdrag zone, see
+// is_held_at_zero()) at 0 hours. `is_outer_drag`: the finger moved within the outer ring, as
+// opposed to having just touched down or come out of the inner ring.
 // Once in seconds windup, switch back to mins/hours at 5 mins.
-static void apply_windup(uint32_t prev_angle, uint32_t current_angle) {
-    if (s_touch_area == TOUCH_AREA_INNER) {
-        s_is_windup_seconds_enablable = false;
-    }
+static void apply_windup(uint32_t prev_angle, uint32_t current_angle, bool is_outer_drag) {
     if (s_select_mode == SELECTMODE_WINDUP) {
         const bool crossed_12_clockwise = (
             prev_angle > DEG_TO_TRIGANGLE(315)) && (current_angle < DEG_TO_TRIGANGLE(45));
@@ -483,10 +481,6 @@ static void apply_windup(uint32_t prev_angle, uint32_t current_angle) {
             WITHIN_EXCL(prev_angle, DEG_TO_TRIGANGLE(75), DEG_TO_TRIGANGLE(120))
             && WITHIN(current_angle, DEG_TO_TRIGANGLE(120), DEG_TO_TRIGANGLE(165))
         );
-        const bool crossed_20min_anticlockwise = (
-            WITHIN_EXCL(current_angle, DEG_TO_TRIGANGLE(75), DEG_TO_TRIGANGLE(120))
-            && WITHIN(prev_angle, DEG_TO_TRIGANGLE(120), DEG_TO_TRIGANGLE(165))
-        );
 
         if (crossed_12_clockwise) {
             if ((s_touch_area == TOUCH_AREA_OUTER) || s_windup_on_inner_touch) {
@@ -496,7 +490,6 @@ static void apply_windup(uint32_t prev_angle, uint32_t current_angle) {
                     if (s_selected_minutes >= 5) {
                         // cancel seconds windup
                         s_is_windup_seconds = false;
-                        s_is_windup_seconds_enablable = false;
                         s_selected_minutes = -1;
                         s_selected_seconds = -1;
                     }
@@ -505,11 +498,11 @@ static void apply_windup(uint32_t prev_angle, uint32_t current_angle) {
                 }
             }
         } else if (crossed_12_anticlockwise) {
-            if (s_is_windup_seconds_enablable && !s_is_windup_seconds && (s_selected_hours == 0)
-                && (s_touch_area == TOUCH_AREA_OUTER)) {
-                // enable seconds windup
+            if (is_outer_drag && !s_is_windup_seconds && (s_selected_hours == 0)) {
+                // enable seconds windup; the touched segment now means seconds
                 s_is_windup_seconds = true;
                 s_selected_hours = 0;
+                s_selected_seconds = s_selected_minutes;
                 s_selected_minutes = 0;
             } else {
                 // decrement
@@ -521,21 +514,18 @@ static void apply_windup(uint32_t prev_angle, uint32_t current_angle) {
             }
         } else if (crossed_20min_clockwise) {
             s_windup_on_inner_touch = true;
-        } else if (crossed_20min_anticlockwise && (s_selected_hours == 0)
-                   && (s_touch_area == TOUCH_AREA_OUTER)) {
-            s_is_windup_seconds_enablable = true;
         }
     }
 }
 
-// How far past 0 an anticlockwise drag must go before it wraps to the high values.
+// How far past 0 an anticlockwise drag must go before it enters (or wraps within) seconds windup.
 // Within this zone the selection sticks to 0, which makes 0 easy to hit.
 #define ZERO_OVERDRAG_SEGMENTS (3)
 
 // True if the drag has just gone anticlockwise past 0 with nothing left to decrement (i.e. the
 // whole selection is at its minimum), but not yet beyond the overdrag zone.
 static bool is_held_at_zero(uint32_t prev_angle, uint32_t current_angle) {
-    if ((s_select_mode != SELECTMODE_WINDUP) || (s_touch_area != TOUCH_AREA_OUTER)) {
+    if (s_select_mode != SELECTMODE_WINDUP) {
         return false;
     }
     const bool at_minimum = s_is_windup_seconds ? (s_selected_minutes == 0) : (s_selected_hours == 0);
@@ -547,6 +537,9 @@ static bool is_held_at_zero(uint32_t prev_angle, uint32_t current_angle) {
 
 // `is_drag` is false for the initial touchdown, which selects exactly what was touched.
 static void update_selection(GPoint touch, bool is_drag) {
+    const bool is_outer_drag = is_drag && (s_touch_area == TOUCH_AREA_OUTER)
+        && (s_prev_touch_area == TOUCH_AREA_OUTER);
+    s_prev_touch_area = s_touch_area;
     const uint32_t prev_windup_angle = s_windup_angle;
 
     if (s_touch_area == TOUCH_AREA_OUTER) {
@@ -572,7 +565,7 @@ static void update_selection(GPoint touch, bool is_drag) {
         }
     }
 
-    if (is_drag && is_held_at_zero(prev_windup_angle, s_windup_angle)) {
+    if (is_outer_drag && is_held_at_zero(prev_windup_angle, s_windup_angle)) {
         // Staying at angle 0 keeps the hold going, until the drag either returns clockwise
         // (no crossing) or leaves the zone (a normal anticlockwise crossing).
         s_windup_angle = 0;
@@ -583,7 +576,7 @@ static void update_selection(GPoint touch, bool is_drag) {
         }
     }
 
-    apply_windup(prev_windup_angle, s_windup_angle);
+    apply_windup(prev_windup_angle, s_windup_angle, is_outer_drag);
 
     update_selection_text();
 }
@@ -613,7 +606,6 @@ static void finish(void) {
     s_touch_area = TOUCH_AREA_NONE;
     s_windup_on_inner_touch = false;
     s_is_windup_seconds = false;
-    s_is_windup_seconds_enablable = false;
     animate_circle(false);
 }
 
