@@ -10,21 +10,27 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { ref: feat/stopwatch-and-touch-dial, pat: 'zz_*', out: kbfeat }
-          - { ref: master, pat: 'zz_*', out: kbmaster }
+        out: [cmp1, cmp2, cmp3]
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
-        with: { submodules: true, ref: "${{ matrix.ref }}" }
-      - run: tests/functional_framework/container/build_image.sh --conf tests/functional/app.conf
+      - uses: actions/checkout@v4
+        with: { submodules: true, ref: feat/stopwatch-and-touch-dial, path: src-feat }
+      - uses: actions/checkout@v4
+        with: { submodules: true, ref: master, path: src-master }
+      - run: cd src-feat && tests/functional_framework/container/build_image.sh --conf tests/functional/app.conf
       - run: |
-          npm ci
-          cd tests/functional/sequences/walkthroughs; for i in 1 2 3 4 5 6 7 8 9; do cp touch_keyboard_label.seq zz_kb$i.seq; done; cd -
-          tests/functional_framework/run_batch.sh --conf tests/functional/app.conf --golden-dir tests/functional/golden --out-dir "$PWD/emu-out" -j 3 --pattern '${{ matrix.pat }}' > emu-log.txt 2>&1 || true
+          mkdir emu-out
+          for r in master feat; do
+            cd src-$r; npm ci
+            for i in 1 2 3 4 5 6 7 8 9; do cp tests/functional/sequences/walkthroughs/touch_keyboard_label.seq tests/functional/sequences/walkthroughs/zz_kb$i.seq; done
+            tests/functional_framework/run_batch.sh --conf tests/functional/app.conf --golden-dir tests/functional/golden --out-dir "$GITHUB_WORKSPACE/out-$r" -j 3 --pattern 'zz_*' > ../emu-log.txt 2>&1 || true
+            cd ..
+            for i in 1 2 3 4 5 6 7 8 9; do cp out-$r/*/zz_kb$i/04_keyboard_typed.png emu-out/$r-$i.png || true; done
+          done
       - if: always()
         run: |
           git config user.name github-actions; git config user.email github-actions@github.com
-          git add -f emu-log.txt; git add -f emu-out
+          git add -f emu-log.txt emu-out
           git commit -m "emulator output [results]"; git push origin HEAD:refs/heads/tmp/emulator-results-${{ matrix.out }} --force
