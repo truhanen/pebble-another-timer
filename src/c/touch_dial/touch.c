@@ -259,22 +259,14 @@ static void fill_segment(const GPoint* centre, GContext *ctx, int32_t segment,
     gpath_draw_filled(ctx, &path);
 }
 
-// Selected segment: black outside the centre circle, white inside it. The exact touch
-// angle is a 1 px line in the opposite colour. While the finger is on the circle
-// (nothing selected) only the inner part is shown.
+// Selected segment: black outside the centre circle, white inside it. While the finger
+// is on the circle (nothing selected) only the inner part is shown.
 static void draw_segment_selection(const GPoint* centre, GContext *ctx) {
     const int32_t segment = current_segment();
-    graphics_context_set_stroke_width(ctx, 1);
     if (s_touch_area == TOUCH_AREA_OUTER) {
         fill_segment(centre, ctx, segment, THRESHOLD_RADIUS, SEGMENT_OUTER_RADIUS, color_outer_fg());
-        graphics_context_set_stroke_color(ctx, color_outer_bg());
-        graphics_draw_line(ctx, point_from_angle(*centre, s_selected_angle, THRESHOLD_RADIUS),
-                           point_from_angle(*centre, s_selected_angle, SEGMENT_OUTER_RADIUS));
     }
     fill_segment(centre, ctx, segment, SEGMENT_INNER_RADIUS, THRESHOLD_RADIUS, color_inner_fg());
-    graphics_context_set_stroke_color(ctx, color_inner_bg());
-    graphics_draw_line(ctx, point_from_angle(*centre, s_selected_angle, SEGMENT_INNER_RADIUS),
-                       point_from_angle(*centre, s_selected_angle, THRESHOLD_RADIUS));
 }
 
 static void draw_selection_angle(const GPoint* centre, GContext *ctx) {
