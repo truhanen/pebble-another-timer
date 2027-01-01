@@ -11,8 +11,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { ref: tmp/emulator-check, pat: '*', out: full }
-          - { ref: tmp/emulator-check, pat: '', out: shots }
+          - { ref: feat/stopwatch-and-touch-dial, pat: 'zz_*', out: kbfeat }
+          - { ref: master, pat: 'zz_*', out: kbmaster }
     permissions:
       contents: write
     steps:
@@ -21,7 +21,7 @@ jobs:
       - run: tests/functional_framework/container/build_image.sh --conf tests/functional/app.conf
       - run: |
           npm ci
-          if [ -z '${{ matrix.pat }}' ]; then scripts/create_screenshots.sh -o "$PWD/emu-out" > emu-log.txt 2>&1 || true; ls emu-out; exit 0; fi
+          cd tests/functional/sequences/walkthroughs; for i in 1 2 3 4 5 6 7 8 9; do cp touch_keyboard_label.seq zz_kb$i.seq; done; cd -
           tests/functional_framework/run_batch.sh --conf tests/functional/app.conf --golden-dir tests/functional/golden --out-dir "$PWD/emu-out" -j 3 --pattern '${{ matrix.pat }}' > emu-log.txt 2>&1 || true
       - if: always()
         run: |
