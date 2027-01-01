@@ -7,8 +7,8 @@ platform=emery vnc=1 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
 [wipe_and_prep.seq:25] INSTALL
 + pebble install --emulator emery --vnc
 [wipe_and_prep.seq:26] SLEEP 3
-[wipe_and_prep.seq:53] APPMSG --int 10011=0
-+ pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0
+[wipe_and_prep.seq:55] APPMSG --int 10011=0 10034=0
++ pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0 10034=0
 [edit_label_open_cancel.seq:11] APPMSG --string 10000="$(printf 'Original Name\037300\0371')"
 + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --string 10000=Original Name3001
 [edit_label_open_cancel.seq:12] SLEEP 1
@@ -40,3 +40,5 @@ platform=emery vnc=1 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
 [edit_label_open_cancel.seq:29] SCREENSHOT name_should_be_unchanged
 + pebble screenshot --emulator emery --vnc --no-open 04_name_should_be_unchanged.png
 sequence PASSED - log: run.log
+ERROR: golden mismatch: run.log differs - see /out/20270101_181416/edit_label_open_cancel/diffs/run.log.diff
+ERROR: golden comparison FAILED against /golden/edit_label_open_cancel

@@ -7,8 +7,8 @@ platform=emery vnc=1 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
 [wipe_and_prep.seq:25] INSTALL
 + pebble install --emulator emery --vnc
 [wipe_and_prep.seq:26] SLEEP 3
-[wipe_and_prep.seq:53] APPMSG --int 10011=0
-+ pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0
+[wipe_and_prep.seq:55] APPMSG --int 10011=0 10034=0
++ pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0 10034=0
 [edit_after_finished_delete_toggle.seq:17] APPMSG --string 10000="$(printf 'Quick Timer\0375\0371')"
 + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --string 10000=Quick Timer51
 [edit_after_finished_delete_toggle.seq:18] SLEEP 1
@@ -47,3 +47,5 @@ platform=emery vnc=1 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
 [edit_after_finished_delete_toggle.seq:45] SCREENSHOT should_be_gone_from_list_immediately
 + pebble screenshot --emulator emery --vnc --no-open 05_should_be_gone_from_list_immediately.png
 sequence PASSED - log: run.log
+ERROR: golden mismatch: run.log differs - see /out/20270101_181416/edit_after_finished_delete_toggle/diffs/run.log.diff
+ERROR: golden comparison FAILED against /golden/edit_after_finished_delete_toggle

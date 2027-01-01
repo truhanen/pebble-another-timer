@@ -7,8 +7,8 @@ platform=emery vnc=1 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
 [wipe_and_prep.seq:25] INSTALL
 + pebble install --emulator emery --vnc
 [wipe_and_prep.seq:26] SLEEP 3
-[wipe_and_prep.seq:53] APPMSG --int 10011=0
-+ pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0
+[wipe_and_prep.seq:55] APPMSG --int 10011=0 10034=0
++ pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0 10034=0
 [alarm_title_label_layouts.seq:77] APPMSG --int 10018=0
 + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10018=0
 [alarm_title_label_layouts.seq:80] APPMSG --string 10000="$(printf 'Tea\0375\0371')"
@@ -90,3 +90,5 @@ platform=emery vnc=1 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
 + pebble emu-button --emulator emery --vnc click down --duration 150
 [alarm_title_label_layouts.seq:137] SLEEP 1
 sequence PASSED - log: run.log
+ERROR: golden mismatch: run.log differs - see /out/20270101_181416/alarm_title_label_layouts/diffs/run.log.diff
+ERROR: golden comparison FAILED against /golden/alarm_title_label_layouts

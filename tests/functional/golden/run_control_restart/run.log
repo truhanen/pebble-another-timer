@@ -7,8 +7,8 @@ platform=emery vnc=1 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
 [wipe_and_prep.seq:25] INSTALL
 + pebble install --emulator emery --vnc
 [wipe_and_prep.seq:26] SLEEP 3
-[wipe_and_prep.seq:53] APPMSG --int 10011=0
-+ pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0
+[wipe_and_prep.seq:55] APPMSG --int 10011=0 10034=0
++ pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0 10034=0
 [run_control_restart.seq:10] APPMSG --string 10000="$(printf 'Timer A\037300\0371')"
 + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --string 10000=Timer A3001
 [run_control_restart.seq:11] SLEEP 1
@@ -47,3 +47,5 @@ platform=emery vnc=1 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
 [run_control_restart.seq:56] SCREENSHOT should_read_5_00_again_not_1_00
 + pebble screenshot --emulator emery --vnc --no-open 04_should_read_5_00_again_not_1_00.png
 sequence PASSED - log: run.log
+ERROR: golden mismatch: run.log differs - see /out/20270101_181416/run_control_restart/diffs/run.log.diff
+ERROR: golden comparison FAILED against /golden/run_control_restart

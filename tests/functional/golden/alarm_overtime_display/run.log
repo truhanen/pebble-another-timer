@@ -7,8 +7,8 @@ platform=emery vnc=1 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
 [wipe_and_prep.seq:25] INSTALL
 + pebble install --emulator emery --vnc
 [wipe_and_prep.seq:26] SLEEP 3
-[wipe_and_prep.seq:53] APPMSG --int 10011=0
-+ pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0
+[wipe_and_prep.seq:55] APPMSG --int 10011=0 10034=0
++ pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0 10034=0
 [alarm_overtime_display.seq:55] APPMSG --string 10000="$(printf 'Quick Timer\0375\0371')"
 + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --string 10000=Quick Timer51
 [alarm_overtime_display.seq:56] SLEEP 1
@@ -33,3 +33,5 @@ platform=emery vnc=1 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
 [alarm_overtime_display.seq:75] SCREENSHOT dismissed
 + pebble screenshot --emulator emery --vnc --no-open 03_dismissed.png
 sequence PASSED - log: run.log
+ERROR: golden mismatch: run.log differs - see /out/20270101_181416/alarm_overtime_display/diffs/run.log.diff
+ERROR: golden comparison FAILED against /golden/alarm_overtime_display
