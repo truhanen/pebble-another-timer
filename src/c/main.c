@@ -428,15 +428,16 @@ static bool any_timer_in_overtime(void) {
 
 // ---- overtime hundredths: fast redraw of the list and the run control menu ----
 // Runs only while one of them is on top and shows a timer under 1 h in overtime,
-// and for OVERTIME_CS_ACTIVE_S after the last button press or touch; after that
+// and for OVERTIME_CS_*_ACTIVE_S after the last button press or touch; after that
 // the normal 1 s tick shows whole seconds, to save battery.
-#define OVERTIME_CS_ACTIVE_S 60
+#define OVERTIME_CS_LIST_ACTIVE_S 30
+#define OVERTIME_CS_MENU_ACTIVE_S 60
 #define OVERTIME_CS_MAX_S 3600
 #define OVERTIME_CS_REDRAW_MS 70
 static int64_t   s_last_input_s;
 static AppTimer *s_overtime_cs_timer;
 
-static bool overtime_cs_active(void) { return now_s() - s_last_input_s < OVERTIME_CS_ACTIVE_S; }
+static bool overtime_cs_active(int active_s) { return now_s() - s_last_input_s < active_s; }
 
 // Shown overtime of timer `idx` (running or paused, test overrides included) in ms;
 // false if it is not in overtime.
@@ -457,9 +458,9 @@ static bool overtime_ms_shown(int idx, int64_t *out) {
 }
 
 // Whether that overtime is shown with hundredths right now, or as whole seconds.
-static bool overtime_shows_cs(int idx, int64_t overtime_ms) {
+static bool overtime_shows_cs(int idx, int64_t overtime_ms, int active_s) {
   return overtime_ms < (int64_t)OVERTIME_CS_MAX_S * 1000
-      && (s_timers[idx].state == TS_PAUSED || overtime_cs_active());
+      && (s_timers[idx].state == TS_PAUSED || overtime_cs_active(active_s));
 }
 
 static bool overtime_cs_ticks(int idx, int64_t now) {
@@ -468,15 +469,16 @@ static bool overtime_cs_ticks(int idx, int64_t now) {
 
 // The menu to redraw for running hundredths, or NULL when none is needed.
 static MenuLayer *overtime_cs_menu(void) {
-  if (!overtime_cs_active() || dial_touch_in_progress()) { return NULL; }
+  if (dial_touch_in_progress()) { return NULL; }
   Window *top = window_stack_get_top_window();
   int64_t now = now_s();
   if (s_detail_menu && top == s_detail_window) {
-    bool shown = s_detail_style == DSTYLE_LEGACY && s_detail_idx >= 0 && s_detail_idx < s_count
+    bool shown = overtime_cs_active(OVERTIME_CS_MENU_ACTIVE_S)
+        && s_detail_style == DSTYLE_LEGACY && s_detail_idx >= 0 && s_detail_idx < s_count
         && overtime_cs_ticks(s_detail_idx, now);
     return shown ? s_detail_menu : NULL;
   }
-  if (s_menu && top == s_window) {
+  if (s_menu && top == s_window && overtime_cs_active(OVERTIME_CS_LIST_ACTIVE_S)) {
     for (int i = 0; i < s_count; i++) {
       if (overtime_cs_ticks(i, now)) { return s_menu; }
     }
@@ -1986,7 +1988,7 @@ static void dl_draw_header(GContext *gctx, const Layer *cell, uint16_t section, 
   char rem_head[36];
   if (s_detail_style == DSTYLE_LEGACY && remaining_override_invalid(s_detail_idx)) {
     snprintf(rem_head, sizeof(rem_head), "BAD");
-  } else if (overtime && overtime_shows_cs(s_detail_idx, overtime_ms)) {
+  } else if (overtime && overtime_shows_cs(s_detail_idx, overtime_ms, OVERTIME_CS_MENU_ACTIVE_S)) {
     tc_format_overtime_cs(rem_head, sizeof(rem_head), overtime_ms);
   } else {
     tc_format_remaining(rem_head, sizeof(rem_head), shown);
@@ -2986,7 +2988,7 @@ static void ml_draw_detail_line(GContext *gctx, GRect b, const Timer *t, GColor 
   }
   if (remaining_override_invalid(idx)) {
     snprintf(rem, sizeof(rem), "BAD");
-  } else if (overtime && overtime_shows_cs(idx, overtime_ms)) {
+  } else if (overtime && overtime_shows_cs(idx, overtime_ms, OVERTIME_CS_LIST_ACTIVE_S)) {
     tc_format_overtime_cs(rem, sizeof(rem), overtime_ms);
   } else {
     tc_format_fixed(rem, sizeof(rem), detail_secs);

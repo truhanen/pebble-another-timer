@@ -173,8 +173,8 @@ the emulator is immediately safe to drive by hand afterward.
 it never returns to the watchface. The list and the run control menu's header show
 overtime below 1 h as `-MM:SS.cc`, otherwise as whole seconds. `Timer.frac_ms` carries the sub-second
 part for display only; expiry, wakeups and sorting stay in whole seconds. The
-fast redraw (`overtime_cs_*` in `main.c`) stops 60 s after the last button press
-or touch to save battery, and the text then falls back to whole seconds.
+fast redraw (`overtime_cs_*` in `main.c`) stops 30 s (list) or 60 s (menu) after the last
+button press or touch to save battery, and the text then falls back to whole seconds.
 
 ### Phone side (`src/ts/`)
 
