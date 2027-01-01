@@ -1,0 +1,39 @@
+[12:00:00] golden mode: comparing/updating /golden/alarm_overtime_display (fuzz=0%) - remember to make any live displays deterministic yourself first (an app-side freeze hook, or a CMD emu-set-time step as a fallback); this runner does not do it for you
+[12:00:00] sequence: /tmp/pebble-proj.gazaEE/tests/functional/sequences/walkthroughs/alarm_overtime_display.seq
+[12:00:00] platform=emery vnc=1 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
+[12:00:00] output dir: /out/20270101_130915/alarm_overtime_display
+[12:00:00] [/tmp/pebble-proj.gazaEE/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:23] KILL
+[12:00:00] + pebble kill
+[12:00:01] [/tmp/pebble-proj.gazaEE/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:24] WIPE
+[12:00:01] + pebble wipe
+[12:00:01] [/tmp/pebble-proj.gazaEE/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:25] INSTALL
+[12:00:01] + pebble install --emulator emery --vnc
+[12:00:07] [/tmp/pebble-proj.gazaEE/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:26] SLEEP 3
+[12:00:10] [/tmp/pebble-proj.gazaEE/tests/functional/sequences/walkthroughs/../common/wipe_and_prep.seq:53] APPMSG --int 10011=0
+[12:00:10] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0
+[12:00:11] [/tmp/pebble-proj.gazaEE/tests/functional/sequences/walkthroughs/alarm_overtime_display.seq:55] APPMSG --string 10000="$(printf 'Quick Timer\0375\0371')"
+[12:00:11] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --string 10000=Quick Timer51
+[12:00:12] [/tmp/pebble-proj.gazaEE/tests/functional/sequences/walkthroughs/alarm_overtime_display.seq:56] SLEEP 1
+[12:00:13] [/tmp/pebble-proj.gazaEE/tests/functional/sequences/walkthroughs/alarm_overtime_display.seq:57] APPMSG --int 10020=0 10021=1 10022=5
+[12:00:13] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10021=1 10022=5
+[12:00:14] [/tmp/pebble-proj.gazaEE/tests/functional/sequences/walkthroughs/alarm_overtime_display.seq:58] SLEEP 1
+[12:00:15] [/tmp/pebble-proj.gazaEE/tests/functional/sequences/walkthroughs/alarm_overtime_display.seq:59] SLEEP 7
+[12:00:22] [/tmp/pebble-proj.gazaEE/tests/functional/sequences/walkthroughs/alarm_overtime_display.seq:60] APPMSG --int 10020=0 10027=-8 10028=5 10031=0 --string 10029="12:00"
+[12:00:22] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10027=-8 10028=5 10031=0 --string 10029=12:00
+[12:00:23] [/tmp/pebble-proj.gazaEE/tests/functional/sequences/walkthroughs/alarm_overtime_display.seq:61] SCREENSHOT alarm_just_fired_elapsed_near_0
+[12:00:23] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_130915/alarm_overtime_display/01_alarm_just_fired_elapsed_near_0.png
+[12:00:24] [/tmp/pebble-proj.gazaEE/tests/functional/sequences/walkthroughs/alarm_overtime_display.seq:62] SLEEP 25
+[12:00:49] [/tmp/pebble-proj.gazaEE/tests/functional/sequences/walkthroughs/alarm_overtime_display.seq:63] APPMSG --int 10020=0 10027=-35 10028=8 10031=0 --string 10029="12:00"
+[12:00:49] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10027=-35 10028=8 10031=0 --string 10029=12:00
+[12:00:50] [/tmp/pebble-proj.gazaEE/tests/functional/sequences/walkthroughs/alarm_overtime_display.seq:67] SCREENSHOT alarm_elapsed_should_now_read_about_35s
+[12:00:50] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_130915/alarm_overtime_display/02_alarm_elapsed_should_now_read_about_35s.png
+[12:00:51] [/tmp/pebble-proj.gazaEE/tests/functional/sequences/walkthroughs/alarm_overtime_display.seq:68] TAP down
+[12:00:51] + pebble emu-button --emulator emery --vnc click down --duration 150
+[12:00:52] [/tmp/pebble-proj.gazaEE/tests/functional/sequences/walkthroughs/alarm_overtime_display.seq:69] SLEEP 1
+[12:00:53] [/tmp/pebble-proj.gazaEE/tests/functional/sequences/walkthroughs/alarm_overtime_display.seq:74] APPMSG --int 10020=0 10027=5 10028=2 10031=0 --string 10029="12:00"
+[12:00:53] + pebble send-app-message --emulator emery --vnc --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10027=5 10028=2 10031=0 --string 10029=12:00
+[12:00:54] [/tmp/pebble-proj.gazaEE/tests/functional/sequences/walkthroughs/alarm_overtime_display.seq:75] SCREENSHOT dismissed
+[12:00:54] + pebble screenshot --emulator emery --vnc --no-open /out/20270101_130915/alarm_overtime_display/03_dismissed.png
+[12:00:55] sequence PASSED - log: /out/20270101_130915/alarm_overtime_display/run.log
+[12:00:55] ERROR: golden mismatch: 02_alarm_elapsed_should_now_read_about_35s.png differs (51 pixel(s), fuzz=0%) - see /out/20270101_130915/alarm_overtime_display/diffs/02_alarm_elapsed_should_now_read_about_35s.png
+[12:00:55] ERROR: golden comparison FAILED against /golden/alarm_overtime_display
