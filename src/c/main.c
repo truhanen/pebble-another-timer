@@ -345,6 +345,7 @@ static bool detail_style_has_bottom_bar(void) {
   return true;
 }
 
+static int s_dbg_line, s_dbg_n;
 static void draw_bottom_bar(GContext *gctx, GRect bounds) {
   graphics_context_set_stroke_color(gctx, PBL_IF_COLOR_ELSE(GColorDarkGray, GColorBlack));
   graphics_context_set_stroke_width(gctx, 1);
@@ -365,6 +366,7 @@ static void draw_bottom_bar(GContext *gctx, GRect bounds) {
   else { tc_format_remaining(elapsed, sizeof(elapsed), elapsed_secs); }
   char right[24];
   snprintf(right, sizeof(right), "%s", elapsed);
+  snprintf(left, sizeof(left), "%d/%d", s_dbg_line, s_dbg_n);
 
   const GFont f = bottom_bar_font_for_width(bounds.size.w);
   const int th = bottom_bar_text_h_for_width(bounds.size.w);
@@ -460,7 +462,10 @@ static void overtime_cs_ensure(void) {
   s_overtime_cs_timer = app_timer_register(OVERTIME_CS_REDRAW_MS, overtime_cs_timer_cb, NULL);
 }
 
+static int s_dbg_line, s_dbg_n;
 static void note_user_input(void) {
+  if (!s_dbg_line) { s_dbg_line = -1; }
+  s_dbg_n++;
   s_last_input_s = now_s();
   overtime_cs_ensure();
 }
@@ -488,13 +493,14 @@ static void idle_fire(void *ctx) {
   }
   close_to_watchface();
 }
-static void idle_reset(void) {
+static void idle_reset_(void) {
   note_user_input();
   if (s_config_open) return;           // never (re)arm while the phone config page is open
   if (s_idle_timeout_sec <= 0) { idle_cancel(); return; }
   if (s_idle_timer) { app_timer_reschedule(s_idle_timer, s_idle_timeout_sec * 1000); }
   else { s_idle_timer = app_timer_register(s_idle_timeout_sec * 1000, idle_fire, NULL); }
 }
+#define idle_reset() do { s_dbg_line = __LINE__; idle_reset_(); } while (0)
 // Read the timeout seconds tolerantly: Clay's default auto-send delivers a
 // `select` value as a CString; a custom handler sends an int. Returns -1 when
 // the key is absent (leave the current value unchanged). NB: hand-rolled digit

@@ -5,12 +5,11 @@ SLEEP 1
 TAP down
 TAP select
 SLEEP 5
-SCREENSHOT alarm_after_3s
 TAP back
 SLEEP 1
-SCREENSHOT overtime_hundredths
+SCREENSHOT a
+SLEEP 5
+SCREENSHOT b
 APPMSG --int 10020=0 10021=1 10022=-3700
-SLEEP 1
-TAP back
-SLEEP 1
-SCREENSHOT overtime_over_an_hour
+SLEEP 5
+SCREENSHOT c
