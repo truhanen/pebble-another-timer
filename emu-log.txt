@@ -1,0 +1,298 @@
+
+up to date in 80ms
+
+up to date in 76ms
+Setting top to                           : /tmp/pebble-proj.ayUpeC 
+Setting out to                           : /tmp/pebble-proj.ayUpeC/build 
+Patched pebble-clay for flint/gabbro 
+Checking for program 'webpack'           : /root/.local/share/pebble-sdk/SDKs/current/node_modules/.bin/webpack 
+Found Pebble SDK for emery in:           : /root/.local/share/pebble-sdk/SDKs/current/sdk-core/pebble/emery 
+Checking for program 'gcc, cc'           : arm-none-eabi-gcc 
+Checking for program 'ar'                : arm-none-eabi-ar 
+'configure' finished successfully (0.044s)
+Waf: Entering directory `/tmp/pebble-proj.ayUpeC/build'
+Compiling TypeScript (src/ts -> src/pkjs) 
+[1/3] Creating message_key_json:  -> build/js/message_keys.json
+[2/3] Creating message_key_definitions:  -> build/src/message_keys.auto.c
+[3/3] Creating message_key_header:  -> build/include/message_keys.auto.h
+[ 4/29] Compiling emery | reso: resources/images/shift-lock.png -> build/emery/resources/images/shift-lock.png.IMAGE_SHIFT_LOCK.reso
+[ 5/29] Compiling emery | reso: resources/images/shift-once.png -> build/emery/resources/images/shift-once.png.IMAGE_SHIFT_ONCE.reso
+[ 6/29] Compiling emery | reso: resources/images/shift-off.png -> build/emery/resources/images/shift-off.png.IMAGE_SHIFT_OFF.reso
+[ 7/29] Compiling emery | reso: resources/images/menuicon.png -> build/emery/resources/images/menuicon.png.MENU_ICON.reso
+[ 8/29] Creating emery | /tmp/pebble-proj.ayUpeC/build/emery/appinfo.auto.c:  -> build/emery/appinfo.auto.c
+[ 9/29] Compiling emery | subst: /root/.local/share/pebble-sdk/SDKs/current/sdk-core/pebble/common/pebble_app.ld.template -> build/emery/pebble_app.ld.auto
+[10/29] Compiling emery | c: src/c/timer_calc.c -> build/src/c/timer_calc.c.9.o
+[11/29] Compiling emery | c: build/src/message_keys.auto.c -> build/src/message_keys.auto.c.9.o
+[12/29] Processing emery | resource_ball: build/emery/resources/images/menuicon.png.MENU_ICON.reso build/emery/resources/images/shift-off.png.IMAGE_SHIFT_OFF.reso build/emery/resources/images/shift-once.png.IMAGE_SHIFT_ONCE.reso build/emery/resources/images/shift-lock.png.IMAGE_SHIFT_LOCK.reso -> build/emery/system_resources.resball
+[13/29] Creating emery | /tmp/pebble-proj.ayUpeC/build/appinfo.json:  -> build/appinfo.json
+[14/29] Compiling emery | generate_resource_id_definitions: build/emery/system_resources.resball -> build/emery/src/resource_ids.auto.c
+[15/29] Compiling emery | generate_pbpack: build/emery/system_resources.resball -> build/emery/app_resources.pbpack
+[16/29] Compiling emery | generate_resource_id_header: build/emery/system_resources.resball -> build/emery/src/resource_ids.auto.h
+[17/29] Compiling emery | c: build/emery/src/resource_ids.auto.c -> build/emery/src/resource_ids.auto.c.9.o
+[18/29] Compiling emery | c: src/c/touch_dial/config.c -> build/src/c/touch_dial/config.c.9.o
+[19/29] Compiling emery | c: src/c/touch_dial/touch.c -> build/src/c/touch_dial/touch.c.9.o
+[20/29] Compiling emery | c: src/c/main.c -> build/src/c/main.c.9.o
+[21/29] Compiling emery | c: src/c/touch_dial/misc.c -> build/src/c/touch_dial/misc.c.9.o
+[22/29] Compiling emery | c: src/c/timer_store.c -> build/src/c/timer_store.c.9.o
+[23/29] Compiling emery | c: src/c/multitap_keyboard/multitap_keyboard/keyboard_settings.c -> build/src/c/multitap_keyboard/multitap_keyboard/keyboard_settings.c.9.o
+[24/29] Compiling emery | c: src/c/multitap_keyboard/multitap_keyboard/multitap_keyboard_window.c -> build/src/c/multitap_keyboard/multitap_keyboard/multitap_keyboard_window.c.9.o
+[25/29] Compiling emery | c: src/c/multitap_keyboard/multitap_keyboard/multitap_keyboard.c -> build/src/c/multitap_keyboard/multitap_keyboard/multitap_keyboard.c.9.o
+[26/29] Compiling emery | c: build/emery/appinfo.auto.c -> build/emery/appinfo.auto.c.9.o
+[27/29] Compiling emery | c: src/c/dial_touch.c -> build/src/c/dial_touch.c.9.o
+[28/29] Linking emery | cprogram: build/src/c/dial_touch.c.9.o build/src/c/main.c.9.o build/src/c/multitap_keyboard/multitap_keyboard/keyboard_settings.c.9.o build/src/c/multitap_keyboard/multitap_keyboard/multitap_keyboard.c.9.o build/src/c/multitap_keyboard/multitap_keyboard/multitap_keyboard_window.c.9.o build/src/c/timer_calc.c.9.o build/src/c/timer_store.c.9.o build/src/c/touch_dial/config.c.9.o build/src/c/touch_dial/misc.c.9.o build/src/c/touch_dial/touch.c.9.o build/emery/appinfo.auto.c.9.o build/emery/src/resource_ids.auto.c.9.o build/src/message_keys.auto.c.9.o -> build/emery/pebble-app.elf
+/root/.local/share/pebble-sdk/SDKs/4.33.1/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/bin/ld: warning: /tmp/pebble-proj.ayUpeC/build/emery/pebble-app.elf has a LOAD segment with RWX permissions
+
+[29/29] Processing emery | memory_usage_report: build/emery/pebble-app.elf build/emery/app_resources.pbpack
+-------------------------------------------------------
+EMERY APP MEMORY USAGE
+Total size of resources:        4683 bytes / 256.0KB
+Total footprint in RAM:         56652 bytes / 128.0KB
+Free RAM available (heap):      74420 bytes
+------------------------------------------------------- 
+[30/33] Compiling emery | /tmp/pebble-proj.ayUpeC/build/emery/pebble-app.raw.bin: build/emery/pebble-app.elf -> build/emery/pebble-app.raw.bin
+[31/33] Processing merge_js: src/pkjs/add_timer.js src/pkjs/config_clay.js src/pkjs/config_pin_save.js src/pkjs/config_sync.js src/pkjs/config_timer_list.js src/pkjs/delete_timer.js src/pkjs/index.js src/pkjs/timer_config.js src/pkjs/update_timer.js -> build/pebble-js-app.js build/pebble-js-app.js.map
+[32/33] Processing emery | inject-metadata: build/emery/pebble-app.raw.bin build/emery/pebble-app.elf build/emery/app_resources.pbpack -> build/emery/pebble-app.bin
+[33/33] Creating app_bundle:  -> build/pebble-proj.ayUpeC.pbw
+Waf: Leaving directory `/tmp/pebble-proj.ayUpeC/build'
+'build' finished successfully (3.278s)
+
+[1m[33mA new SDK is available: v4.44 (current: v4.33.1)[0m
+[33m  Update with: pebble sdk install latest[0m
+[12:00:06] sequence: /tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq
+[12:00:06] platform=emery vnc=0 app_uuid=1df6fc5c-261d-49c7-b339-6ea60cbe6649
+[12:00:06] output dir: /out/20270101_181417_pebble-proj.ayUpeC/create_screenshots
+[12:00:06] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:33] VAR US=$'\x1f'
+[12:00:06] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:34] VAR RS=$'\x1e'
+[12:00:06] [/tmp/pebble-proj.ayUpeC/scripts/../tests/functional/sequences/common/wipe_and_prep.seq:23] KILL
+[12:00:06] + pebble kill
+
+[1m[33mA new SDK is available: v4.44 (current: v4.33.1)[0m
+[33m  Update with: pebble sdk install latest[0m
+[12:00:07] [/tmp/pebble-proj.ayUpeC/scripts/../tests/functional/sequences/common/wipe_and_prep.seq:24] WIPE
+[12:00:07] + pebble wipe
+
+[1m[33mA new SDK is available: v4.44 (current: v4.33.1)[0m
+[33m  Update with: pebble sdk install latest[0m
+[12:00:07] [/tmp/pebble-proj.ayUpeC/scripts/../tests/functional/sequences/common/wipe_and_prep.seq:25] INSTALL
+[12:00:07] + pebble install --emulator emery
+Installing app...
+App install succeeded.
+
+[1m[33mA new SDK is available: v4.44 (current: v4.33.1)[0m
+[33m  Update with: pebble sdk install latest[0m
+[12:00:13] [/tmp/pebble-proj.ayUpeC/scripts/../tests/functional/sequences/common/wipe_and_prep.seq:26] SLEEP 3
+[12:00:16] [/tmp/pebble-proj.ayUpeC/scripts/../tests/functional/sequences/common/wipe_and_prep.seq:55] APPMSG --int 10011=0 10034=0
+[12:00:16] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0 10034=0
+
+[1m[33mA new SDK is available: v4.44 (current: v4.33.1)[0m
+[33m  Update with: pebble sdk install latest[0m
+[12:00:17] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:48] LOG "Disabling AutoReturnStart/Stop and RunOnCreate"
+[12:00:17] Disabling AutoReturnStart/Stop and RunOnCreate
+[12:00:17] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:49] APPMSG --int 10003=0 10018=0 10015=0
+[12:00:17] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10003=0 10018=0 10015=0
+
+[1m[33mA new SDK is available: v4.44 (current: v4.33.1)[0m
+[33m  Update with: pebble sdk install latest[0m
+[12:00:18] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:50] SLEEP 1.5
+[12:00:20] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:51] APPMSG --int 10003=0 10018=0 10015=0
+[12:00:20] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10003=0 10018=0 10015=0
+
+[1m[33mA new SDK is available: v4.44 (current: v4.33.1)[0m
+[33m  Update with: pebble sdk install latest[0m
+[12:00:21] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:52] SLEEP 1
+[12:00:22] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:63] APPMSG --int 10031=35 --string 10029="12:00"
+[12:00:22] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=35 --string 10029=12:00
+
+[1m[33mA new SDK is available: v4.44 (current: v4.33.1)[0m
+[33m  Update with: pebble sdk install latest[0m
+[12:00:22] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:65] LOG "Configuring 4 labeled timers"
+[12:00:22] Configuring 4 labeled timers
+[12:00:22] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:66] APPMSG --string 10000="Pasta${US}600${RS}Tea${US}180${RS}Laundry${US}1500${RS}Workout${US}3600"
+[12:00:22] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --string 10000=Pasta600Tea180Laundry1500Workout3600
+
+[1m[33mA new SDK is available: v4.44 (current: v4.33.1)[0m
+[33m  Update with: pebble sdk install latest[0m
+[12:00:23] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:67] SLEEP 2
+[12:00:25] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:72] LOG "Pasta (index 0) running at 8:30 left, Tea (index 1) paused at 1:15 left"
+[12:00:25] Pasta (index 0) running at 8:30 left, Tea (index 1) paused at 1:15 left
+[12:00:25] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:73] APPMSG --int 10020=0 10021=1 10022=510
+[12:00:25] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=0 10021=1 10022=510
+
+[1m[33mA new SDK is available: v4.44 (current: v4.33.1)[0m
+[33m  Update with: pebble sdk install latest[0m
+[12:00:26] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:74] APPMSG --int 10020=1 10021=2 10022=75
+[12:00:26] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10020=1 10021=2 10022=75
+
+[1m[33mA new SDK is available: v4.44 (current: v4.33.1)[0m
+[33m  Update with: pebble sdk install latest[0m
+[12:00:27] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:75] SLEEP 1
+[12:00:28] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:81] APPMSG --int 10031=35 --string 10029="12:00"
+[12:00:28] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=35 --string 10029=12:00
+
+[1m[33mA new SDK is available: v4.44 (current: v4.33.1)[0m
+[33m  Update with: pebble sdk install latest[0m
+[12:00:29] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:82] SCREENSHOT main_view
+[12:00:29] + pebble screenshot --emulator emery --no-open /out/20270101_181417_pebble-proj.ayUpeC/create_screenshots/01_main_view.png
+N/A%[=                                                      ]   0.0 B/s 0:00:00
+N/A%[=                                                    ] 365.5 KiB/s 0:00:00
+N/A%[=                                                    ] 352.1 KiB/s 0:00:00
+N/A%[=                                                    ] 296.9 KiB/s 0:00:00
+Saved screenshot to /out/20270101_181417_pebble-proj.ayUpeC/create_screenshots/01_main_view.png
+
+[1m[33mA new SDK is available: v4.44 (current: v4.33.1)[0m
+[33m  Update with: pebble sdk install latest[0m
+[12:00:30] [/tmp/pebble-proj.ayUpeC/scripts/../tests/functional/sequences/common/wipe_and_prep.seq:23] KILL
+[12:00:30] + pebble kill
+
+[1m[33mA new SDK is available: v4.44 (current: v4.33.1)[0m
+[33m  Update with: pebble sdk install latest[0m
+[12:00:30] [/tmp/pebble-proj.ayUpeC/scripts/../tests/functional/sequences/common/wipe_and_prep.seq:24] WIPE
+[12:00:30] + pebble wipe
+
+[1m[33mA new SDK is available: v4.44 (current: v4.33.1)[0m
+[33m  Update with: pebble sdk install latest[0m
+[12:00:31] [/tmp/pebble-proj.ayUpeC/scripts/../tests/functional/sequences/common/wipe_and_prep.seq:25] INSTALL
+[12:00:31] + pebble install --emulator emery
+Installing app...
+App install succeeded.
+
+[1m[33mA new SDK is available: v4.44 (current: v4.33.1)[0m
+[33m  Update with: pebble sdk install latest[0m
+[12:00:36] [/tmp/pebble-proj.ayUpeC/scripts/../tests/functional/sequences/common/wipe_and_prep.seq:26] SLEEP 3
+[12:00:39] [/tmp/pebble-proj.ayUpeC/scripts/../tests/functional/sequences/common/wipe_and_prep.seq:55] APPMSG --int 10011=0 10034=0
+[12:00:39] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10011=0 10034=0
+
+[1m[33mA new SDK is available: v4.44 (current: v4.33.1)[0m
+[33m  Update with: pebble sdk install latest[0m
+[12:00:40] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:98] LOG "Disabling AutoReturnStart/Stop and RunOnCreate again for this fresh install"
+[12:00:40] Disabling AutoReturnStart/Stop and RunOnCreate again for this fresh install
+[12:00:40] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:99] APPMSG --int 10003=0 10018=0 10015=0
+[12:00:40] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10003=0 10018=0 10015=0
+
+[1m[33mA new SDK is available: v4.44 (current: v4.33.1)[0m
+[33m  Update with: pebble sdk install latest[0m
+[12:00:41] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:100] SLEEP 1.5
+[12:00:43] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:101] APPMSG --int 10003=0 10018=0 10015=0
+[12:00:43] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10003=0 10018=0 10015=0
+
+[1m[33mA new SDK is available: v4.44 (current: v4.33.1)[0m
+[33m  Update with: pebble sdk install latest[0m
+[12:00:43] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:102] SLEEP 1
+[12:00:44] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:104] TAP select
+[12:00:44] + pebble emu-button --emulator emery click select --duration 150
+
+[1m[33mA new SDK is available: v4.44 (current: v4.33.1)[0m
+[33m  Update with: pebble sdk install latest[0m
+[12:00:45] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:105] SLEEP 1
+[12:00:46] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:106] APPMSG --int 10031=45 --string 10029="12:00"
+[12:00:46] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=45 --string 10029=12:00
+
+[1m[33mA new SDK is available: v4.44 (current: v4.33.1)[0m
+[33m  Update with: pebble sdk install latest[0m
+[12:00:47] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:107] SCREENSHOT duration_dial
+[12:00:47] + pebble screenshot --emulator emery --no-open /out/20270101_181417_pebble-proj.ayUpeC/create_screenshots/02_duration_dial.png
+N/A%[=                                                      ]   0.0 B/s 0:00:00
+N/A%[=                                                    ] 279.9 KiB/s 0:00:00
+N/A%[=                                                    ] 305.8 KiB/s 0:00:00
+Saved screenshot to /out/20270101_181417_pebble-proj.ayUpeC/create_screenshots/02_duration_dial.png
+
+[1m[33mA new SDK is available: v4.44 (current: v4.33.1)[0m
+[33m  Update with: pebble sdk install latest[0m
+[12:00:48] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:115] TOUCHDOWN 161 100
+[12:00:48] + xdotool mousemove --window 2097160 161 100 mousedown 1
+[12:00:48] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:116] SLEEP 0.2
+[12:00:49] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:117] APPMSG --int 10031=55 --string 10029="12:00"
+[12:00:49] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=55 --string 10029=12:00
+
+[1m[33mA new SDK is available: v4.44 (current: v4.33.1)[0m
+[33m  Update with: pebble sdk install latest[0m
+[12:00:49] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:118] SCREENSHOT duration_dial_touch
+[12:00:49] + pebble screenshot --emulator emery --no-open /out/20270101_181417_pebble-proj.ayUpeC/create_screenshots/03_duration_dial_touch.png
+N/A%[=                                                      ]   0.0 B/s 0:00:00
+N/A%[=                                                    ] 160.1 KiB/s 0:00:00
+N/A%[=                                                    ] 280.4 KiB/s 0:00:00
+Saved screenshot to /out/20270101_181417_pebble-proj.ayUpeC/create_screenshots/03_duration_dial_touch.png
+
+[1m[33mA new SDK is available: v4.44 (current: v4.33.1)[0m
+[33m  Update with: pebble sdk install latest[0m
+[12:00:50] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:127] SLEEP 1.0
+[12:00:51] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:128] TOUCHUP
+[12:00:51] + xdotool mouseup 1
+[12:00:51] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:134] SLEEP 1.0
+[12:00:52] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:138] TAP back
+[12:00:52] + pebble emu-button --emulator emery click back --duration 150
+
+[1m[33mA new SDK is available: v4.44 (current: v4.33.1)[0m
+[33m  Update with: pebble sdk install latest[0m
+[12:00:53] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:139] SLEEP 1
+[12:00:54] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:141] APPMSG --int 10031=65 --string 10029="12:00"
+[12:00:54] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=65 --string 10029=12:00
+
+[1m[33mA new SDK is available: v4.44 (current: v4.33.1)[0m
+[33m  Update with: pebble sdk install latest[0m
+[12:00:55] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:142] SCREENSHOT main_view_no_timers
+[12:00:55] + pebble screenshot --emulator emery --no-open /out/20270101_181417_pebble-proj.ayUpeC/create_screenshots/04_main_view_no_timers.png
+N/A%[=                                                      ]   0.0 B/s 0:00:00
+N/A%[=                                                    ] 205.2 KiB/s 0:00:00
+N/A%[=                                                    ] 306.2 KiB/s 0:00:00
+Saved screenshot to /out/20270101_181417_pebble-proj.ayUpeC/create_screenshots/04_main_view_no_timers.png
+
+[1m[33mA new SDK is available: v4.44 (current: v4.33.1)[0m
+[33m  Update with: pebble sdk install latest[0m
+[12:00:56] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:148] TAP select
+[12:00:56] + pebble emu-button --emulator emery click select --duration 150
+
+[1m[33mA new SDK is available: v4.44 (current: v4.33.1)[0m
+[33m  Update with: pebble sdk install latest[0m
+[12:00:57] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:149] SLEEP 1
+[12:00:58] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:150] TOUCHDOWN 161 100
+[12:00:58] + xdotool mousemove --window 2097160 161 100 mousedown 1
+[12:00:58] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:151] SLEEP 1.2
+[12:01:00] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:152] TOUCHUP
+[12:01:00] + xdotool mouseup 1
+[12:01:00] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:153] SLEEP 1.0
+[12:01:01] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:162] TOUCH 34 158 0.1
+[12:01:01] + xdotool mousemove --window 2097160 34 158 mousedown 1 sleep 0.1 mouseup 1
+[12:01:01] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:164] TOUCH 100 68 0.1
+[12:01:01] + xdotool mousemove --window 2097160 100 68 mousedown 1 sleep 0.1 mouseup 1
+[12:01:01] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:166] TOUCH 34 158 0.1
+[12:01:01] + xdotool mousemove --window 2097160 34 158 mousedown 1 sleep 0.1 mouseup 1
+[12:01:01] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:168] TOUCH 34 158 0.1
+[12:01:01] + xdotool mousemove --window 2097160 34 158 mousedown 1 sleep 0.1 mouseup 1
+[12:01:01] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:170] TOUCH 34 158 0.1
+[12:01:01] + xdotool mousemove --window 2097160 34 158 mousedown 1 sleep 0.1 mouseup 1
+[12:01:01] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:172] TOUCH 34 158 0.1
+[12:01:01] + xdotool mousemove --window 2097160 34 158 mousedown 1 sleep 0.1 mouseup 1
+[12:01:01] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:174] TOUCH 100 158 0.1
+[12:01:01] + xdotool mousemove --window 2097160 100 158 mousedown 1 sleep 0.1 mouseup 1
+[12:01:01] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:176] TOUCH 100 68 0.1
+[12:01:01] + xdotool mousemove --window 2097160 100 68 mousedown 1 sleep 0.1 mouseup 1
+[12:01:02] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:180] TAP select
+[12:01:02] + pebble emu-button --emulator emery click select --duration 150
+
+[1m[33mA new SDK is available: v4.44 (current: v4.33.1)[0m
+[33m  Update with: pebble sdk install latest[0m
+[12:01:03] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:181] SLEEP 0.5
+[12:01:03] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:189] TAP up
+[12:01:03] + pebble emu-button --emulator emery click up --duration 150
+
+[1m[33mA new SDK is available: v4.44 (current: v4.33.1)[0m
+[33m  Update with: pebble sdk install latest[0m
+[12:01:04] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:190] SLEEP 1
+[12:01:05] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:191] APPMSG --int 10031=75 --string 10029="12:00"
+[12:01:05] + pebble send-app-message --emulator emery --app-uuid 1df6fc5c-261d-49c7-b339-6ea60cbe6649 --int 10031=75 --string 10029=12:00
+
+[1m[33mA new SDK is available: v4.44 (current: v4.33.1)[0m
+[33m  Update with: pebble sdk install latest[0m
+[12:01:06] [/tmp/pebble-proj.ayUpeC/scripts/create_screenshots.seq:192] SCREENSHOT main_view_one_timer
+[12:01:06] + pebble screenshot --emulator emery --no-open /out/20270101_181417_pebble-proj.ayUpeC/create_screenshots/05_main_view_one_timer.png
+N/A%[=                                                      ]   0.0 B/s 0:00:00
+N/A%[=                                                    ] 262.4 KiB/s 0:00:00
+N/A%[=                                                    ] 276.2 KiB/s 0:00:00
+Saved screenshot to /out/20270101_181417_pebble-proj.ayUpeC/create_screenshots/05_main_view_one_timer.png
+
+[1m[33mA new SDK is available: v4.44 (current: v4.33.1)[0m
+[33m  Update with: pebble sdk install latest[0m
+[12:01:07] sequence PASSED - log: /out/20270101_181417_pebble-proj.ayUpeC/create_screenshots/run.log
+Screenshots copied to /home/runner/work/pebble-another-timer/pebble-another-timer/emu-out
+Full run log kept at /home/runner/work/pebble-another-timer/pebble-another-timer/scripts/create_screenshots_out/20270101_181417_pebble-proj.ayUpeC/create_screenshots/run.log
